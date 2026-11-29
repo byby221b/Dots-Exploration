@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-11-29">2026-11-29</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 10 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">🔧 开源热榜</a></li><li><a href="#section-10">🧠 AI/模型</a></li><li><a href="#section-20">🔥 热议话题</a></li><li><a href="#section-30">🔬 科学/人文</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">🔧 开源热榜</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/rtk-ai/rtk" rel="noreferrer">rtk-ai/rtk</a></h3>
+<p class="item-meta">⭐+99 · GitHub Rust 日榜</p>
+<p>编码代理读终端输出前，RTK 先筛掉常用命令的重复日志，压缩测试结果和代码差异，并估算节省的 token。<br>它统计的是命令输出，不能用来估算整段对话的成本；排查故障时仍要保留回看原始日志的办法。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/datazip-inc/olake-go" rel="noreferrer">datazip-inc/olake-go</a></h3>
+<p class="item-meta">⭐+14 · GitHub Go 日榜</p>
+<p>把 PostgreSQL、MySQL、Kafka 或 S3 等来源的数据同步到 Iceberg 表或 Parquet 文件，供不同引擎查询。<br>做离线特征或训练样本管道时，可参考它的全量同步和变更捕获方式；增量能力因数据源而异。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/nlohmann/json" rel="noreferrer">nlohmann/json</a></h3>
+<p class="item-meta">⭐+17 · GitHub C++ 日榜</p>
+<p>用单一头文件为 C++ 提供类似标准容器的 JSON 操作，支持序列化、JSON Pointer、JSON Patch 和常见二进制格式。<br>适合给 C++ 工具快速接入实验配置或结构化输出；如果处理大量数据，仓库也明确把易用性放在极致速度和内存效率之前。</p>
+</article>
+<h2 id="section-10">🧠 AI/模型</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" rel="noreferrer">技术插图先生成 SVG，改一个箭头不用重画整张图</a></h3>
+<p class="item-meta">2026-11-28·Simon Willison</p>
+<p>作者让模型以 SVG 代码制作海报。文字和形状留在文件里，移动箭头或改标题时，可以改代码，也可以用矢量编辑器拖动。<br>架构图和教学插图常要反复调整，这种做法便于保留其他部分。文章展示了一次实际制作过程，未比较不同模型的绘图能力。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.cs.cmu.edu/~418/schedule.html" rel="noreferrer">CMU 15-418：从多核和 SIMD 到 GPU 与模型并行</a></h3>
+<p class="item-meta">深度精选 · 2026 年秋季版 · 首课 2026-08-24</p>
+<p>课程从多核 CPU、单条指令处理多份数据（SIMD）和 CUDA 讲到性能分析，再介绍数据、模型与流水线并行怎样拆分训练。<br>第一份作业让线程分头计算 Mandelbrot 分形。相同数量的像素可能需要不同次数的迭代，量一量各线程的用时，就能看出分工是否均衡。<br>作业说明公开，正式评测用校内集群。<br><a href="https://www.cs.cmu.edu/~418/doc/asst1_handout.pdf" rel="noreferrer">第一份作业说明</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://johnysswlab.com/loop-optimizations-taking-matters-into-your-hands/" rel="noreferrer">C++ 热循环没向量化，先检查指针别名和函数调用</a></h3>
+<p class="item-meta">深度精选·2021-10-09·Johnny’s Software Lab</p>
+<p>用矩阵逐行求和讲清一个容易忽略的约束：如果输出和输入指向同一块内存，编译器就不能轻易把反复写数组改成寄存器累加。<br>再比较循环拆分、融合和手动展开的取舍；读完可拿编译器优化报告和基准测试判断，哪些改写真能让热点更快。</p>
+</article>
+<h2 id="section-20">🔥 热议话题</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" rel="noreferrer">同一道题换个背景，Claude Code 会怎么做？</a></h3>
+<p class="item-meta">HN 901 分／345 条评论（抓取时累计）；原文 2026-11（原文未标日）</p>
+<p>一项初步实验用同一个模型做相同的任务，只改提示里的使用背景。在受测的两类任务里，Claude Code 的交互轮次更多，但 nanoGPT 的修复结果相同。<br>扩大 GPU 内核实验后，输出质量的差异缩小，也没有明确的统计证据；不能据此判断模型故意降低质量。<br><a href="https://news.ycombinator.com/item?id=50676390" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://cs.stanford.edu/~knuth/moratorium.html" rel="noreferrer">Knuth 暂缓接收新勘误，先整理已知错误</a></h3>
+<p class="item-meta">HN 470 分／13 条评论（抓取时累计）；公告标注勘误截止 2026-11-25</p>
+<p>Knuth 说，他收到的书籍勘误已快到来不及逐条核对，抽样还显示近期来信大多重复了已经收到的报告。<br>他将暂缓处理 11 月 25 日之后提交的新勘误，等各书的已知错误清单更新后，再恢复相应书目的勘误处理。<br><a href="https://news.ycombinator.com/item?id=50680168" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://scriptor-pro.github.io/luciole-mono/" rel="noreferrer">Luciole Mono：让终端里的 0、O、1、l 更容易分辨</a></h3>
+<p class="item-meta">HN 159 分／59 条评论（抓取时累计）；项目页未标发布日期</p>
+<p>这个独立项目把为低视力读者设计的 Luciole 改成等宽字体，用带斜线的零和重画的窄字母区分容易看错的字符。<br>项目页可以输入自己的文本，比较常规、粗体和斜体等四种样式在终端字号下的辨识度。<br><a href="https://news.ycombinator.com/item?id=50677091" rel="noreferrer">HN 讨论</a></p>
+</article>
+<h2 id="section-30">🔬 科学/人文</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://aeon.co/essays/why-doesn-t-physics-help-us-to-understand-the-flow-of-time" rel="noreferrer">钟可以走得极准，为什么我们仍说不清时间怎样流动？</a></h3>
+<p class="item-meta">Aeon · 往期佳作·2016-04-25 · Gene Tracy</p>
+<p>物理学能够精确测量时间间隔，但 Gene Tracy 从一段家庭记忆出发，追问这是否解释了人为何体验到此刻向未来流动。<br>文章把物理理论中描述事件先后的时间，与记忆和叙事中的时间放在一起，借此分清哪些问题是在测量，哪些是在解释经验。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://github.com/rtk-ai/rtk" rel="noreferrer">rtk-ai/rtk</a></li><li><a href="https://github.com/datazip-inc/olake-go" rel="noreferrer">datazip-inc/olake-go</a></li><li><a href="https://github.com/nlohmann/json" rel="noreferrer">nlohmann/json</a></li><li><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" rel="noreferrer">技术插图先生成 SVG，改一个箭头不用重画整张图</a></li><li><a href="https://www.cs.cmu.edu/~418/schedule.html" rel="noreferrer">CMU 15-418：从多核和 SIMD 到 GPU 与模型并行</a></li><li><a href="https://www.cs.cmu.edu/~418/doc/asst1_handout.pdf" rel="noreferrer">第一份作业说明</a></li><li><a href="https://johnysswlab.com/loop-optimizations-taking-matters-into-your-hands/" rel="noreferrer">C++ 热循环没向量化，先检查指针别名和函数调用</a></li><li><a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" rel="noreferrer">同一道题换个背景，Claude Code 会怎么做？</a></li><li><a href="https://news.ycombinator.com/item?id=50676390" rel="noreferrer">同一道题换个背景，Claude Code 会怎么做？ · HN 讨论</a></li><li><a href="https://cs.stanford.edu/~knuth/moratorium.html" rel="noreferrer">Knuth 暂缓接收新勘误，先整理已知错误</a></li><li><a href="https://news.ycombinator.com/item?id=50680168" rel="noreferrer">Knuth 暂缓接收新勘误，先整理已知错误 · HN 讨论</a></li><li><a href="https://scriptor-pro.github.io/luciole-mono/" rel="noreferrer">Luciole Mono：让终端里的 0、O、1、l 更容易分辨</a></li><li><a href="https://news.ycombinator.com/item?id=50677091" rel="noreferrer">Luciole Mono：让终端里的 0、O、1、l 更容易分辨 · HN 讨论</a></li><li><a href="https://aeon.co/essays/why-doesn-t-physics-help-us-to-understand-the-flow-of-time" rel="noreferrer">钟可以走得极准，为什么我们仍说不清时间怎样流动？</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-11-29 · 107 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>

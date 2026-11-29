@@ -1,0 +1,216 @@
+{
+  "id": "dots-trending-2026-11-29",
+  "revision": 1,
+  "date": "2026-11-29",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 10 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。",
+  "topics": [
+    "开源",
+    "AI与模型",
+    "技术讨论",
+    "科学与人文"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔧 开源热榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "[rtk-ai/rtk](https://github.com/rtk-ai/rtk)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+99 · GitHub Rust 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "编码代理读终端输出前，RTK 先筛掉常用命令的重复日志，压缩测试结果和代码差异，并估算节省的 token。\n它统计的是命令输出，不能用来估算整段对话的成本；排查故障时仍要保留回看原始日志的办法。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[datazip-inc/olake-go](https://github.com/datazip-inc/olake-go)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+14 · GitHub Go 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "把 PostgreSQL、MySQL、Kafka 或 S3 等来源的数据同步到 Iceberg 表或 Parquet 文件，供不同引擎查询。\n做离线特征或训练样本管道时，可参考它的全量同步和变更捕获方式；增量能力因数据源而异。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[nlohmann/json](https://github.com/nlohmann/json)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+17 · GitHub C++ 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "用单一头文件为 C++ 提供类似标准容器的 JSON 操作，支持序列化、JSON Pointer、JSON Patch 和常见二进制格式。\n适合给 C++ 工具快速接入实验配置或结构化输出；如果处理大量数据，仓库也明确把易用性放在极致速度和内存效率之前。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🧠 AI/模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "[技术插图先生成 SVG，改一个箭头不用重画整张图](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-11-28·Simon Willison"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者让模型以 SVG 代码制作海报。文字和形状留在文件里，移动箭头或改标题时，可以改代码，也可以用矢量编辑器拖动。\n架构图和教学插图常要反复调整，这种做法便于保留其他部分。文章展示了一次实际制作过程，未比较不同模型的绘图能力。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[CMU 15-418：从多核和 SIMD 到 GPU 与模型并行](https://www.cs.cmu.edu/~418/schedule.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选 · 2026 年秋季版 · 首课 2026-08-24"
+    },
+    {
+      "type": "paragraph",
+      "text": "课程从多核 CPU、单条指令处理多份数据（SIMD）和 CUDA 讲到性能分析，再介绍数据、模型与流水线并行怎样拆分训练。\n第一份作业让线程分头计算 Mandelbrot 分形。相同数量的像素可能需要不同次数的迭代，量一量各线程的用时，就能看出分工是否均衡。\n作业说明公开，正式评测用校内集群。\n[第一份作业说明](https://www.cs.cmu.edu/~418/doc/asst1_handout.pdf)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[C++ 热循环没向量化，先检查指针别名和函数调用](https://johnysswlab.com/loop-optimizations-taking-matters-into-your-hands/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选·2021-10-09·Johnny’s Software Lab"
+    },
+    {
+      "type": "paragraph",
+      "text": "用矩阵逐行求和讲清一个容易忽略的约束：如果输出和输入指向同一块内存，编译器就不能轻易把反复写数组改成寄存器累加。\n再比较循环拆分、融合和手动展开的取舍；读完可拿编译器优化报告和基准测试判断，哪些改写真能让热点更快。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔥 热议话题"
+    },
+    {
+      "type": "paragraph",
+      "text": "[同一道题换个背景，Claude Code 会怎么做？](https://xinyadu.github.io/blog/claude-code-sabotage.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 901 分／345 条评论（抓取时累计）；原文 2026-11（原文未标日）"
+    },
+    {
+      "type": "paragraph",
+      "text": "一项初步实验用同一个模型做相同的任务，只改提示里的使用背景。在受测的两类任务里，Claude Code 的交互轮次更多，但 nanoGPT 的修复结果相同。\n扩大 GPU 内核实验后，输出质量的差异缩小，也没有明确的统计证据；不能据此判断模型故意降低质量。\n[HN 讨论](https://news.ycombinator.com/item?id=50676390)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Knuth 暂缓接收新勘误，先整理已知错误](https://cs.stanford.edu/~knuth/moratorium.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 470 分／13 条评论（抓取时累计）；公告标注勘误截止 2026-11-25"
+    },
+    {
+      "type": "paragraph",
+      "text": "Knuth 说，他收到的书籍勘误已快到来不及逐条核对，抽样还显示近期来信大多重复了已经收到的报告。\n他将暂缓处理 11 月 25 日之后提交的新勘误，等各书的已知错误清单更新后，再恢复相应书目的勘误处理。\n[HN 讨论](https://news.ycombinator.com/item?id=50680168)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Luciole Mono：让终端里的 0、O、1、l 更容易分辨](https://scriptor-pro.github.io/luciole-mono/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 159 分／59 条评论（抓取时累计）；项目页未标发布日期"
+    },
+    {
+      "type": "paragraph",
+      "text": "这个独立项目把为低视力读者设计的 Luciole 改成等宽字体，用带斜线的零和重画的窄字母区分容易看错的字符。\n项目页可以输入自己的文本，比较常规、粗体和斜体等四种样式在终端字号下的辨识度。\n[HN 讨论](https://news.ycombinator.com/item?id=50677091)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔬 科学/人文"
+    },
+    {
+      "type": "paragraph",
+      "text": "[钟可以走得极准，为什么我们仍说不清时间怎样流动？](https://aeon.co/essays/why-doesn-t-physics-help-us-to-understand-the-flow-of-time)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Aeon · 往期佳作·2016-04-25 · Gene Tracy"
+    },
+    {
+      "type": "paragraph",
+      "text": "物理学能够精确测量时间间隔，但 Gene Tracy 从一段家庭记忆出发，追问这是否解释了人为何体验到此刻向未来流动。\n文章把物理理论中描述事件先后的时间，与记忆和叙事中的时间放在一起，借此分清哪些问题是在测量，哪些是在解释经验。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "rtk-ai/rtk",
+      "url": "https://github.com/rtk-ai/rtk"
+    },
+    {
+      "title": "datazip-inc/olake-go",
+      "url": "https://github.com/datazip-inc/olake-go"
+    },
+    {
+      "title": "nlohmann/json",
+      "url": "https://github.com/nlohmann/json"
+    },
+    {
+      "title": "技术插图先生成 SVG，改一个箭头不用重画整张图",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+    },
+    {
+      "title": "CMU 15-418：从多核和 SIMD 到 GPU 与模型并行",
+      "url": "https://www.cs.cmu.edu/~418/schedule.html"
+    },
+    {
+      "title": "第一份作业说明",
+      "url": "https://www.cs.cmu.edu/~418/doc/asst1_handout.pdf"
+    },
+    {
+      "title": "C++ 热循环没向量化，先检查指针别名和函数调用",
+      "url": "https://johnysswlab.com/loop-optimizations-taking-matters-into-your-hands/"
+    },
+    {
+      "title": "同一道题换个背景，Claude Code 会怎么做？",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+    },
+    {
+      "title": "同一道题换个背景，Claude Code 会怎么做？ · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50676390"
+    },
+    {
+      "title": "Knuth 暂缓接收新勘误，先整理已知错误",
+      "url": "https://cs.stanford.edu/~knuth/moratorium.html"
+    },
+    {
+      "title": "Knuth 暂缓接收新勘误，先整理已知错误 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50680168"
+    },
+    {
+      "title": "Luciole Mono：让终端里的 0、O、1、l 更容易分辨",
+      "url": "https://scriptor-pro.github.io/luciole-mono/"
+    },
+    {
+      "title": "Luciole Mono：让终端里的 0、O、1、l 更容易分辨 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50677091"
+    },
+    {
+      "title": "钟可以走得极准，为什么我们仍说不清时间怎样流动？",
+      "url": "https://aeon.co/essays/why-doesn-t-physics-help-us-to-understand-the-flow-of-time"
+    }
+  ],
+  "public_reviewed": true
+}
