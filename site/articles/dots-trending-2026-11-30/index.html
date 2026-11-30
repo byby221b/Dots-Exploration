@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-11-30">2026-11-30</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 10 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">🔧 开源热榜</a></li><li><a href="#section-10">🧠 AI/模型</a></li><li><a href="#section-20">🔥 热议话题</a></li><li><a href="#section-30">🔬 科学/人文</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">🔧 开源热榜</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/nats-io/nats-server" rel="noreferrer">nats-io/nats-server</a></h3>
+<p class="item-meta">⭐+19 · GitHub Go 日榜</p>
+<p>NATS 是一个发布订阅消息服务，可以部署在云端、机房或边缘设备。<br>普通消息只送给当时在线的订阅者；需要断线后补收或回放时，可以用 JetStream 保存消息并记录消费进度。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/visgl/deck.gl" rel="noreferrer">visgl/deck.gl</a></h3>
+<p class="item-meta">⭐+10 · GitHub TypeScript 日榜</p>
+<p>deck.gl 用 WebGL2 或 WebGPU 渲染大规模数据，把点、路径、多边形和文字叠在可交互的图层上。<br>做地理分布或轨迹看板时，可以复用坐标投影、点击选取和高亮功能。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/carla-simulator/carla" rel="noreferrer">carla-simulator/carla</a></h3>
+<p class="item-meta">⭐+5 · GitHub C++ 日榜</p>
+<p>CARLA 为自动驾驶研究提供可配置的传感器、道路和车辆，可以在同一场景下比较多种感知方案。<br>UE 5.8 和 UE 4.26 的开发分支并存，复现实验前要先核对版本。</p>
+</article>
+<h2 id="section-10">🧠 AI/模型</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0" rel="noreferrer">Kandinsky ImageSR 2.0：用同一模型做修复和超分</a></h3>
+<p class="item-meta">Hugging Face 热门第 7</p>
+<p>模型可以保持原分辨率修复图像，也可以放大到两倍或四倍。细节生成强度可调，便于在质感和对原图的保真之间取舍。<br>模型卡报告：单张 H100 对 1024×1024 图像做四倍放大，编译前后中位耗时分别为 7.96 秒和 4.04 秒，不计 PNG 导出。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://jmlr.org/papers/v18/16-558.html" rel="noreferrer">Hyperband：什么时候该停掉一个训练实验？</a></h3>
+<p class="item-meta">深度精选·2018-04（期刊版）·JMLR</p>
+<p>Hyperband 用几种不同的筛选节奏分配预算：有的先试很多配置，用少量训练筛一轮；有的从更少的配置开始，让每个多训一会儿。<br>做超参数搜索时，可以用它对照固定训练步数的筛选方案。早期和后期表现差异很大时，较激进的早停仍可能错过慢热方案。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.lei.chat/posts/triton-linear-layout-concept/" rel="noreferrer">Triton 线性布局：一块张量怎样分给线程和寄存器？</a></h3>
+<p class="item-meta">深度精选 · 2024-12-31 · Lei Zhang</p>
+<p>同一个矩阵元素可能先位于共享内存，随后被特定线程读入寄存器。文章用张量坐标把两处位置对应起来，再用二进制索引和异或写出布局规则。<br>配套实例跟到 Triton 的 C++ 接口，展示如何把两个布局组合起来，算出每个寄存器应从哪个共享内存偏移读取数据。<br><a href="https://www.lei.chat/posts/triton-linear-layout-examples/" rel="noreferrer">布局组合的代码实例</a></p>
+</article>
+<h2 id="section-20">🔥 热议话题</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://arxiv.org/abs/2609.37693" rel="noreferrer">低精度 GPU，也能做双精度矩阵乘法？</a></h3>
+<p class="item-meta">HN 231 分／59 条评论（抓取时累计）；原文 2026-09-29（预印本）</p>
+<p>Ozaki 方案让 GPU 用多次低精度矩阵乘法计算不同模数下的余数，再把余数合起来重建结果；预印本研究怎样选模数，尽量减少乘法次数。<br>部分 Blackwell GPU 在论文所测尺寸上比原生 FP64 更快，但结果不保证逐位一致；收益也随硬件和矩阵形状变化。<br><a href="https://news.ycombinator.com/item?id=50685643" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html" rel="noreferrer">为什么系统平时省下的可靠性成本，最后会由用户承担？</a></h3>
+<p class="item-meta">HN 51 分／11 条评论（抓取时累计）；原文 2026-11-27</p>
+<p>Bruce Schneier 从近期多起服务中断谈起，认为备用系统、容错和日常维护常被季度预算视作开销，因为它们平时不直接创造收入。<br>文章讨论了故障成本由谁承担：当用户承受大部分损失，运营方投入韧性的动力可能偏弱。<br><a href="https://news.ycombinator.com/item?id=50685303" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.cs.virginia.edu/~evans/cs655/readings/smalltalk.html" rel="noreferrer">Smalltalk 的设计原则：程序语言也要为人的理解服务</a></h3>
+<p class="item-meta">HN 24 分／4 条评论（抓取时累计）；原文 1981-08（往期讨论）</p>
+<p>这份 Xerox PARC 的历史文献回顾了 Smalltalk 怎样从应用原型反推语言设计，再到下一代系统里检验。<br>作者把语言、界面和交互视作同一套工具，提出一条设计标准：使用者应该能理解并掌控它。<br><a href="https://news.ycombinator.com/item?id=50684898" rel="noreferrer">HN 讨论</a></p>
+</article>
+<h2 id="section-30">🔬 科学/人文</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.attentionshoppers.net/" rel="noreferrer">把 Kmart 旧磁带做成一座可收听的商场档案</a></h3>
+<p class="item-meta">HN 499 分／153 条评论（抓取时累计）；项目页未标发布日期</p>
+<p>这个民间档案整理了 1973 至 1992 年的 Kmart 店内广播磁带，多数由一位前员工保存并上传。<br>可以按年份选一盘，也可以随机跳进某段录音，听听当年商场里的音乐和广播。<br><a href="https://news.ycombinator.com/item?id=50684400" rel="noreferrer">HN 讨论</a></p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://github.com/nats-io/nats-server" rel="noreferrer">nats-io/nats-server</a></li><li><a href="https://github.com/visgl/deck.gl" rel="noreferrer">visgl/deck.gl</a></li><li><a href="https://github.com/carla-simulator/carla" rel="noreferrer">carla-simulator/carla</a></li><li><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0" rel="noreferrer">Kandinsky ImageSR 2.0：用同一模型做修复和超分</a></li><li><a href="https://jmlr.org/papers/v18/16-558.html" rel="noreferrer">Hyperband：什么时候该停掉一个训练实验？</a></li><li><a href="https://www.lei.chat/posts/triton-linear-layout-concept/" rel="noreferrer">Triton 线性布局：一块张量怎样分给线程和寄存器？</a></li><li><a href="https://www.lei.chat/posts/triton-linear-layout-examples/" rel="noreferrer">布局组合的代码实例</a></li><li><a href="https://arxiv.org/abs/2609.37693" rel="noreferrer">低精度 GPU，也能做双精度矩阵乘法？</a></li><li><a href="https://news.ycombinator.com/item?id=50685643" rel="noreferrer">低精度 GPU，也能做双精度矩阵乘法？ · HN 讨论</a></li><li><a href="https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html" rel="noreferrer">为什么系统平时省下的可靠性成本，最后会由用户承担？</a></li><li><a href="https://news.ycombinator.com/item?id=50685303" rel="noreferrer">为什么系统平时省下的可靠性成本，最后会由用户承担？ · HN 讨论</a></li><li><a href="https://www.cs.virginia.edu/~evans/cs655/readings/smalltalk.html" rel="noreferrer">Smalltalk 的设计原则：程序语言也要为人的理解服务</a></li><li><a href="https://news.ycombinator.com/item?id=50684898" rel="noreferrer">Smalltalk 的设计原则：程序语言也要为人的理解服务 · HN 讨论</a></li><li><a href="https://www.attentionshoppers.net/" rel="noreferrer">把 Kmart 旧磁带做成一座可收听的商场档案</a></li><li><a href="https://news.ycombinator.com/item?id=50684400" rel="noreferrer">把 Kmart 旧磁带做成一座可收听的商场档案 · HN 讨论</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-11-30 · 108 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>

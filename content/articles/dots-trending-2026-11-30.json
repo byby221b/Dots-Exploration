@@ -1,0 +1,220 @@
+{
+  "id": "dots-trending-2026-11-30",
+  "revision": 1,
+  "date": "2026-11-30",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 10 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。",
+  "topics": [
+    "开源",
+    "AI与模型",
+    "技术讨论",
+    "科学与人文"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔧 开源热榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "[nats-io/nats-server](https://github.com/nats-io/nats-server)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+19 · GitHub Go 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "NATS 是一个发布订阅消息服务，可以部署在云端、机房或边缘设备。\n普通消息只送给当时在线的订阅者；需要断线后补收或回放时，可以用 JetStream 保存消息并记录消费进度。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[visgl/deck.gl](https://github.com/visgl/deck.gl)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+10 · GitHub TypeScript 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "deck.gl 用 WebGL2 或 WebGPU 渲染大规模数据，把点、路径、多边形和文字叠在可交互的图层上。\n做地理分布或轨迹看板时，可以复用坐标投影、点击选取和高亮功能。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[carla-simulator/carla](https://github.com/carla-simulator/carla)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+5 · GitHub C++ 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "CARLA 为自动驾驶研究提供可配置的传感器、道路和车辆，可以在同一场景下比较多种感知方案。\nUE 5.8 和 UE 4.26 的开发分支并存，复现实验前要先核对版本。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🧠 AI/模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Kandinsky ImageSR 2.0：用同一模型做修复和超分](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face 热门第 7"
+    },
+    {
+      "type": "paragraph",
+      "text": "模型可以保持原分辨率修复图像，也可以放大到两倍或四倍。细节生成强度可调，便于在质感和对原图的保真之间取舍。\n模型卡报告：单张 H100 对 1024×1024 图像做四倍放大，编译前后中位耗时分别为 7.96 秒和 4.04 秒，不计 PNG 导出。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Hyperband：什么时候该停掉一个训练实验？](https://jmlr.org/papers/v18/16-558.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选·2018-04（期刊版）·JMLR"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hyperband 用几种不同的筛选节奏分配预算：有的先试很多配置，用少量训练筛一轮；有的从更少的配置开始，让每个多训一会儿。\n做超参数搜索时，可以用它对照固定训练步数的筛选方案。早期和后期表现差异很大时，较激进的早停仍可能错过慢热方案。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Triton 线性布局：一块张量怎样分给线程和寄存器？](https://www.lei.chat/posts/triton-linear-layout-concept/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选 · 2024-12-31 · Lei Zhang"
+    },
+    {
+      "type": "paragraph",
+      "text": "同一个矩阵元素可能先位于共享内存，随后被特定线程读入寄存器。文章用张量坐标把两处位置对应起来，再用二进制索引和异或写出布局规则。\n配套实例跟到 Triton 的 C++ 接口，展示如何把两个布局组合起来，算出每个寄存器应从哪个共享内存偏移读取数据。\n[布局组合的代码实例](https://www.lei.chat/posts/triton-linear-layout-examples/)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔥 热议话题"
+    },
+    {
+      "type": "paragraph",
+      "text": "[低精度 GPU，也能做双精度矩阵乘法？](https://arxiv.org/abs/2609.37693)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 231 分／59 条评论（抓取时累计）；原文 2026-09-29（预印本）"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ozaki 方案让 GPU 用多次低精度矩阵乘法计算不同模数下的余数，再把余数合起来重建结果；预印本研究怎样选模数，尽量减少乘法次数。\n部分 Blackwell GPU 在论文所测尺寸上比原生 FP64 更快，但结果不保证逐位一致；收益也随硬件和矩阵形状变化。\n[HN 讨论](https://news.ycombinator.com/item?id=50685643)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[为什么系统平时省下的可靠性成本，最后会由用户承担？](https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 51 分／11 条评论（抓取时累计）；原文 2026-11-27"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bruce Schneier 从近期多起服务中断谈起，认为备用系统、容错和日常维护常被季度预算视作开销，因为它们平时不直接创造收入。\n文章讨论了故障成本由谁承担：当用户承受大部分损失，运营方投入韧性的动力可能偏弱。\n[HN 讨论](https://news.ycombinator.com/item?id=50685303)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Smalltalk 的设计原则：程序语言也要为人的理解服务](https://www.cs.virginia.edu/~evans/cs655/readings/smalltalk.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 24 分／4 条评论（抓取时累计）；原文 1981-08（往期讨论）"
+    },
+    {
+      "type": "paragraph",
+      "text": "这份 Xerox PARC 的历史文献回顾了 Smalltalk 怎样从应用原型反推语言设计，再到下一代系统里检验。\n作者把语言、界面和交互视作同一套工具，提出一条设计标准：使用者应该能理解并掌控它。\n[HN 讨论](https://news.ycombinator.com/item?id=50684898)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔬 科学/人文"
+    },
+    {
+      "type": "paragraph",
+      "text": "[把 Kmart 旧磁带做成一座可收听的商场档案](https://www.attentionshoppers.net/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 499 分／153 条评论（抓取时累计）；项目页未标发布日期"
+    },
+    {
+      "type": "paragraph",
+      "text": "这个民间档案整理了 1973 至 1992 年的 Kmart 店内广播磁带，多数由一位前员工保存并上传。\n可以按年份选一盘，也可以随机跳进某段录音，听听当年商场里的音乐和广播。\n[HN 讨论](https://news.ycombinator.com/item?id=50684400)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "nats-io/nats-server",
+      "url": "https://github.com/nats-io/nats-server"
+    },
+    {
+      "title": "visgl/deck.gl",
+      "url": "https://github.com/visgl/deck.gl"
+    },
+    {
+      "title": "carla-simulator/carla",
+      "url": "https://github.com/carla-simulator/carla"
+    },
+    {
+      "title": "Kandinsky ImageSR 2.0：用同一模型做修复和超分",
+      "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
+    },
+    {
+      "title": "Hyperband：什么时候该停掉一个训练实验？",
+      "url": "https://jmlr.org/papers/v18/16-558.html"
+    },
+    {
+      "title": "Triton 线性布局：一块张量怎样分给线程和寄存器？",
+      "url": "https://www.lei.chat/posts/triton-linear-layout-concept/"
+    },
+    {
+      "title": "布局组合的代码实例",
+      "url": "https://www.lei.chat/posts/triton-linear-layout-examples/"
+    },
+    {
+      "title": "低精度 GPU，也能做双精度矩阵乘法？",
+      "url": "https://arxiv.org/abs/2609.37693"
+    },
+    {
+      "title": "低精度 GPU，也能做双精度矩阵乘法？ · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50685643"
+    },
+    {
+      "title": "为什么系统平时省下的可靠性成本，最后会由用户承担？",
+      "url": "https://www.schneier.com/blog/archives/2026/11/recent-outages-have-economic-causes.html"
+    },
+    {
+      "title": "为什么系统平时省下的可靠性成本，最后会由用户承担？ · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50685303"
+    },
+    {
+      "title": "Smalltalk 的设计原则：程序语言也要为人的理解服务",
+      "url": "https://www.cs.virginia.edu/~evans/cs655/readings/smalltalk.html"
+    },
+    {
+      "title": "Smalltalk 的设计原则：程序语言也要为人的理解服务 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50684898"
+    },
+    {
+      "title": "把 Kmart 旧磁带做成一座可收听的商场档案",
+      "url": "https://www.attentionshoppers.net/"
+    },
+    {
+      "title": "把 Kmart 旧磁带做成一座可收听的商场档案 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50684400"
+    }
+  ],
+  "public_reviewed": true
+}
