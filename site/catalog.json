@@ -1,6 +1,16 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-01",
+      "disclosures": 1,
+      "id": "technical-archaeology-2026-12-01",
+      "images": [],
+      "revision": 1,
+      "series": "技术考古",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-01",
       "disclosures": 0,
@@ -1207,9 +1217,9 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 110,
+  "articles_count": 111,
   "channels": {
-    "exploration": 51,
+    "exploration": 52,
     "trending": 59
   },
   "end": "2026-12-01",
