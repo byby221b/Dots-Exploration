@@ -1,0 +1,232 @@
+{
+  "id": "dots-trending-2026-12-01",
+  "revision": 1,
+  "date": "2026-12-01",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 11 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。",
+  "topics": [
+    "开源",
+    "AI与模型",
+    "技术讨论",
+    "科学与人文"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔧 开源热榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "[flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+6 · GitHub CUDA 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "FlashInfer 提供注意力、矩阵乘和 MoE 等推理算子，并支持 FlashAttention、cuDNN 和 CUTLASS 等后端。\n做长序列服务时，可参考它如何把 KV 缓存分页，按需给长度不同的请求分配缓存，以及如何在同一次算子调用里处理预填充和解码。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[kestra-io/kestra](https://github.com/kestra-io/kestra)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+12 · GitHub Java 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kestra 用 YAML 定义数据任务，支持定时或按事件触发；可视化编辑器与配置使用同一份流程定义。\n做研究评测流水线时，可以把重试、超时和回填规则与任务一起记录，并单独保存草稿，不影响正在运行的版本。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[StarRocks/starrocks](https://github.com/StarRocks/starrocks)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+3 · GitHub Java 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "StarRocks 是一个 SQL 分析引擎，能直接查询 Hive、Iceberg、Delta Lake 或 Hudi 中的数据。\n做临时分析可直接查外部表；聚合反复运行时，则可用预计算好的物化视图减少重复扫描。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🧠 AI/模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "[没有逐条标准答案，怎么给模型测稳健性？](https://www.hillelwayne.com/post/metamorphic-testing/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选·2019-03-25·Hillel Wayne"
+    },
+    {
+      "type": "paragraph",
+      "text": "用语音转录举例：对同一段音频调音量、加少量背景噪声，再比较转录是否保持一致，无需为每份样本补标注。\n这种测试适合排查模型对无关扰动是否敏感；即使改动前后输出一致，也还要用少量带标准答案的样本检查准确性。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[GenFocal：怎样从粗粒度气候模拟估计局地极端天气？](https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Google Research · 2026-11-30"
+    },
+    {
+      "type": "paragraph",
+      "text": "GenFocal 先校正全球气候模拟里的系统偏差，再用扩散模型生成更细的区域天气序列；把重叠的时间窗接起来，可以保留风暴的发展过程。\n同一个粗粒度输入可生成多种局地天气，用来估计极端事件的概率；这些是气候模拟下的风险估计，不是某一天的天气预报。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[DoorDash：把证据检索从大模型里拆出来，省了哪些钱？](https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选 · 2026-10-29 · HN 新讨论"
+    },
+    {
+      "type": "paragraph",
+      "text": "DoorDash 把检索交给共享网关：查询先查缓存，未命中才调搜索服务；模型拿回带来源的证据，再判断用户想找什么。\n零售意图测试中，每千次搜索从 7.90 美元降到 0.11 美元，意图准确率从 93.40% 到 93.90%；只计搜索费，不含模型推理。\n对时效敏感的问题，内置搜索在该文的另一组测试里更准。\n[HN 讨论](https://news.ycombinator.com/item?id=50703563)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔥 热议话题"
+    },
+    {
+      "type": "paragraph",
+      "text": "[一块显卡的晶体管，能抵上人类哪一年的累计产量？](https://piyh.github.io/cumulative-transistors-vs-personal-devices/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 313 分／140 条评论（抓取时累计）；项目页未标发布日期"
+    },
+    {
+      "type": "paragraph",
+      "text": "这张交互图把旗舰设备的晶体管数量放到全球历年累计产量曲线上，还能切换是否计入内存和闪存。\n比较结果只能看作量级估计：全球产量缺乏逐年普查，作者用五个历史节点插值，并对 2018 年之后外推。\n[HN 讨论](https://news.ycombinator.com/item?id=50703799)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[一台 Lisp 工作站如何重新启动：Symbolics XL1200 模拟器](https://unya.github.io/xl1200-emu/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 108 分／23 条评论（抓取时累计）；项目页未标发布日期"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者用 C11 在寄存器层模拟 Symbolics 的 XL1200 工作站和 40 位 Ivory 处理器，让原有 Genera 系统可以在模拟硬件上运行。\n项目提供模拟器和开源引导程序，不附原厂系统镜像；它的技术文档也给这台早期工作站留下了可读的记录。\n[HN 讨论](https://news.ycombinator.com/item?id=50695689)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Device：能录音、编曲和混音的开源桌面工作站](https://devicedaw.github.io/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 80 分／35 条评论（抓取时累计）；项目页未标发布日期"
+    },
+    {
+      "type": "paragraph",
+      "text": "Device 把 MIDI 编排、音频录制、自动化和混音放进同一套免费桌面工具，支持导出分轨、MIDI，也能导出 Ableton Live 工程。\n它仍在早期测试，项目文件格式可能变化；如果准备拿它试做完整作品，保留导出分轨会更稳妥。\n[HN 讨论](https://news.ycombinator.com/item?id=50704595)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔬 科学/人文"
+    },
+    {
+      "type": "paragraph",
+      "text": "[复杂行为出人意料，等于它无法由物理解释吗？](https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Quanta · 2026-11-30 · Natalie Wolchover"
+    },
+    {
+      "type": "paragraph",
+      "text": "专栏讨论了一个有争议的观点：复杂系统出现意外行为时，是否需要引入一个由抽象模式构成的「柏拉图空间」来解释。\n作者区分了提前预测和事后解释：很难预见系统会怎么做，并不意味着这些行为来自物理世界之外。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[《作为意志和表象的世界》如何等来它的读者？](https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-representation)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Aeon · 2026-11-30 · David Bather Woods"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者从尼采在旧书店初遇叔本华写起，回顾《作为意志和表象的世界》从初版遇冷到被后来读者重新发现的过程。\n文章把哲学主张和写作形式放在一起读：叔本华对线性论述的不满，日后也在尼采和维特根斯坦的格言式写作中留下回响。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "flashinfer-ai/flashinfer",
+      "url": "https://github.com/flashinfer-ai/flashinfer"
+    },
+    {
+      "title": "kestra-io/kestra",
+      "url": "https://github.com/kestra-io/kestra"
+    },
+    {
+      "title": "StarRocks/starrocks",
+      "url": "https://github.com/StarRocks/starrocks"
+    },
+    {
+      "title": "没有逐条标准答案，怎么给模型测稳健性？",
+      "url": "https://www.hillelwayne.com/post/metamorphic-testing/"
+    },
+    {
+      "title": "GenFocal：怎样从粗粒度气候模拟估计局地极端天气？",
+      "url": "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/"
+    },
+    {
+      "title": "DoorDash：把证据检索从大模型里拆出来，省了哪些钱？",
+      "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/"
+    },
+    {
+      "title": "DoorDash：把证据检索从大模型里拆出来，省了哪些钱？ · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50703563"
+    },
+    {
+      "title": "一块显卡的晶体管，能抵上人类哪一年的累计产量？",
+      "url": "https://piyh.github.io/cumulative-transistors-vs-personal-devices/"
+    },
+    {
+      "title": "一块显卡的晶体管，能抵上人类哪一年的累计产量？ · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50703799"
+    },
+    {
+      "title": "一台 Lisp 工作站如何重新启动：Symbolics XL1200 模拟器",
+      "url": "https://unya.github.io/xl1200-emu/"
+    },
+    {
+      "title": "一台 Lisp 工作站如何重新启动：Symbolics XL1200 模拟器 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50695689"
+    },
+    {
+      "title": "Device：能录音、编曲和混音的开源桌面工作站",
+      "url": "https://devicedaw.github.io/"
+    },
+    {
+      "title": "Device：能录音、编曲和混音的开源桌面工作站 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50704595"
+    },
+    {
+      "title": "复杂行为出人意料，等于它无法由物理解释吗？",
+      "url": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/"
+    },
+    {
+      "title": "《作为意志和表象的世界》如何等来它的读者？",
+      "url": "https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-representation"
+    }
+  ],
+  "public_reviewed": true
+}

@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-01">2026-12-01</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 11 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">🔧 开源热榜</a></li><li><a href="#section-10">🧠 AI/模型</a></li><li><a href="#section-20">🔥 热议话题</a></li><li><a href="#section-30">🔬 科学/人文</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">🔧 开源热榜</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/flashinfer-ai/flashinfer" rel="noreferrer">flashinfer-ai/flashinfer</a></h3>
+<p class="item-meta">⭐+6 · GitHub CUDA 日榜</p>
+<p>FlashInfer 提供注意力、矩阵乘和 MoE 等推理算子，并支持 FlashAttention、cuDNN 和 CUTLASS 等后端。<br>做长序列服务时，可参考它如何把 KV 缓存分页，按需给长度不同的请求分配缓存，以及如何在同一次算子调用里处理预填充和解码。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/kestra-io/kestra" rel="noreferrer">kestra-io/kestra</a></h3>
+<p class="item-meta">⭐+12 · GitHub Java 日榜</p>
+<p>Kestra 用 YAML 定义数据任务，支持定时或按事件触发；可视化编辑器与配置使用同一份流程定义。<br>做研究评测流水线时，可以把重试、超时和回填规则与任务一起记录，并单独保存草稿，不影响正在运行的版本。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/StarRocks/starrocks" rel="noreferrer">StarRocks/starrocks</a></h3>
+<p class="item-meta">⭐+3 · GitHub Java 日榜</p>
+<p>StarRocks 是一个 SQL 分析引擎，能直接查询 Hive、Iceberg、Delta Lake 或 Hudi 中的数据。<br>做临时分析可直接查外部表；聚合反复运行时，则可用预计算好的物化视图减少重复扫描。</p>
+</article>
+<h2 id="section-10">🧠 AI/模型</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.hillelwayne.com/post/metamorphic-testing/" rel="noreferrer">没有逐条标准答案，怎么给模型测稳健性？</a></h3>
+<p class="item-meta">深度精选·2019-03-25·Hillel Wayne</p>
+<p>用语音转录举例：对同一段音频调音量、加少量背景噪声，再比较转录是否保持一致，无需为每份样本补标注。<br>这种测试适合排查模型对无关扰动是否敏感；即使改动前后输出一致，也还要用少量带标准答案的样本检查准确性。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/" rel="noreferrer">GenFocal：怎样从粗粒度气候模拟估计局地极端天气？</a></h3>
+<p class="item-meta">Google Research · 2026-11-30</p>
+<p>GenFocal 先校正全球气候模拟里的系统偏差，再用扩散模型生成更细的区域天气序列；把重叠的时间窗接起来，可以保留风暴的发展过程。<br>同一个粗粒度输入可生成多种局地天气，用来估计极端事件的概率；这些是气候模拟下的风险估计，不是某一天的天气预报。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/" rel="noreferrer">DoorDash：把证据检索从大模型里拆出来，省了哪些钱？</a></h3>
+<p class="item-meta">深度精选 · 2026-10-29 · HN 新讨论</p>
+<p>DoorDash 把检索交给共享网关：查询先查缓存，未命中才调搜索服务；模型拿回带来源的证据，再判断用户想找什么。<br>零售意图测试中，每千次搜索从 7.90 美元降到 0.11 美元，意图准确率从 93.40% 到 93.90%；只计搜索费，不含模型推理。<br>对时效敏感的问题，内置搜索在该文的另一组测试里更准。<br><a href="https://news.ycombinator.com/item?id=50703563" rel="noreferrer">HN 讨论</a></p>
+</article>
+<h2 id="section-20">🔥 热议话题</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://piyh.github.io/cumulative-transistors-vs-personal-devices/" rel="noreferrer">一块显卡的晶体管，能抵上人类哪一年的累计产量？</a></h3>
+<p class="item-meta">HN 313 分／140 条评论（抓取时累计）；项目页未标发布日期</p>
+<p>这张交互图把旗舰设备的晶体管数量放到全球历年累计产量曲线上，还能切换是否计入内存和闪存。<br>比较结果只能看作量级估计：全球产量缺乏逐年普查，作者用五个历史节点插值，并对 2018 年之后外推。<br><a href="https://news.ycombinator.com/item?id=50703799" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://unya.github.io/xl1200-emu/" rel="noreferrer">一台 Lisp 工作站如何重新启动：Symbolics XL1200 模拟器</a></h3>
+<p class="item-meta">HN 108 分／23 条评论（抓取时累计）；项目页未标发布日期</p>
+<p>作者用 C11 在寄存器层模拟 Symbolics 的 XL1200 工作站和 40 位 Ivory 处理器，让原有 Genera 系统可以在模拟硬件上运行。<br>项目提供模拟器和开源引导程序，不附原厂系统镜像；它的技术文档也给这台早期工作站留下了可读的记录。<br><a href="https://news.ycombinator.com/item?id=50695689" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://devicedaw.github.io/" rel="noreferrer">Device：能录音、编曲和混音的开源桌面工作站</a></h3>
+<p class="item-meta">HN 80 分／35 条评论（抓取时累计）；项目页未标发布日期</p>
+<p>Device 把 MIDI 编排、音频录制、自动化和混音放进同一套免费桌面工具，支持导出分轨、MIDI，也能导出 Ableton Live 工程。<br>它仍在早期测试，项目文件格式可能变化；如果准备拿它试做完整作品，保留导出分轨会更稳妥。<br><a href="https://news.ycombinator.com/item?id=50704595" rel="noreferrer">HN 讨论</a></p>
+</article>
+<h2 id="section-30">🔬 科学/人文</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/" rel="noreferrer">复杂行为出人意料，等于它无法由物理解释吗？</a></h3>
+<p class="item-meta">Quanta · 2026-11-30 · Natalie Wolchover</p>
+<p>专栏讨论了一个有争议的观点：复杂系统出现意外行为时，是否需要引入一个由抽象模式构成的「柏拉图空间」来解释。<br>作者区分了提前预测和事后解释：很难预见系统会怎么做，并不意味着这些行为来自物理世界之外。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-representation" rel="noreferrer">《作为意志和表象的世界》如何等来它的读者？</a></h3>
+<p class="item-meta">Aeon · 2026-11-30 · David Bather Woods</p>
+<p>作者从尼采在旧书店初遇叔本华写起，回顾《作为意志和表象的世界》从初版遇冷到被后来读者重新发现的过程。<br>文章把哲学主张和写作形式放在一起读：叔本华对线性论述的不满，日后也在尼采和维特根斯坦的格言式写作中留下回响。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://github.com/flashinfer-ai/flashinfer" rel="noreferrer">flashinfer-ai/flashinfer</a></li><li><a href="https://github.com/kestra-io/kestra" rel="noreferrer">kestra-io/kestra</a></li><li><a href="https://github.com/StarRocks/starrocks" rel="noreferrer">StarRocks/starrocks</a></li><li><a href="https://www.hillelwayne.com/post/metamorphic-testing/" rel="noreferrer">没有逐条标准答案，怎么给模型测稳健性？</a></li><li><a href="https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/" rel="noreferrer">GenFocal：怎样从粗粒度气候模拟估计局地极端天气？</a></li><li><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/" rel="noreferrer">DoorDash：把证据检索从大模型里拆出来，省了哪些钱？</a></li><li><a href="https://news.ycombinator.com/item?id=50703563" rel="noreferrer">DoorDash：把证据检索从大模型里拆出来，省了哪些钱？ · HN 讨论</a></li><li><a href="https://piyh.github.io/cumulative-transistors-vs-personal-devices/" rel="noreferrer">一块显卡的晶体管，能抵上人类哪一年的累计产量？</a></li><li><a href="https://news.ycombinator.com/item?id=50703799" rel="noreferrer">一块显卡的晶体管，能抵上人类哪一年的累计产量？ · HN 讨论</a></li><li><a href="https://unya.github.io/xl1200-emu/" rel="noreferrer">一台 Lisp 工作站如何重新启动：Symbolics XL1200 模拟器</a></li><li><a href="https://news.ycombinator.com/item?id=50695689" rel="noreferrer">一台 Lisp 工作站如何重新启动：Symbolics XL1200 模拟器 · HN 讨论</a></li><li><a href="https://devicedaw.github.io/" rel="noreferrer">Device：能录音、编曲和混音的开源桌面工作站</a></li><li><a href="https://news.ycombinator.com/item?id=50704595" rel="noreferrer">Device：能录音、编曲和混音的开源桌面工作站 · HN 讨论</a></li><li><a href="https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/" rel="noreferrer">复杂行为出人意料，等于它无法由物理解释吗？</a></li><li><a href="https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-representation" rel="noreferrer">《作为意志和表象的世界》如何等来它的读者？</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-01 · 110 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
