@@ -1,0 +1,244 @@
+{
+  "id": "dots-trending-2026-12-02",
+  "revision": 1,
+  "date": "2026-12-02",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 12 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。",
+  "topics": [
+    "开源",
+    "AI与模型",
+    "技术讨论",
+    "科学与人文"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔧 开源热榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "[oxc-project/tsrs](https://github.com/oxc-project/tsrs)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+19 · GitHub Rust 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "tsrs 用 Rust 重写 TypeScript 7 的编译器和语言服务，目标是保留现有的类型检查能力，同时减少耗时和内存开销。\n它仍是预发行版。如果要替换现有工具，可以先在自己的项目上比较两边报出的类型错误。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[deepseek-ai/DeepEP](https://github.com/deepseek-ai/DeepEP)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+4 · GitHub CUDA 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "DeepEP 为 MoE 专家并行提供 GPU 通信算子，把 token 发给持有相应专家的设备，再收回计算结果。\n它支持用 FP8 分发。调试多卡 MoE 时，可以单独测分发与合并的耗时，判断瓶颈在通信还是专家计算。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[janhq/jan](https://github.com/janhq/jan)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+23 · GitHub Rust 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "Jan 是开源桌面应用，可在本机下载并运行语言模型，也能接入云端模型。\n它能把本地模型通过兼容 OpenAI 格式的接口提供给其他程序，方便复用现有脚本来比较模型。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🧠 AI/模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Unlimited SVG：把位图重画成可编辑 SVG](https://huggingface.co/baidu/Unlimited-SVG)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face 热门第 3 · 2026-12-01 发布"
+    },
+    {
+      "type": "paragraph",
+      "text": "百度的 Unlimited SVG 先把 2048×2048 的输入图像编码成 1024 个视觉 token，再输出可逐项修改的 SVG。\n适合把示意图转成可编辑的素材；要复用时，尤其值得逐项核对小字、细线和几何位置。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Clipstral：让文字、图片和视频共用一个向量空间](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face 热门第 9"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mistral 的双编码器把多语文本、图片和视频映射到同一个 1024 维空间，可以用文字找素材，也能用素材反查文字。\n视频各帧之间可以交换信息；官方训练和评测每段使用 16 帧。如果关键画面一闪而过，值得单独检查能不能检索到。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[TorchTLX：让编译器选专用算子，也选怎么融合](https://pytorch.org/blog/torchtlx/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-01·PyTorch"
+    },
+    {
+      "type": "paragraph",
+      "text": "把面向 NVIDIA 和 AMD 的矩阵乘与注意力内核接入 torch.compile，编译器按形状、布局和实测性能为当前计算图选实现。\nH100 的双 LayerNorm 示例把归约前后的中间值留在片上，省去一次 12 MiB 的显存写入和读回，内核耗时从 48.6 降到 36.5 微秒。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Rust 反序列化：换谁来驱动解析，能解决什么？](https://lucumr.pocoo.org/2026/9/29/deser/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选·2026-09-29·Armin Ronacher"
+    },
+    {
+      "type": "paragraph",
+      "text": "Serde 由目标类型索要下一个值；Deser 反过来，由格式解析器推送事件，把嵌套状态留在堆上，等下一段输入到了再继续。\n文章用 Rust 代码对照缓冲与报错定位的差异，也说明代价：它有动态分发开销，且放弃了 Protobuf 这类非自描述格式。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔥 热议话题"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Advent of Code 2026 开启：用任意语言练编程解题](https://adventofcode.com/2026)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 743 分／4 条评论（抓取时累计）"
+    },
+    {
+      "type": "paragraph",
+      "text": "Eric Wastl 的年度编程日历回归，题目可以用任意语言解答，完成当天第一题后才会解锁第二题。\n第一天从清单中出现频率最高的三个编号入手，适合拿来练习计数和排序。\n[HN 讨论](https://news.ycombinator.com/item?id=50714945)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[ty 1.0：用增量分析加快 Python 类型检查](https://astral.sh/blog/ty-1.0)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 417 分／104 条评论（抓取时累计） · 2026-12-01"
+    },
+    {
+      "type": "paragraph",
+      "text": "Astral 发布用 Rust 编写的 Python 类型检查器和语言服务器 ty 1.0。代码改动后，编辑器可以复用未受影响的分析结果。\n官方在 18 个公开项目里做无缓存的命令行检查，ty 在 16 个项目中最快，PyTorch 则由 Pyrefly 领先。\n[HN 讨论](https://news.ycombinator.com/item?id=50717444)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[AT Protocol Spaces 公测：用开放社交账号做小群共享](https://atproto.com/blog/the-spaces-public-beta-is-now-live)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 215 分／94 条评论（抓取时累计） · 2026-12-01"
+    },
+    {
+      "type": "paragraph",
+      "text": "Spaces 把原本面向公开发布的 AT Protocol 扩展到私密相册、小群讨论等场景。用户可用已有账号登录支持它的应用。\n空间是授权边界：获准进入的人或应用可读取整个空间的数据，分享前要想清楚哪些内容适合放在一起。\n[HN 讨论](https://news.ycombinator.com/item?id=50719485)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔬 科学/人文"
+    },
+    {
+      "type": "paragraph",
+      "text": "[从插线到写提示词，编程这门手艺变了什么？](https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Aeon · 2026-12-01 · Samuel Arbesman"
+    },
+    {
+      "type": "paragraph",
+      "text": "文章从 ENIAC 的插线编程写到高级语言，再到用自然语言给 AI 交代任务，回顾程序员表达意图的方式怎样变化。\n作者把持续参与设计、反复校验，与只交代目标、验收成品放在一起，追问哪些判断仍应由人掌握。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[让算法先画实验图，物理学家再问它为何有效](https://www.quantamagazine.org/ai-comes-up-with-bizarre-physics-experiments-but-they-work-20250721/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Quanta · 往期佳作 · 2025-07-21 · Anil Ananthaswamy"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究者让算法搜索引力波探测器的光学布局，再由物理学家解释哪些布局能压低量子噪声。这些设计仍是计算结果，现役 LIGO 尚未据此升级。\n另一个光学方案已在实验室验证：让光子对的来源无法区分，即可让两个没有直接相互作用的光子产生纠缠。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "oxc-project/tsrs",
+      "url": "https://github.com/oxc-project/tsrs"
+    },
+    {
+      "title": "deepseek-ai/DeepEP",
+      "url": "https://github.com/deepseek-ai/DeepEP"
+    },
+    {
+      "title": "janhq/jan",
+      "url": "https://github.com/janhq/jan"
+    },
+    {
+      "title": "Unlimited SVG：把位图重画成可编辑 SVG",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG"
+    },
+    {
+      "title": "Clipstral：让文字、图片和视频共用一个向量空间",
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+    },
+    {
+      "title": "TorchTLX：让编译器选专用算子，也选怎么融合",
+      "url": "https://pytorch.org/blog/torchtlx/"
+    },
+    {
+      "title": "Rust 反序列化：换谁来驱动解析，能解决什么？",
+      "url": "https://lucumr.pocoo.org/2026/9/29/deser/"
+    },
+    {
+      "title": "Advent of Code 2026 开启：用任意语言练编程解题",
+      "url": "https://adventofcode.com/2026"
+    },
+    {
+      "title": "Advent of Code 2026 开启：用任意语言练编程解题 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50714945"
+    },
+    {
+      "title": "ty 1.0：用增量分析加快 Python 类型检查",
+      "url": "https://astral.sh/blog/ty-1.0"
+    },
+    {
+      "title": "ty 1.0：用增量分析加快 Python 类型检查 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50717444"
+    },
+    {
+      "title": "AT Protocol Spaces 公测：用开放社交账号做小群共享",
+      "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+    },
+    {
+      "title": "AT Protocol Spaces 公测：用开放社交账号做小群共享 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50719485"
+    },
+    {
+      "title": "从插线到写提示词，编程这门手艺变了什么？",
+      "url": "https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too"
+    },
+    {
+      "title": "让算法先画实验图，物理学家再问它为何有效",
+      "url": "https://www.quantamagazine.org/ai-comes-up-with-bizarre-physics-experiments-but-they-work-20250721/"
+    }
+  ],
+  "public_reviewed": true
+}

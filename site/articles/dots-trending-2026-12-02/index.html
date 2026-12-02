@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-02">2026-12-02</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 12 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">🔧 开源热榜</a></li><li><a href="#section-10">🧠 AI/模型</a></li><li><a href="#section-23">🔥 热议话题</a></li><li><a href="#section-33">🔬 科学/人文</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">🔧 开源热榜</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/oxc-project/tsrs" rel="noreferrer">oxc-project/tsrs</a></h3>
+<p class="item-meta">⭐+19 · GitHub Rust 日榜</p>
+<p>tsrs 用 Rust 重写 TypeScript 7 的编译器和语言服务，目标是保留现有的类型检查能力，同时减少耗时和内存开销。<br>它仍是预发行版。如果要替换现有工具，可以先在自己的项目上比较两边报出的类型错误。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/deepseek-ai/DeepEP" rel="noreferrer">deepseek-ai/DeepEP</a></h3>
+<p class="item-meta">⭐+4 · GitHub CUDA 日榜</p>
+<p>DeepEP 为 MoE 专家并行提供 GPU 通信算子，把 token 发给持有相应专家的设备，再收回计算结果。<br>它支持用 FP8 分发。调试多卡 MoE 时，可以单独测分发与合并的耗时，判断瓶颈在通信还是专家计算。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/janhq/jan" rel="noreferrer">janhq/jan</a></h3>
+<p class="item-meta">⭐+23 · GitHub Rust 日榜</p>
+<p>Jan 是开源桌面应用，可在本机下载并运行语言模型，也能接入云端模型。<br>它能把本地模型通过兼容 OpenAI 格式的接口提供给其他程序，方便复用现有脚本来比较模型。</p>
+</article>
+<h2 id="section-10">🧠 AI/模型</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/baidu/Unlimited-SVG" rel="noreferrer">Unlimited SVG：把位图重画成可编辑 SVG</a></h3>
+<p class="item-meta">Hugging Face 热门第 3 · 2026-12-01 发布</p>
+<p>百度的 Unlimited SVG 先把 2048×2048 的输入图像编码成 1024 个视觉 token，再输出可逐项修改的 SVG。<br>适合把示意图转成可编辑的素材；要复用时，尤其值得逐项核对小字、细线和几何位置。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B" rel="noreferrer">Clipstral：让文字、图片和视频共用一个向量空间</a></h3>
+<p class="item-meta">Hugging Face 热门第 9</p>
+<p>Mistral 的双编码器把多语文本、图片和视频映射到同一个 1024 维空间，可以用文字找素材，也能用素材反查文字。<br>视频各帧之间可以交换信息；官方训练和评测每段使用 16 帧。如果关键画面一闪而过，值得单独检查能不能检索到。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://pytorch.org/blog/torchtlx/" rel="noreferrer">TorchTLX：让编译器选专用算子，也选怎么融合</a></h3>
+<p class="item-meta">2026-12-01·PyTorch</p>
+<p>把面向 NVIDIA 和 AMD 的矩阵乘与注意力内核接入 torch.compile，编译器按形状、布局和实测性能为当前计算图选实现。<br>H100 的双 LayerNorm 示例把归约前后的中间值留在片上，省去一次 12 MiB 的显存写入和读回，内核耗时从 48.6 降到 36.5 微秒。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://lucumr.pocoo.org/2026/9/29/deser/" rel="noreferrer">Rust 反序列化：换谁来驱动解析，能解决什么？</a></h3>
+<p class="item-meta">深度精选·2026-09-29·Armin Ronacher</p>
+<p>Serde 由目标类型索要下一个值；Deser 反过来，由格式解析器推送事件，把嵌套状态留在堆上，等下一段输入到了再继续。<br>文章用 Rust 代码对照缓冲与报错定位的差异，也说明代价：它有动态分发开销，且放弃了 Protobuf 这类非自描述格式。</p>
+</article>
+<h2 id="section-23">🔥 热议话题</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://adventofcode.com/2026" rel="noreferrer">Advent of Code 2026 开启：用任意语言练编程解题</a></h3>
+<p class="item-meta">HN 743 分／4 条评论（抓取时累计）</p>
+<p>Eric Wastl 的年度编程日历回归，题目可以用任意语言解答，完成当天第一题后才会解锁第二题。<br>第一天从清单中出现频率最高的三个编号入手，适合拿来练习计数和排序。<br><a href="https://news.ycombinator.com/item?id=50714945" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://astral.sh/blog/ty-1.0" rel="noreferrer">ty 1.0：用增量分析加快 Python 类型检查</a></h3>
+<p class="item-meta">HN 417 分／104 条评论（抓取时累计） · 2026-12-01</p>
+<p>Astral 发布用 Rust 编写的 Python 类型检查器和语言服务器 ty 1.0。代码改动后，编辑器可以复用未受影响的分析结果。<br>官方在 18 个公开项目里做无缓存的命令行检查，ty 在 16 个项目中最快，PyTorch 则由 Pyrefly 领先。<br><a href="https://news.ycombinator.com/item?id=50717444" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live" rel="noreferrer">AT Protocol Spaces 公测：用开放社交账号做小群共享</a></h3>
+<p class="item-meta">HN 215 分／94 条评论（抓取时累计） · 2026-12-01</p>
+<p>Spaces 把原本面向公开发布的 AT Protocol 扩展到私密相册、小群讨论等场景。用户可用已有账号登录支持它的应用。<br>空间是授权边界：获准进入的人或应用可读取整个空间的数据，分享前要想清楚哪些内容适合放在一起。<br><a href="https://news.ycombinator.com/item?id=50719485" rel="noreferrer">HN 讨论</a></p>
+</article>
+<h2 id="section-33">🔬 科学/人文</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too" rel="noreferrer">从插线到写提示词，编程这门手艺变了什么？</a></h3>
+<p class="item-meta">Aeon · 2026-12-01 · Samuel Arbesman</p>
+<p>文章从 ENIAC 的插线编程写到高级语言，再到用自然语言给 AI 交代任务，回顾程序员表达意图的方式怎样变化。<br>作者把持续参与设计、反复校验，与只交代目标、验收成品放在一起，追问哪些判断仍应由人掌握。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.quantamagazine.org/ai-comes-up-with-bizarre-physics-experiments-but-they-work-20250721/" rel="noreferrer">让算法先画实验图，物理学家再问它为何有效</a></h3>
+<p class="item-meta">Quanta · 往期佳作 · 2025-07-21 · Anil Ananthaswamy</p>
+<p>研究者让算法搜索引力波探测器的光学布局，再由物理学家解释哪些布局能压低量子噪声。这些设计仍是计算结果，现役 LIGO 尚未据此升级。<br>另一个光学方案已在实验室验证：让光子对的来源无法区分，即可让两个没有直接相互作用的光子产生纠缠。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://github.com/oxc-project/tsrs" rel="noreferrer">oxc-project/tsrs</a></li><li><a href="https://github.com/deepseek-ai/DeepEP" rel="noreferrer">deepseek-ai/DeepEP</a></li><li><a href="https://github.com/janhq/jan" rel="noreferrer">janhq/jan</a></li><li><a href="https://huggingface.co/baidu/Unlimited-SVG" rel="noreferrer">Unlimited SVG：把位图重画成可编辑 SVG</a></li><li><a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B" rel="noreferrer">Clipstral：让文字、图片和视频共用一个向量空间</a></li><li><a href="https://pytorch.org/blog/torchtlx/" rel="noreferrer">TorchTLX：让编译器选专用算子，也选怎么融合</a></li><li><a href="https://lucumr.pocoo.org/2026/9/29/deser/" rel="noreferrer">Rust 反序列化：换谁来驱动解析，能解决什么？</a></li><li><a href="https://adventofcode.com/2026" rel="noreferrer">Advent of Code 2026 开启：用任意语言练编程解题</a></li><li><a href="https://news.ycombinator.com/item?id=50714945" rel="noreferrer">Advent of Code 2026 开启：用任意语言练编程解题 · HN 讨论</a></li><li><a href="https://astral.sh/blog/ty-1.0" rel="noreferrer">ty 1.0：用增量分析加快 Python 类型检查</a></li><li><a href="https://news.ycombinator.com/item?id=50717444" rel="noreferrer">ty 1.0：用增量分析加快 Python 类型检查 · HN 讨论</a></li><li><a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live" rel="noreferrer">AT Protocol Spaces 公测：用开放社交账号做小群共享</a></li><li><a href="https://news.ycombinator.com/item?id=50719485" rel="noreferrer">AT Protocol Spaces 公测：用开放社交账号做小群共享 · HN 讨论</a></li><li><a href="https://aeon.co/essays/programming-existed-before-code-it-will-survive-ai-too" rel="noreferrer">从插线到写提示词，编程这门手艺变了什么？</a></li><li><a href="https://www.quantamagazine.org/ai-comes-up-with-bizarre-physics-experiments-but-they-work-20250721/" rel="noreferrer">让算法先画实验图，物理学家再问它为何有效</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-02 · 112 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
