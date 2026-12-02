@@ -1,6 +1,16 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-02",
+      "disclosures": 1,
+      "id": "interdisciplinary-transfer-2026-12-02",
+      "images": [],
+      "revision": 1,
+      "series": "跨学科偷师",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-02",
       "disclosures": 0,
@@ -1227,9 +1237,9 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 112,
+  "articles_count": 113,
   "channels": {
-    "exploration": 52,
+    "exploration": 53,
     "trending": 60
   },
   "end": "2026-12-02",
