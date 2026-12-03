@@ -1,6 +1,16 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-03",
+      "disclosures": 1,
+      "id": "japanese-daily-life-2026-12-03",
+      "images": [],
+      "revision": 1,
+      "series": "日语生活碎片",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-03",
       "disclosures": 0,
@@ -1247,9 +1257,9 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 114,
+  "articles_count": 115,
   "channels": {
-    "exploration": 53,
+    "exploration": 54,
     "trending": 61
   },
   "end": "2026-12-03",
