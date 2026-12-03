@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-03">2026-12-03</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 11 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">🔧 开源热榜</a></li><li><a href="#section-10">🧠 AI/模型</a></li><li><a href="#section-23">🔥 热议话题</a></li><li><a href="#section-33">🔬 科学/人文</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">🔧 开源热榜</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/pgvector/pgvector" rel="noreferrer">pgvector/pgvector</a></h3>
+<p class="item-meta">⭐+16 · GitHub C 日榜</p>
+<p>pgvector 给 PostgreSQL 增加精确和近似向量检索，同一条 SQL 可以同时比较向量、筛选业务字段。<br>做召回原型时，可以先拿精确结果做对照，再测 HNSW 或 IVFFlat 的召回率和延迟，尤其要单独看加上业务过滤后的表现。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/meta/zstd" rel="noreferrer">meta/zstd</a></h3>
+<p class="item-meta">⭐+16 · GitHub C 日榜</p>
+<p>Zstandard 是一种无损压缩格式，仓库提供 C 语言参考实现及命令行工具，可通过不同压缩级别平衡速度和体积。<br>要压缩训练日志或离线数据，可以用真实样本分别测压缩耗时、解压耗时和输出体积，再决定级别。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/karpathy/llm.c" rel="noreferrer">karpathy/llm.c</a></h3>
+<p class="item-meta">⭐+7 · GitHub CUDA 日榜</p>
+<p>llm.c 用 C 和 CUDA 实现 GPT 系列的预训练，并提供可对照的 PyTorch 版本。<br>从单文件的 CPU FP32 版本可以追清一次训练迭代，再对照 CUDA 版看看哪些计算放到了 GPU 上。</p>
+</article>
+<h2 id="section-10">🧠 AI/模型</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noreferrer">Amazon Ergo：1.1 万亿参数的开放权重 MoE</a></h3>
+<p class="item-meta">Hugging Face 热门第 1</p>
+<p>Amazon 的 Ergo 面向软件工程长任务：总计 1.1 万亿参数，每个 token 激活约 550 亿，上下文上限约 100 万 token。<br>官方 MXFP4 权重仍约 626 GB，做本地评测前要先核对实际部署所需的显存和硬件。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b" rel="noreferrer">Granite Docling V2 2B：文档解析保留坐标和阅读顺序</a></h3>
+<p class="item-meta">Hugging Face 热门第 10</p>
+<p>IBM 将页面图像解析成 DocLang，保留文字、表格、公式和阅读顺序。<br>解析出的元素还能用坐标定位回原页，便于核对抽取是否正确，再导出 Markdown、HTML 或 JSON。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/" rel="noreferrer">TorchCodec 1.0：把视频解码拆成可并行的三步</a></h3>
+<p class="item-meta">2026-12-02·PyTorch</p>
+<p>TorchCodec 1.0 把读出压缩包、解码和色彩转换拆成独立接口，可把不同阶段放到不同线程，也能直接取出还没转成 RGB 的 YUV 帧。<br>如果视频训练的瓶颈在预处理，可以分别测三段耗时，再决定让哪些阶段并行；实际收益取决于硬件和输入。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://iclr-blogposts.github.io/2026/blog/2026/discretisation-invariance/" rel="noreferrer">训练用 64 个采样点，换成 512 个还准吗？</a></h3>
+<p class="item-meta">深度精选·2026-04-27·ICLR Blogposts</p>
+<p>同一条连续曲线，网格越密，固定尺寸卷积看到的实际范围越小；傅里叶神经算子则按相同的频率模式处理不同采样密度。<br>在两项方程求解实验中，64 点训练的傅里叶神经算子和 DeepONet 换到更密的网格后误差变化较小，但也没有随网格加密明显变准；文章更推荐把低分辨率用于低成本调参。</p>
+</article>
+<h2 id="section-23">🔥 热议话题</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0" rel="noreferrer">TinyGo 0.45 扩展反射能力，初步支持 ESP32-P4</a></h3>
+<p class="item-meta">HN 298 分／48 条评论（抓取时累计） · 原文 2026-12-01</p>
+<p>TinyGo 0.45 让程序能在运行时通过反射构造类型、调用函数和方法；改进的逃逸分析也让更多值能留在栈上。<br>新版初步支持 ESP32-P4，同时把工具链的最低要求提高到 Go 1.26，升级前要先检查版本。<br><a href="https://news.ycombinator.com/item?id=50724771" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://8e9f.github.io/amber_eye/" rel="noreferrer">Amber Eye：从零训练一个《杀戮尖塔》玩家</a></h3>
+<p class="item-meta">HN 171 分／83 条评论（抓取时累计）</p>
+<p>作者采用类似 AlphaZero 的方法，让模型从反复模拟对局中学习，实战时用树搜索决定怎么出牌和构筑牌组。<br>在作者的 100 局铁甲战士最高进阶挑战中，它赢了 90 局；每步约搜索 26 万个局面，胜率需要和这笔计算开销一起看。<br><a href="https://news.ycombinator.com/item?id=50733552" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://engineering.moab.com/posts/subminute-ci/" rel="noreferrer">Moab 怎样把 CI 耗时的中位数压到一分钟内</a></h3>
+<p class="item-meta">HN 130 分／48 条评论（抓取时累计） · 原文 2026-11-27</p>
+<p>Moab 用历史耗时安排执行顺序，把长测试提前分摊到多个进程，同时复用容器镜像和数据库快照。<br>团队报告 CI 耗时中位数降到约 59 秒，并保留了全量单元测试。<br><a href="https://news.ycombinator.com/item?id=50732761" rel="noreferrer">HN 讨论</a></p>
+</article>
+<h2 id="section-33">🔬 科学/人文</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/" rel="noreferrer">三个人分八件物品，为什么可能怎么分都达不到公平？</a></h3>
+<p class="item-meta">Quanta · 2026-12-02 · Erica Klarreich</p>
+<p>文章考察一种公平标准：从别人的一份中任意拿掉一件物品后，你按自己的偏好比较，都不会再觉得那一份比自己的好。<br>研究者先用逻辑求解器找到三人分八件的反例，再写出证明。反例允许物品搭配影响价值，不能把各件的估值简单相加。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://github.com/pgvector/pgvector" rel="noreferrer">pgvector/pgvector</a></li><li><a href="https://github.com/meta/zstd" rel="noreferrer">meta/zstd</a></li><li><a href="https://github.com/karpathy/llm.c" rel="noreferrer">karpathy/llm.c</a></li><li><a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noreferrer">Amazon Ergo：1.1 万亿参数的开放权重 MoE</a></li><li><a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b" rel="noreferrer">Granite Docling V2 2B：文档解析保留坐标和阅读顺序</a></li><li><a href="https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/" rel="noreferrer">TorchCodec 1.0：把视频解码拆成可并行的三步</a></li><li><a href="https://iclr-blogposts.github.io/2026/blog/2026/discretisation-invariance/" rel="noreferrer">训练用 64 个采样点，换成 512 个还准吗？</a></li><li><a href="https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0" rel="noreferrer">TinyGo 0.45 扩展反射能力，初步支持 ESP32-P4</a></li><li><a href="https://news.ycombinator.com/item?id=50724771" rel="noreferrer">TinyGo 0.45 扩展反射能力，初步支持 ESP32-P4 · HN 讨论</a></li><li><a href="https://8e9f.github.io/amber_eye/" rel="noreferrer">Amber Eye：从零训练一个《杀戮尖塔》玩家</a></li><li><a href="https://news.ycombinator.com/item?id=50733552" rel="noreferrer">Amber Eye：从零训练一个《杀戮尖塔》玩家 · HN 讨论</a></li><li><a href="https://engineering.moab.com/posts/subminute-ci/" rel="noreferrer">Moab 怎样把 CI 耗时的中位数压到一分钟内</a></li><li><a href="https://news.ycombinator.com/item?id=50732761" rel="noreferrer">Moab 怎样把 CI 耗时的中位数压到一分钟内 · HN 讨论</a></li><li><a href="https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/" rel="noreferrer">三个人分八件物品，为什么可能怎么分都达不到公平？</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-03 · 114 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>

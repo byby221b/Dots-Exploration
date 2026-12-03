@@ -1,0 +1,228 @@
+{
+  "id": "dots-trending-2026-12-03",
+  "revision": 1,
+  "date": "2026-12-03",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 11 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。",
+  "topics": [
+    "开源",
+    "AI与模型",
+    "技术讨论",
+    "科学与人文"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔧 开源热榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "[pgvector/pgvector](https://github.com/pgvector/pgvector)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+16 · GitHub C 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "pgvector 给 PostgreSQL 增加精确和近似向量检索，同一条 SQL 可以同时比较向量、筛选业务字段。\n做召回原型时，可以先拿精确结果做对照，再测 HNSW 或 IVFFlat 的召回率和延迟，尤其要单独看加上业务过滤后的表现。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[meta/zstd](https://github.com/meta/zstd)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+16 · GitHub C 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "Zstandard 是一种无损压缩格式，仓库提供 C 语言参考实现及命令行工具，可通过不同压缩级别平衡速度和体积。\n要压缩训练日志或离线数据，可以用真实样本分别测压缩耗时、解压耗时和输出体积，再决定级别。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[karpathy/llm.c](https://github.com/karpathy/llm.c)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+7 · GitHub CUDA 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "llm.c 用 C 和 CUDA 实现 GPT 系列的预训练，并提供可对照的 PyTorch 版本。\n从单文件的 CPU FP32 版本可以追清一次训练迭代，再对照 CUDA 版看看哪些计算放到了 GPU 上。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🧠 AI/模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Amazon Ergo：1.1 万亿参数的开放权重 MoE](https://huggingface.co/Amazon-FMR/Ergo)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face 热门第 1"
+    },
+    {
+      "type": "paragraph",
+      "text": "Amazon 的 Ergo 面向软件工程长任务：总计 1.1 万亿参数，每个 token 激活约 550 亿，上下文上限约 100 万 token。\n官方 MXFP4 权重仍约 626 GB，做本地评测前要先核对实际部署所需的显存和硬件。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Granite Docling V2 2B：文档解析保留坐标和阅读顺序](https://huggingface.co/ibm-granite/granite-docling-v2-2b)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face 热门第 10"
+    },
+    {
+      "type": "paragraph",
+      "text": "IBM 将页面图像解析成 DocLang，保留文字、表格、公式和阅读顺序。\n解析出的元素还能用坐标定位回原页，便于核对抽取是否正确，再导出 Markdown、HTML 或 JSON。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[TorchCodec 1.0：把视频解码拆成可并行的三步](https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-02·PyTorch"
+    },
+    {
+      "type": "paragraph",
+      "text": "TorchCodec 1.0 把读出压缩包、解码和色彩转换拆成独立接口，可把不同阶段放到不同线程，也能直接取出还没转成 RGB 的 YUV 帧。\n如果视频训练的瓶颈在预处理，可以分别测三段耗时，再决定让哪些阶段并行；实际收益取决于硬件和输入。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[训练用 64 个采样点，换成 512 个还准吗？](https://iclr-blogposts.github.io/2026/blog/2026/discretisation-invariance/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选·2026-04-27·ICLR Blogposts"
+    },
+    {
+      "type": "paragraph",
+      "text": "同一条连续曲线，网格越密，固定尺寸卷积看到的实际范围越小；傅里叶神经算子则按相同的频率模式处理不同采样密度。\n在两项方程求解实验中，64 点训练的傅里叶神经算子和 DeepONet 换到更密的网格后误差变化较小，但也没有随网格加密明显变准；文章更推荐把低分辨率用于低成本调参。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔥 热议话题"
+    },
+    {
+      "type": "paragraph",
+      "text": "[TinyGo 0.45 扩展反射能力，初步支持 ESP32-P4](https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 298 分／48 条评论（抓取时累计） · 原文 2026-12-01"
+    },
+    {
+      "type": "paragraph",
+      "text": "TinyGo 0.45 让程序能在运行时通过反射构造类型、调用函数和方法；改进的逃逸分析也让更多值能留在栈上。\n新版初步支持 ESP32-P4，同时把工具链的最低要求提高到 Go 1.26，升级前要先检查版本。\n[HN 讨论](https://news.ycombinator.com/item?id=50724771)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Amber Eye：从零训练一个《杀戮尖塔》玩家](https://8e9f.github.io/amber_eye/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 171 分／83 条评论（抓取时累计）"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者采用类似 AlphaZero 的方法，让模型从反复模拟对局中学习，实战时用树搜索决定怎么出牌和构筑牌组。\n在作者的 100 局铁甲战士最高进阶挑战中，它赢了 90 局；每步约搜索 26 万个局面，胜率需要和这笔计算开销一起看。\n[HN 讨论](https://news.ycombinator.com/item?id=50733552)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Moab 怎样把 CI 耗时的中位数压到一分钟内](https://engineering.moab.com/posts/subminute-ci/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 130 分／48 条评论（抓取时累计） · 原文 2026-11-27"
+    },
+    {
+      "type": "paragraph",
+      "text": "Moab 用历史耗时安排执行顺序，把长测试提前分摊到多个进程，同时复用容器镜像和数据库快照。\n团队报告 CI 耗时中位数降到约 59 秒，并保留了全量单元测试。\n[HN 讨论](https://news.ycombinator.com/item?id=50732761)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔬 科学/人文"
+    },
+    {
+      "type": "paragraph",
+      "text": "[三个人分八件物品，为什么可能怎么分都达不到公平？](https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Quanta · 2026-12-02 · Erica Klarreich"
+    },
+    {
+      "type": "paragraph",
+      "text": "文章考察一种公平标准：从别人的一份中任意拿掉一件物品后，你按自己的偏好比较，都不会再觉得那一份比自己的好。\n研究者先用逻辑求解器找到三人分八件的反例，再写出证明。反例允许物品搭配影响价值，不能把各件的估值简单相加。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "pgvector/pgvector",
+      "url": "https://github.com/pgvector/pgvector"
+    },
+    {
+      "title": "meta/zstd",
+      "url": "https://github.com/meta/zstd"
+    },
+    {
+      "title": "karpathy/llm.c",
+      "url": "https://github.com/karpathy/llm.c"
+    },
+    {
+      "title": "Amazon Ergo：1.1 万亿参数的开放权重 MoE",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "title": "Granite Docling V2 2B：文档解析保留坐标和阅读顺序",
+      "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+    },
+    {
+      "title": "TorchCodec 1.0：把视频解码拆成可并行的三步",
+      "url": "https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/"
+    },
+    {
+      "title": "训练用 64 个采样点，换成 512 个还准吗？",
+      "url": "https://iclr-blogposts.github.io/2026/blog/2026/discretisation-invariance/"
+    },
+    {
+      "title": "TinyGo 0.45 扩展反射能力，初步支持 ESP32-P4",
+      "url": "https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0"
+    },
+    {
+      "title": "TinyGo 0.45 扩展反射能力，初步支持 ESP32-P4 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50724771"
+    },
+    {
+      "title": "Amber Eye：从零训练一个《杀戮尖塔》玩家",
+      "url": "https://8e9f.github.io/amber_eye/"
+    },
+    {
+      "title": "Amber Eye：从零训练一个《杀戮尖塔》玩家 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50733552"
+    },
+    {
+      "title": "Moab 怎样把 CI 耗时的中位数压到一分钟内",
+      "url": "https://engineering.moab.com/posts/subminute-ci/"
+    },
+    {
+      "title": "Moab 怎样把 CI 耗时的中位数压到一分钟内 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50732761"
+    },
+    {
+      "title": "三个人分八件物品，为什么可能怎么分都达不到公平？",
+      "url": "https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/"
+    }
+  ],
+  "public_reviewed": true
+}
