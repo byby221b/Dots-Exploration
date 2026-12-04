@@ -1,0 +1,180 @@
+{
+  "id": "dots-trending-2026-12-04",
+  "revision": 1,
+  "date": "2026-12-04",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 8 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。",
+  "topics": [
+    "开源",
+    "AI与模型",
+    "技术讨论",
+    "科学与人文"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔧 开源热榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "[mirage-project/mirage](https://github.com/mirage-project/mirage)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+5 · GitHub CUDA 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mirage 把多卡语言模型推理中的计算和通信合到一个常驻 GPU 内核里，减少反复启动内核的开销。\n仓库给了 Qwen3-8B 的执行时间线，可用来观察融合前后 GPU 的空档；收益要按模型和硬件另测。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[zephyrproject-rtos/zephyr](https://github.com/zephyrproject-rtos/zephyr)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+13 · GitHub C 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "Zephyr 是面向资源受限设备的实时操作系统，常见用途包括传感器和物联网网关。\n同一个小型内核支持 ARM、RISC-V 等架构；做原型前可以先核对现成的板级支持和示例。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[solidjs/solid](https://github.com/solidjs/solid)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+18 · GitHub TypeScript 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "Solid 将 JSX 编译为对网页元素的操作，状态变化时只更新依赖它的表达式。\nREADME 的计数按钮是个小例子：组件函数只运行一次，之后改变计数只更新对应的文本。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🧠 AI/模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Mamba 叠得更深，就能记得更久吗？](https://iclr-blogposts.github.io/2026/blog/2026/fixing-bottlenecks-in-state-space-models/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选·2026-04-27·ICLR Blogposts"
+    },
+    {
+      "type": "paragraph",
+      "text": "每步更新都可能让部分过去的信息变淡。多叠几层能扩大有效记忆范围，但层数继续增加时，不同位置的表示可能越变越像。\n文章对比了两种专门的状态通道：一种累积历史，另一种每步重置、保留当前信息。它们在长距离关联召回实验中起到不同作用。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔥 热议话题"
+    },
+    {
+      "type": "paragraph",
+      "text": "[开放权重模型差多远？把评测分数换算成时间](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 494 分／415 条评论（抓取时累计） · 原文 2026-12-03"
+    },
+    {
+      "type": "paragraph",
+      "text": "Raschka 用同一个能力指数对照：开放权重模型发布时，最早达到同等分数的闭权重模型已发布多久？\n几个旗舰模型在各自发布当天落后约两到六个月；结果取决于所选评测和模型，不宜推广到具体任务。\n[HN 讨论](https://news.ycombinator.com/item?id=50748168)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[NixOS 26.11 发布，更新 GNOME 与 GCC](https://nixos.org/blog/announcements/2026/nixos-2611/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 350 分／149 条评论（抓取时累计） · 原文 2026-12-03"
+    },
+    {
+      "type": "paragraph",
+      "text": "NixOS 26.11 将 GNOME 更新到 51、GCC 更新到 16，并新增 135 个可组合的系统配置模块。\n新版本的常规修复和安全更新将持续至 2027 年 6 月 30 日；旧版 26.05 的安全维护到今年年底结束。\n[HN 讨论](https://news.ycombinator.com/item?id=50751083)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[一张 RTX 4090 怎样跑 748B 模型？把大部分权重放在主机内存](https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 162 分／36 条评论（抓取时累计）"
+    },
+    {
+      "type": "paragraph",
+      "text": "Axel Labs 用一张 24 GB RTX 4090 和一颗 EPYC 运行原始精度的 DeepSeek-V4.1-Flash，进程还占用了约 468 GiB 主机内存。\n生成 SVG 的单次演示是每秒 78.76 个 token；同机另测 18 个短请求，平均每秒 42.81 个。评估部署速度要看自己的负载。\n[HN 讨论](https://news.ycombinator.com/item?id=50751970)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔬 科学/人文"
+    },
+    {
+      "type": "paragraph",
+      "text": "[为什么调停争端的人，很少被当成领袖？](https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Aeon · 2026-12-03 · Zachary H Garfield"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者整理了 59 个非工业社会逾千条关于领导者的描述。组织合作、提供建议和调停争端，是许多女性获得影响力的方式。\n文章据此追问：如果只把发号施令视作领导力，会漏掉哪些维系合作的人？这些历史案例本身不能解释当代选举结果。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "mirage-project/mirage",
+      "url": "https://github.com/mirage-project/mirage"
+    },
+    {
+      "title": "zephyrproject-rtos/zephyr",
+      "url": "https://github.com/zephyrproject-rtos/zephyr"
+    },
+    {
+      "title": "solidjs/solid",
+      "url": "https://github.com/solidjs/solid"
+    },
+    {
+      "title": "Mamba 叠得更深，就能记得更久吗？",
+      "url": "https://iclr-blogposts.github.io/2026/blog/2026/fixing-bottlenecks-in-state-space-models/"
+    },
+    {
+      "title": "开放权重模型差多远？把评测分数换算成时间",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html"
+    },
+    {
+      "title": "开放权重模型差多远？把评测分数换算成时间 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50748168"
+    },
+    {
+      "title": "NixOS 26.11 发布，更新 GNOME 与 GCC",
+      "url": "https://nixos.org/blog/announcements/2026/nixos-2611/"
+    },
+    {
+      "title": "NixOS 26.11 发布，更新 GNOME 与 GCC · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50751083"
+    },
+    {
+      "title": "一张 RTX 4090 怎样跑 748B 模型？把大部分权重放在主机内存",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
+    },
+    {
+      "title": "一张 RTX 4090 怎样跑 748B 模型？把大部分权重放在主机内存 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50751970"
+    },
+    {
+      "title": "为什么调停争端的人，很少被当成领袖？",
+      "url": "https://aeon.co/essays/why-dont-voters-elect-women-women-do-lead-and-lead-well"
+    }
+  ],
+  "public_reviewed": true
+}
