@@ -1,6 +1,16 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-05",
+      "disclosures": 2,
+      "id": "interview-challenge-2026-12-05",
+      "images": [],
+      "revision": 1,
+      "series": "每周面试挑战",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-05",
       "disclosures": 0,
@@ -1292,9 +1302,9 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 118,
+  "articles_count": 119,
   "channels": {
-    "exploration": 55,
+    "exploration": 56,
     "trending": 63
   },
   "end": "2026-12-05",
