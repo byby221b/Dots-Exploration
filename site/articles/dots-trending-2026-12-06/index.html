@@ -1,49 +1,44 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-06">2026-12-06</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">🔧 开源热榜</a></li><li><a href="#section-10">🧠 AI/模型</a></li><li><a href="#section-17">🔥 热议话题</a></li><li><a href="#section-27">🔬 科学/人文</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">🔧 开源热榜</h2>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-06">2026-12-06</time> / 修订 2</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-17">🔧 开源新锐</a></li><li><a href="#section-21">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
 <article class="trend-item">
-<h3 class="item-title"><a href="https://github.com/jundot/omlx" rel="noreferrer">oMLX：在 Apple Silicon 上复用多轮推理缓存</a></h3>
-<p class="item-meta">⭐+81 · GitHub 总日榜</p>
-<p>oMLX 在 Apple Silicon 上提供本地推理服务。它把多个请求合进连续更新的批次，并把注意力缓存分层放在内存和 SSD。<br>多轮对话复用已有前缀时，可分别测内存命中、SSD 命中和冷启动的延迟，再决定哪些缓存值得留到下一轮。</p>
+<h3 class="item-title"><a href="https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html" rel="noreferrer">Octave KV：vLLM 中面向 AMD GPU 的原生 3-bit KV-Cache 量化与算子设计</a></h3>
+<p class="item-meta">ROCm Blogs · 2026-12-06</p>
+<p>Octave KV 是集成于 vLLM 的 AMD GPU 原生 3-bit KV-Cache（键值缓存）后端。它在随机旋转与 Lloyd-Max 码本上引入三项设计：Key 的 64 维 RoPE（旋转位置编码）独立用 4-bit、其余用 3-bit 稳定长程精度；采用 x · x̂ = ‖x‖<sup>2</sup> 保范数缩放消除内积衰减；Value 经 Walsh-Hadamard 变换后将缩放因子折叠进 Softmax，使 PV 直接在 fp16 WMMA/MFMA 执行。 工程上，四卡 RX 7900 XTX 容量达 fp16 的 4.6 倍（207 万 Token），380k 长度 NLL 仅增 0.0015 nats，并支持图捕获式 MTP（多 Token 预测）验证。其优势集中于 AMD RDNA3/CDNA3 长序列显存瓶颈场景，跨架构复用需重写内核。</p>
 </article>
 <article class="trend-item">
-<h3 class="item-title"><a href="https://github.com/Infisical/infisical" rel="noreferrer">Infisical：统一管理凭据和证书的生命周期</a></h3>
-<p class="item-meta">⭐+499 · GitHub 总日榜</p>
-<p>Infisical 集中保存应用凭据和证书，并提供版本历史、定期轮换和按需生成的短期凭据。<br>在实验平台里，可以让实验代码按权限领取凭据，少在配置文件里长期保存密钥。</p>
+<h3 class="item-title"><a href="https://bair.berkeley.edu/blog/2026/12/05/fantasticml/" rel="noreferrer">FantasticML：面向自动化机器学习科研的多基线、多尺度实证基准</a></h3>
+<p class="item-meta">BAIR Blog · 2026-12-05</p>
+<p>BAIR 联合多校发布自动化科研（Auto Research）基准 FantasticML，旨在解决经验性机器学习缺乏可信验证框架的瓶颈。该基准由各子领域专家精选 48 个前沿研究命题，围绕完整方法系谱展开评测：每项任务复现中位数 10 个竞品基线（4–34 个）并在多尺度模型与数据配置（中位数 4 组）下测试，如 MoE 预训练优化器任务就在三个模型尺度上对比 27 种优化器；智能体仅允许修改目标组件代码，严格隔离外部变量干扰。 在此验证体系下，前沿智能体在几乎所有任务上均超越人类 SOTA，并产出少量新机制。但专家评审显示，当前方案多停留在既有技巧的组合挖掘，缺乏对基线失效根因的诊断，不同智能体亦频繁收敛至相同设计，且固定组件隔离边界也限制了跨模块联合创新。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" rel="noreferrer">Qwen4-35B-A3B 开源及 vLLM Day-0 极速推理与零误差 RL 支持</a></h3>
+<p class="item-meta">vLLM Blog · Hugging Face · 2026-12-04</p>
+<p>Qwen4-35B-A3B（35B 总参、3B 激活）融合 30 层 Gated DeltaNet 与 10 层稀疏注意力（QSA），原生适配 NVFP4 KV-Cache（1M 上下文仅占 8 GiB），并将 20B N-gram 表卸载至主机内存。vLLM 首日支持单卡 1M 推理及与 Megatron-LM 零比特误差的 RL 同步；因激活参数小，解码延迟高度敏感于 CPU 调度与采样开销。<br>相关延伸：<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noreferrer">Qwen/Qwen4-35B-A3B</a> · <a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" rel="noreferrer">unsloth/Qwen4-35B-A3B-GGUF</a></p>
 </article>
 <article class="trend-item">
-<h3 class="item-title"><a href="https://github.com/karpathy/autoresearch" rel="noreferrer">Karpathy 的 autoresearch：每轮给候选改动五分钟</a></h3>
-<p class="item-meta">⭐+277 · GitHub Python 日榜</p>
-<p>项目把每轮小语言模型训练限定为五分钟，比较验证集的每字节平均预测损失，决定是否保留修改。<br>它给出了一个等时预算的筛选基线。选出候选后，还要延长训练检查排序是否稳定。</p>
-</article>
-<h2 id="section-10">🧠 AI/模型</h2>
-<article class="trend-item">
-<h3 class="item-title"><a href="https://bair.berkeley.edu/blog/2026/12/05/fantasticml/" rel="noreferrer">FantasticML：怎样判断 AI 找到的方法能复现？</a></h3>
-<p class="item-meta">2026-12-05 · Berkeley AI Research</p>
-<p>基准收录 48 个研究问题，每题至少有两位领域专家参与设计和复核。其中一个 MoE 预训练问题，在三个模型规模上复测了 27 种优化器。<br>评测把未见数据、换设置、扩规模和独立复跑分开，方便区分一次跑赢和换条件后仍有效。</p>
+<h3 class="item-title"><a href="https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/" rel="noreferrer">FlashInfer 合入 RTX Blackwell NVFP4 注意力寄存器复用内核</a></h3>
+<p class="item-meta">NVIDIA Technical Blog · 2026-12-06</p>
+<p>针对 RTX Blackwell（SM120）BF16 注意力的 MMA 算力瓶颈，优化版 SageAttention3 内核已合入 FlashInfer。它将 N128 分数块拆为两组 N64 寄存器槽，在 Softmax 打包为 NVFP4 后复用寄存器，实现跨块 QK 计算与 Softmax 重叠且省去双缓冲。该算子内核提速达 1.64 倍、世界模型端到端降延迟 15.34%，专用 SM120 架构且需对比 BF16 校验精度。</p>
 </article>
 <article class="trend-item">
-<h3 class="item-title"><a href="https://iclr-blogposts.github.io/2026/blog/2026/rethinking-diffusion-langevin/" rel="noreferrer">扩散模型怎样从噪声回到数据分布？</a></h3>
-<p class="item-meta">深度精选 · 2026-04-27 · ICLR Blogposts</p>
-<p>文章从服从目标分布的样本出发，先加噪，再按与加噪过程对应的反向条件分布抽样。样本可以变，这两步合起来保持目标分布。<br>再结合公式和换算表，看预测噪声、概率密度的梯度或速度这三种写法，以及随机与确定性采样的联系。</p>
+<h3 class="item-title"><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF" rel="noreferrer">Ternary Bonsai 2.5 27B：1.76-bit 三值量化实现 FP16 级智能体工具调用</a></h3>
+<p class="item-meta">Hugging Face Trending · Prism ML · 2026-12-06</p>
+<p>Ternary Bonsai 2.5 27B 基于 Qwen3.8-27B 架构采用旋转基三值量化（1.76 bit/权重），体积由 53.8 GB 压至 5.93 GB，并内置 MTP 草稿头将 GPU 解码提速 1.5–1.8 倍。其在五项工具调用基准均分 77.2 持平 FP16（77.7），编程任务达 FP16 的 90%；适合 10 GB 以内本地部署，但复杂编码仍有精度折损且 PTQ1_0 尚待合入 llama.cpp 上游。</p>
 </article>
-<h2 id="section-17">🔥 热议话题</h2>
+<h2 id="section-17">🔧 开源新锐</h2>
 <article class="trend-item">
-<h3 class="item-title"><a href="https://github.com/eslint/eslint/discussions/21626" rel="noreferrer">ESLint 为什么没有用 Rust 重写？</a></h3>
-<p class="item-meta">维护者原帖 12-03 · HN 快照 227 分 / 208 评</p>
-<p>维护者 Nicholas Zakas 解释，重写仍要兼容现有的 JavaScript 插件、解析器和规则，也会增加志愿者团队的迁移和维护成本。<br>如果目标是缩短检查时间，应该先测瓶颈，再把插件能否照常工作放进方案对比。<br><a href="https://news.ycombinator.com/item?id=50773224" rel="noreferrer">HN 讨论</a></p>
+<h3 class="item-title"><a href="https://github.com/jundot/omlx" rel="noreferrer">oMLX：面向 Apple Silicon 的连续批处理与 SSD 缓存本地推理服务</a></h3>
+<p class="item-meta">⭐+81 · GitHub 总日榜 · Python</p>
+<p>oMLX 是面向 Apple Silicon 的本地大语言模型推理服务，支持连续批处理（Continuous Batching）与 SSD 缓存机制，并可直接通过 macOS 菜单栏管理。该项目将服务端批调度与磁盘级缓存能力引入桌面端苹果芯片生态，适合本地多请求并发与内存受限场景；其运行边界严格限定于 macOS 与 Apple Silicon 硬件平台。</p>
+</article>
+<h2 id="section-21">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://microsoft.github.io/FreeHand/" rel="noreferrer">FreeHand：极简智能体框架实证“苦涩的教训”正重塑 Agent Harness</a></h3>
+<p class="item-meta">Hacker News · 399 points · Microsoft</p>
+<p>微软发布极简智能体框架 FreeHand，仅提供约 200 词环境说明、单一 Bash 接口（自定超时与自建脚本）及可由模型直接编辑的上下文文件，取消预设工作流与固定阈值压缩。跨五大领域 11 组测试中，它全面超越 Codex、Claude Code 与 Gemini CLI 官方框架，均分提升 5.1、成本降 49%、提速 17–62%。这一收益高度依赖前沿模型能力，在较弱模型上官方预设框架依然占优。</p>
 </article>
 <article class="trend-item">
-<h3 class="item-title"><a href="https://tinybrowser.ericc.ch/" rel="noreferrer">TinyBrowser：在网页里运行另一套浏览器引擎</a></h3>
-<p class="item-meta">HN 快照 · 172 分 / 61 评</p>
-<p>项目把 Rust 写的浏览器引擎编译成 WebAssembly，让它自行绘制页面，同时展示文档结构和无障碍树。<br>可以用演示对照网页结构和最后的画面；它已有部分兼容性测试结果，仍适合作为实验浏览器看待。<br><a href="https://news.ycombinator.com/item?id=50769304" rel="noreferrer">HN 讨论</a></p>
-</article>
-<article class="trend-item">
-<h3 class="item-title"><a href="https://www.openbridge.no/" rel="noreferrer">OpenBridge：为船桥和工业控制台整理界面组件</a></h3>
-<p class="item-meta">HN 快照 · 165 分 / 30 评</p>
-<p>项目把海事和工业界面的图标、组件和设计指南整理成可复用的设计系统，让不同厂商能用一致的方式显示状态和操作。<br>设计师可以从 Figma 库开始，开发者可以参考 Web Components。项目始于 2017 年，这次受到关注的是它的设计体系。<br><a href="https://news.ycombinator.com/item?id=50778049" rel="noreferrer">HN 讨论</a></p>
-</article>
-<h2 id="section-27">🔬 科学/人文</h2>
-<article class="trend-item">
-<h3 class="item-title"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/README.md" rel="noreferrer">OpenAI 预印本提出四维光滑庞加莱猜想的反例</a></h3>
-<p class="item-meta">2026-12-04 · OpenAI 预印本</p>
-<p>作者构造了一类与标准四维球面拓扑相同的空间，并用源自 Khovanov 同调的代数量论证，它们在光滑意义下不同。<br>结论针对四维的光滑版本。预印本仍待独立核验，不影响已经建立的拓扑版。<br><a href="https://news.ycombinator.com/item?id=50769342" rel="noreferrer">HN 讨论</a></p>
-</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://github.com/jundot/omlx" rel="noreferrer">oMLX：在 Apple Silicon 上复用多轮推理缓存</a></li><li><a href="https://github.com/Infisical/infisical" rel="noreferrer">Infisical：统一管理凭据和证书的生命周期</a></li><li><a href="https://github.com/karpathy/autoresearch" rel="noreferrer">Karpathy 的 autoresearch：每轮给候选改动五分钟</a></li><li><a href="https://bair.berkeley.edu/blog/2026/12/05/fantasticml/" rel="noreferrer">FantasticML：怎样判断 AI 找到的方法能复现？</a></li><li><a href="https://iclr-blogposts.github.io/2026/blog/2026/rethinking-diffusion-langevin/" rel="noreferrer">扩散模型怎样从噪声回到数据分布？</a></li><li><a href="https://github.com/eslint/eslint/discussions/21626" rel="noreferrer">ESLint 为什么没有用 Rust 重写？</a></li><li><a href="https://news.ycombinator.com/item?id=50773224" rel="noreferrer">ESLint 为什么没有用 Rust 重写？ · HN 讨论</a></li><li><a href="https://tinybrowser.ericc.ch/" rel="noreferrer">TinyBrowser：在网页里运行另一套浏览器引擎</a></li><li><a href="https://news.ycombinator.com/item?id=50769304" rel="noreferrer">TinyBrowser：在网页里运行另一套浏览器引擎 · HN 讨论</a></li><li><a href="https://www.openbridge.no/" rel="noreferrer">OpenBridge：为船桥和工业控制台整理界面组件</a></li><li><a href="https://news.ycombinator.com/item?id=50778049" rel="noreferrer">OpenBridge：为船桥和工业控制台整理界面组件 · HN 讨论</a></li><li><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/README.md" rel="noreferrer">OpenAI 预印本提出四维光滑庞加莱猜想的反例</a></li><li><a href="https://news.ycombinator.com/item?id=50769342" rel="noreferrer">OpenAI 预印本提出四维光滑庞加莱猜想的反例 · HN 讨论</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-06 · 121 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
+<h3 class="item-title"><a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noreferrer">Anthropic 与 OpenAI 联合披露：未发布模型独立发现互联网密码学数学弱点</a></h3>
+<p class="item-meta">Hacker News · 980 points · Anthropic / OpenAI</p>
+<p>Anthropic 与 OpenAI 联合披露，双方在评测未发布模型时各自发现部分现行互联网密码学的固有底层数学弱点。该发现独立于近期格密码论文，未波及 NIST 后量子密码（PQC）标准，暂不对公众构成即时威胁。两家实验室已对具体方法实施严格受控保密并强化模型护栏，同时将自身系统 PQC 迁移提前至 2027 年上半年，标志着 AI 自动化数学发现能力已触及核心基础设施安全边界。<br>相关延伸：<a href="https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/" rel="noreferrer">Quoting Joint statement from OpenAI and Anthropic</a></p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://rocm.blogs.amd.com/software-tools-optimization/octave-kv/README.html" rel="noreferrer">Octave KV：vLLM 中面向 AMD GPU 的原生 3-bit KV-Cache 量化与算子设计</a></li><li><a href="https://bair.berkeley.edu/blog/2026/12/05/fantasticml/" rel="noreferrer">FantasticML：面向自动化机器学习科研的多基线、多尺度实证基准</a></li><li><a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" rel="noreferrer">Qwen4-35B-A3B 开源及 vLLM Day-0 极速推理与零误差 RL 支持</a></li><li><a href="https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/" rel="noreferrer">FlashInfer 合入 RTX Blackwell NVFP4 注意力寄存器复用内核</a></li><li><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF" rel="noreferrer">Ternary Bonsai 2.5 27B：1.76-bit 三值量化实现 FP16 级智能体工具调用</a></li><li><a href="https://github.com/jundot/omlx" rel="noreferrer">oMLX：面向 Apple Silicon 的连续批处理与 SSD 缓存本地推理服务</a></li><li><a href="https://microsoft.github.io/FreeHand/" rel="noreferrer">FreeHand：极简智能体框架实证“苦涩的教训”正重塑 Agent Harness</a></li><li><a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noreferrer">Anthropic 与 OpenAI 联合披露：未发布模型独立发现互联网密码学数学弱点</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-06 · 121 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>

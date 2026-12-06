@@ -20,9 +20,9 @@
       "disclosures": 0,
       "id": "dots-trending-2026-12-06",
       "images": [],
-      "revision": 1,
+      "revision": 2,
       "series": "每日 Trending",
-      "trending_items": 9
+      "trending_items": 8
     },
     {
       "channel": "exploration",
@@ -1334,5 +1334,5 @@
   "end": "2026-12-06",
   "images_count": 95,
   "start": "2026-10-01",
-  "trending_items": 690
+  "trending_items": 689
 }

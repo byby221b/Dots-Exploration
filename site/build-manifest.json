@@ -64,7 +64,7 @@
   "articles/dots-trending-2026-12-03/index.html": "25c3ec930ff1cf2811b7b0fe32dedb794cb561d197391bf8bb941435b802e282",
   "articles/dots-trending-2026-12-04/index.html": "754de56dac4cdb78a2ff7da1591c20059d7245938c05d3033a4add3babe315ad",
   "articles/dots-trending-2026-12-05/index.html": "a96ad1c972b0c1d728e86d6dc56254456166619942445f236e1ea4b3107626bb",
-  "articles/dots-trending-2026-12-06/index.html": "ef2c1fb5b4edff185af88f27ff5969964bdd64ff17aa24f646261041445821e5",
+  "articles/dots-trending-2026-12-06/index.html": "a93ca07de78429d5d9253f99210bc11384439fd5a98d3196a42f5f85167894f4",
   "articles/interdisciplinary-2026-10-01/index.html": "88064062ecaa42bb206d5ef837b10438aa51db10d71b4095d3ed13b022dc1627",
   "articles/interdisciplinary-2026-10-07/index.html": "25af947fcfb779b96561a2c16440f605d93f96c4a6812daef315f767ea8943d7",
   "articles/interdisciplinary-transfer-2026-10-14/index.html": "25f09cd3f2ed9d37c6c174a819234550f0db4cd57d079f85fc4aa1e1fb4efc09",
@@ -217,10 +217,10 @@
   "assets/math_shared_foundations_2026-10-16/result.png": "2f87d9eeea9bb55c84ed834803be9f5f15e7d020f8836074350557796d0c361f",
   "assets/research_stress_test_2026-10-05/mechanism.png": "1bb3d8e27a0f23b74a2d18b216b476c2758707fb30117108ce97a8feeea26a41",
   "assets/technical-archaeology-2026-10-13/ring.png": "80eac9c2878306c5c1adcadf9357736bf31039016322d40ff6a9706872ff889a",
-  "catalog.json": "ecb44bd2293cb3cefe7d01a8875f6b087aca2129738be38066411e2acac146cd",
+  "catalog.json": "088b7ed6049373fcb44e4361291e6802e41a1e0ebb81d0c47460966317dc68e1",
   "exploration/index.html": "55f4f2ddda0f1078d4620a283bc291a8c83e779e741b34a19c3137526d1691b7",
-  "index.html": "e9ad09ea8e2a1614718b51f6448ccb86ccaf3065d831f294779df6e50e61c44f",
-  "search-index.js": "2346e0f2a54af4e0cc0221e153f606f187ad1a96f8d808d24c632823f946ea8c",
+  "index.html": "ab4ae5829bee1c97f00e8b53786250d6aa60ac87d9c2f4641c12f748ecbdf669",
+  "search-index.js": "ccf5a415c5016e561e8dce3fb8c5a476082ed0fb57bdd355bbff5b5acc166924",
   "style.css": "958741aa7f66e7af705ec4ca298d26584788172764d2aacf5bb40368ef3af363",
-  "trending/index.html": "87eed97c8e61793809e39c30dd4f277c234cb685c9bbe57a0ec9db0a8f7f4c5e"
+  "trending/index.html": "93b5443cd783e5a88ce983ae770ee7d74304f94cf17fe42c4a352352877ca456"
 }
