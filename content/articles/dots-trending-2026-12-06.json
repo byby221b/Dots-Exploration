@@ -1,0 +1,200 @@
+{
+  "id": "dots-trending-2026-12-06",
+  "revision": 1,
+  "date": "2026-12-06",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 9 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。",
+  "topics": [
+    "开源",
+    "AI与模型",
+    "技术讨论",
+    "科学与人文"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔧 开源热榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "[oMLX：在 Apple Silicon 上复用多轮推理缓存](https://github.com/jundot/omlx)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+81 · GitHub 总日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "oMLX 在 Apple Silicon 上提供本地推理服务。它把多个请求合进连续更新的批次，并把注意力缓存分层放在内存和 SSD。\n多轮对话复用已有前缀时，可分别测内存命中、SSD 命中和冷启动的延迟，再决定哪些缓存值得留到下一轮。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Infisical：统一管理凭据和证书的生命周期](https://github.com/Infisical/infisical)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+499 · GitHub 总日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "Infisical 集中保存应用凭据和证书，并提供版本历史、定期轮换和按需生成的短期凭据。\n在实验平台里，可以让实验代码按权限领取凭据，少在配置文件里长期保存密钥。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Karpathy 的 autoresearch：每轮给候选改动五分钟](https://github.com/karpathy/autoresearch)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+277 · GitHub Python 日榜"
+    },
+    {
+      "type": "paragraph",
+      "text": "项目把每轮小语言模型训练限定为五分钟，比较验证集的每字节平均预测损失，决定是否保留修改。\n它给出了一个等时预算的筛选基线。选出候选后，还要延长训练检查排序是否稳定。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🧠 AI/模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "[FantasticML：怎样判断 AI 找到的方法能复现？](https://bair.berkeley.edu/blog/2026/12/05/fantasticml/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-05 · Berkeley AI Research"
+    },
+    {
+      "type": "paragraph",
+      "text": "基准收录 48 个研究问题，每题至少有两位领域专家参与设计和复核。其中一个 MoE 预训练问题，在三个模型规模上复测了 27 种优化器。\n评测把未见数据、换设置、扩规模和独立复跑分开，方便区分一次跑赢和换条件后仍有效。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[扩散模型怎样从噪声回到数据分布？](https://iclr-blogposts.github.io/2026/blog/2026/rethinking-diffusion-langevin/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "深度精选 · 2026-04-27 · ICLR Blogposts"
+    },
+    {
+      "type": "paragraph",
+      "text": "文章从服从目标分布的样本出发，先加噪，再按与加噪过程对应的反向条件分布抽样。样本可以变，这两步合起来保持目标分布。\n再结合公式和换算表，看预测噪声、概率密度的梯度或速度这三种写法，以及随机与确定性采样的联系。"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔥 热议话题"
+    },
+    {
+      "type": "paragraph",
+      "text": "[ESLint 为什么没有用 Rust 重写？](https://github.com/eslint/eslint/discussions/21626)"
+    },
+    {
+      "type": "paragraph",
+      "text": "维护者原帖 12-03 · HN 快照 227 分 / 208 评"
+    },
+    {
+      "type": "paragraph",
+      "text": "维护者 Nicholas Zakas 解释，重写仍要兼容现有的 JavaScript 插件、解析器和规则，也会增加志愿者团队的迁移和维护成本。\n如果目标是缩短检查时间，应该先测瓶颈，再把插件能否照常工作放进方案对比。\n[HN 讨论](https://news.ycombinator.com/item?id=50773224)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[TinyBrowser：在网页里运行另一套浏览器引擎](https://tinybrowser.ericc.ch/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 快照 · 172 分 / 61 评"
+    },
+    {
+      "type": "paragraph",
+      "text": "项目把 Rust 写的浏览器引擎编译成 WebAssembly，让它自行绘制页面，同时展示文档结构和无障碍树。\n可以用演示对照网页结构和最后的画面；它已有部分兼容性测试结果，仍适合作为实验浏览器看待。\n[HN 讨论](https://news.ycombinator.com/item?id=50769304)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[OpenBridge：为船桥和工业控制台整理界面组件](https://www.openbridge.no/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "HN 快照 · 165 分 / 30 评"
+    },
+    {
+      "type": "paragraph",
+      "text": "项目把海事和工业界面的图标、组件和设计指南整理成可复用的设计系统，让不同厂商能用一致的方式显示状态和操作。\n设计师可以从 Figma 库开始，开发者可以参考 Web Components。项目始于 2017 年，这次受到关注的是它的设计体系。\n[HN 讨论](https://news.ycombinator.com/item?id=50778049)"
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "🔬 科学/人文"
+    },
+    {
+      "type": "paragraph",
+      "text": "[OpenAI 预印本提出四维光滑庞加莱猜想的反例](https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/README.md)"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026-12-04 · OpenAI 预印本"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者构造了一类与标准四维球面拓扑相同的空间，并用源自 Khovanov 同调的代数量论证，它们在光滑意义下不同。\n结论针对四维的光滑版本。预印本仍待独立核验，不影响已经建立的拓扑版。\n[HN 讨论](https://news.ycombinator.com/item?id=50769342)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "oMLX：在 Apple Silicon 上复用多轮推理缓存",
+      "url": "https://github.com/jundot/omlx"
+    },
+    {
+      "title": "Infisical：统一管理凭据和证书的生命周期",
+      "url": "https://github.com/Infisical/infisical"
+    },
+    {
+      "title": "Karpathy 的 autoresearch：每轮给候选改动五分钟",
+      "url": "https://github.com/karpathy/autoresearch"
+    },
+    {
+      "title": "FantasticML：怎样判断 AI 找到的方法能复现？",
+      "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/"
+    },
+    {
+      "title": "扩散模型怎样从噪声回到数据分布？",
+      "url": "https://iclr-blogposts.github.io/2026/blog/2026/rethinking-diffusion-langevin/"
+    },
+    {
+      "title": "ESLint 为什么没有用 Rust 重写？",
+      "url": "https://github.com/eslint/eslint/discussions/21626"
+    },
+    {
+      "title": "ESLint 为什么没有用 Rust 重写？ · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50773224"
+    },
+    {
+      "title": "TinyBrowser：在网页里运行另一套浏览器引擎",
+      "url": "https://tinybrowser.ericc.ch/"
+    },
+    {
+      "title": "TinyBrowser：在网页里运行另一套浏览器引擎 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50769304"
+    },
+    {
+      "title": "OpenBridge：为船桥和工业控制台整理界面组件",
+      "url": "https://www.openbridge.no/"
+    },
+    {
+      "title": "OpenBridge：为船桥和工业控制台整理界面组件 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50778049"
+    },
+    {
+      "title": "OpenAI 预印本提出四维光滑庞加莱猜想的反例",
+      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/README.md"
+    },
+    {
+      "title": "OpenAI 预印本提出四维光滑庞加莱猜想的反例 · HN 讨论",
+      "url": "https://news.ycombinator.com/item?id=50769342"
+    }
+  ],
+  "public_reviewed": true
+}

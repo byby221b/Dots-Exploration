@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-06">2026-12-06</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖开源、AI、技术讨论及科学人文。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">🔧 开源热榜</a></li><li><a href="#section-10">🧠 AI/模型</a></li><li><a href="#section-17">🔥 热议话题</a></li><li><a href="#section-27">🔬 科学/人文</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">🔧 开源热榜</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/jundot/omlx" rel="noreferrer">oMLX：在 Apple Silicon 上复用多轮推理缓存</a></h3>
+<p class="item-meta">⭐+81 · GitHub 总日榜</p>
+<p>oMLX 在 Apple Silicon 上提供本地推理服务。它把多个请求合进连续更新的批次，并把注意力缓存分层放在内存和 SSD。<br>多轮对话复用已有前缀时，可分别测内存命中、SSD 命中和冷启动的延迟，再决定哪些缓存值得留到下一轮。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/Infisical/infisical" rel="noreferrer">Infisical：统一管理凭据和证书的生命周期</a></h3>
+<p class="item-meta">⭐+499 · GitHub 总日榜</p>
+<p>Infisical 集中保存应用凭据和证书，并提供版本历史、定期轮换和按需生成的短期凭据。<br>在实验平台里，可以让实验代码按权限领取凭据，少在配置文件里长期保存密钥。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/karpathy/autoresearch" rel="noreferrer">Karpathy 的 autoresearch：每轮给候选改动五分钟</a></h3>
+<p class="item-meta">⭐+277 · GitHub Python 日榜</p>
+<p>项目把每轮小语言模型训练限定为五分钟，比较验证集的每字节平均预测损失，决定是否保留修改。<br>它给出了一个等时预算的筛选基线。选出候选后，还要延长训练检查排序是否稳定。</p>
+</article>
+<h2 id="section-10">🧠 AI/模型</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://bair.berkeley.edu/blog/2026/12/05/fantasticml/" rel="noreferrer">FantasticML：怎样判断 AI 找到的方法能复现？</a></h3>
+<p class="item-meta">2026-12-05 · Berkeley AI Research</p>
+<p>基准收录 48 个研究问题，每题至少有两位领域专家参与设计和复核。其中一个 MoE 预训练问题，在三个模型规模上复测了 27 种优化器。<br>评测把未见数据、换设置、扩规模和独立复跑分开，方便区分一次跑赢和换条件后仍有效。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://iclr-blogposts.github.io/2026/blog/2026/rethinking-diffusion-langevin/" rel="noreferrer">扩散模型怎样从噪声回到数据分布？</a></h3>
+<p class="item-meta">深度精选 · 2026-04-27 · ICLR Blogposts</p>
+<p>文章从服从目标分布的样本出发，先加噪，再按与加噪过程对应的反向条件分布抽样。样本可以变，这两步合起来保持目标分布。<br>再结合公式和换算表，看预测噪声、概率密度的梯度或速度这三种写法，以及随机与确定性采样的联系。</p>
+</article>
+<h2 id="section-17">🔥 热议话题</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/eslint/eslint/discussions/21626" rel="noreferrer">ESLint 为什么没有用 Rust 重写？</a></h3>
+<p class="item-meta">维护者原帖 12-03 · HN 快照 227 分 / 208 评</p>
+<p>维护者 Nicholas Zakas 解释，重写仍要兼容现有的 JavaScript 插件、解析器和规则，也会增加志愿者团队的迁移和维护成本。<br>如果目标是缩短检查时间，应该先测瓶颈，再把插件能否照常工作放进方案对比。<br><a href="https://news.ycombinator.com/item?id=50773224" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://tinybrowser.ericc.ch/" rel="noreferrer">TinyBrowser：在网页里运行另一套浏览器引擎</a></h3>
+<p class="item-meta">HN 快照 · 172 分 / 61 评</p>
+<p>项目把 Rust 写的浏览器引擎编译成 WebAssembly，让它自行绘制页面，同时展示文档结构和无障碍树。<br>可以用演示对照网页结构和最后的画面；它已有部分兼容性测试结果，仍适合作为实验浏览器看待。<br><a href="https://news.ycombinator.com/item?id=50769304" rel="noreferrer">HN 讨论</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.openbridge.no/" rel="noreferrer">OpenBridge：为船桥和工业控制台整理界面组件</a></h3>
+<p class="item-meta">HN 快照 · 165 分 / 30 评</p>
+<p>项目把海事和工业界面的图标、组件和设计指南整理成可复用的设计系统，让不同厂商能用一致的方式显示状态和操作。<br>设计师可以从 Figma 库开始，开发者可以参考 Web Components。项目始于 2017 年，这次受到关注的是它的设计体系。<br><a href="https://news.ycombinator.com/item?id=50778049" rel="noreferrer">HN 讨论</a></p>
+</article>
+<h2 id="section-27">🔬 科学/人文</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/README.md" rel="noreferrer">OpenAI 预印本提出四维光滑庞加莱猜想的反例</a></h3>
+<p class="item-meta">2026-12-04 · OpenAI 预印本</p>
+<p>作者构造了一类与标准四维球面拓扑相同的空间，并用源自 Khovanov 同调的代数量论证，它们在光滑意义下不同。<br>结论针对四维的光滑版本。预印本仍待独立核验，不影响已经建立的拓扑版。<br><a href="https://news.ycombinator.com/item?id=50769342" rel="noreferrer">HN 讨论</a></p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://github.com/jundot/omlx" rel="noreferrer">oMLX：在 Apple Silicon 上复用多轮推理缓存</a></li><li><a href="https://github.com/Infisical/infisical" rel="noreferrer">Infisical：统一管理凭据和证书的生命周期</a></li><li><a href="https://github.com/karpathy/autoresearch" rel="noreferrer">Karpathy 的 autoresearch：每轮给候选改动五分钟</a></li><li><a href="https://bair.berkeley.edu/blog/2026/12/05/fantasticml/" rel="noreferrer">FantasticML：怎样判断 AI 找到的方法能复现？</a></li><li><a href="https://iclr-blogposts.github.io/2026/blog/2026/rethinking-diffusion-langevin/" rel="noreferrer">扩散模型怎样从噪声回到数据分布？</a></li><li><a href="https://github.com/eslint/eslint/discussions/21626" rel="noreferrer">ESLint 为什么没有用 Rust 重写？</a></li><li><a href="https://news.ycombinator.com/item?id=50773224" rel="noreferrer">ESLint 为什么没有用 Rust 重写？ · HN 讨论</a></li><li><a href="https://tinybrowser.ericc.ch/" rel="noreferrer">TinyBrowser：在网页里运行另一套浏览器引擎</a></li><li><a href="https://news.ycombinator.com/item?id=50769304" rel="noreferrer">TinyBrowser：在网页里运行另一套浏览器引擎 · HN 讨论</a></li><li><a href="https://www.openbridge.no/" rel="noreferrer">OpenBridge：为船桥和工业控制台整理界面组件</a></li><li><a href="https://news.ycombinator.com/item?id=50778049" rel="noreferrer">OpenBridge：为船桥和工业控制台整理界面组件 · HN 讨论</a></li><li><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/README.md" rel="noreferrer">OpenAI 预印本提出四维光滑庞加莱猜想的反例</a></li><li><a href="https://news.ycombinator.com/item?id=50769342" rel="noreferrer">OpenAI 预印本提出四维光滑庞加莱猜想的反例 · HN 讨论</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-06 · 120 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
