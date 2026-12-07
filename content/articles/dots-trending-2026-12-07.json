@@ -1,0 +1,168 @@
+{
+  "id": "dots-trending-2026-12-07",
+  "revision": 1,
+  "date": "2026-12-07",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[ATOMesh：面向编码智能体的 Prefill/Decode 解耦推理与 KV 缓存调度](https://rocm.blogs.amd.com/software-tools-optimization/atomesh-pd-serving/README.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ROCm Blogs · 系统架构精读"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对编码智能体超长上下文（中位 142K Token）与工具调用停顿引发的推理干扰和 HBM 缓存驱逐问题，ATOMesh 在 AMD Instinct MI355X 上构建了 Prefill/Decode（P/D）解耦推理栈。系统前置缓存感知型 Rust 路由器，Prefill 侧采用分块流水线并行，Decode 侧按负载在张量并行与上下文并行间切换；挂起会话的 KV-Cache 从 HBM 溢出至基于主机 DRAM 的 Mooncake Store 池并以大块写入传回。该方案在 AgentX 基准实现单卡 42.1K Token/s 吞吐，适用于高前缀命中率的多轮智能体负载，强依赖主机内存池与跨引擎高带宽互联。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[TLX.ops：跨 NVIDIA Blackwell 与 AMD CDNA 的架构级 GPU 算子优化](https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch Blog · 算子内核推导"
+    },
+    {
+      "type": "paragraph",
+      "text": "TLX.ops 算子库将面向特定硬件与真实负载张量形状的底层 Triton/TLX 内核封装为可复用接口，覆盖低精度 GEMM、Attention 与 MoE。针对 NVIDIA Blackwell 架构异步 `tcgen05` MMA 累加器驻留于每 SM 256 KB 张量内存（TMEM）的特性，内核通过 `tlx.tcgen05_commit` 异步触发满信号实现多缓冲流水，并在 Epilogue 读取完寄存器后立即释放 TMEM 无需等待 TMA 写回，结合集群启动控制（CLC）消除分块边界空泡。在特定矩阵形状下较 cuBLAS/hipBLASLt 提速达 1.4 倍，同时保持符号化结构以适配算子生成智能体。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[UC Berkeley 发布 FrontierCS 2：基于真实论文代码消融的自动化科研评测基准](https://bair.berkeley.edu/blog/2026/12/03/fcs2/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "BAIR Blog · Auto Research"
+    },
+    {
+      "type": "paragraph",
+      "text": "FrontierCS 2 涵盖机器学习系统、高性能计算与数据库等 13 个领域的 48 项开放研发任务。基准从已发表论文的开源仓库中删除核心贡献代码，要求智能体在 5 小时内结合开发集反馈提交补丁，且在隐藏测试集所有指标上超越原作者实现。评测中 Claude Opus 5.5 通过率达 58%，适用于检验科研智能体在真实系统代码库中的闭环实证能力。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Amazon 开源 1.1T 稀疏 MoE 模型 Ergo 及 vLLM Day-0 低比特推理方案](https://vllm.ai/blog/2026-12-01-amazon-ergo)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog / Hugging Face · 开源大模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "Amazon Ergo 总参数 1.1T（每 Token 激活 55B），采用无门控 ReLU^{2} 专家、3:1 滑动窗口与全局 NoPE 混合注意力，支持 1M 上下文与 MXFP4/MXFP8 量化。配合 vLLM 定制 DeepGEMM MegaMoE 算子、选择性 FP8 KV-Cache 及原生 5 层 DSpark 投机解码器，在 8×B300 上单用户解码提速近 3 倍，适配超长程代码工程任务。\n相关延伸：[Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Qwen4-35B-A3B 开源：线性与稀疏混合注意力架构支持 1M 原生上下文](https://huggingface.co/Qwen/Qwen4-35B-A3B)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · 开源大模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "Qwen4-35B-A3B 为 40 层稀疏 MoE 模型（总参数 35B、激活 3B，附加 20B 独立 n-gram 嵌入表），按 3:1 比例交替堆叠 Gated DeltaNet 线性注意力与稀疏注意力，大幅压缩长序列 KV 缓存占用并实现 1M 上下文窗口。n-gram 表可卸载至主机内存或 SSD，配合 GSQ-RCO 非均匀量化可在消费级硬件部署长程智能体。\n相关延伸：[unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) · [ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) · [Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) · [strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Inferact 联合 Red Hat 推出面向超大规模模型的 DSpark 与 DFlash2 投机解码器](https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 推理加速"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对万亿级参数模型解码延迟瓶颈，DSpark 引入马尔可夫头建模草稿 Token 间依赖与置信度预测，并采用 2048 窗口滑动注意力解耦目标模型长上下文开销；DFlash2 则融合局部动态卷积与候选选择器。在百万 Token 上下文 needle 检索与 AgentX 并发测试中保持超 5.4 的平均接受长度，最高实现 3.53 倍吞吐提升。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[basalt：专为 NVIDIA Blackwell 架构优化的本地 C++ 推理引擎](https://github.com/jesdga95/basalt)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Trending · ⭐+304 · C++"
+    },
+    {
+      "type": "paragraph",
+      "text": "basalt 是一个采用现代 C++ 编写的轻量级本地推理引擎，针对 NVIDIA Blackwell GPU 的微架构指令集、异步张量内存层次与低比特矩阵运算单元进行深度定制优化，旨在单机与工作站环境下充分释放新一代消费级与数据中心显卡的低延迟本地生成吞吐潜力。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Intel 确认多代酷睿处理器存在硬件级超线程执行延迟缺陷](https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 313 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "Intel 在微架构规范更新中确认 Alder Lake、Raptor Lake 与 Meteor Lake 等多代 CPU 存在硅片级超线程（Hyper-Threading）勘误。特定微架构条件下执行长延迟指令时，同一物理核上的一个逻辑线程会阻塞另一逻辑线程的指令派发。官方标记硬件层面无修复计划，仅能依赖后续主板 BIOS 固件缓解或关闭超线程，对高并发尾延迟敏感负载构成潜在抖动风险。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ATOMesh：面向编码智能体的 Prefill/Decode 解耦推理与 KV 缓存调度",
+      "url": "https://rocm.blogs.amd.com/software-tools-optimization/atomesh-pd-serving/README.html"
+    },
+    {
+      "title": "TLX.ops：跨 NVIDIA Blackwell 与 AMD CDNA 的架构级 GPU 算子优化",
+      "url": "https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/"
+    },
+    {
+      "title": "UC Berkeley 发布 FrontierCS 2：基于真实论文代码消融的自动化科研评测基准",
+      "url": "https://bair.berkeley.edu/blog/2026/12/03/fcs2/"
+    },
+    {
+      "title": "Amazon 开源 1.1T 稀疏 MoE 模型 Ergo 及 vLLM Day-0 低比特推理方案",
+      "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo"
+    },
+    {
+      "title": "Qwen4-35B-A3B 开源：线性与稀疏混合注意力架构支持 1M 原生上下文",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    },
+    {
+      "title": "Inferact 联合 Red Hat 推出面向超大规模模型的 DSpark 与 DFlash2 投机解码器",
+      "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding"
+    },
+    {
+      "title": "basalt：专为 NVIDIA Blackwell 架构优化的本地 C++ 推理引擎",
+      "url": "https://github.com/jesdga95/basalt"
+    },
+    {
+      "title": "Intel 确认多代酷睿处理器存在硬件级超线程执行延迟缺陷",
+      "url": "https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m"
+    }
+  ],
+  "public_reviewed": true
+}

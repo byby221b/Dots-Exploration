@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-07">2026-12-07</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-20">🔧 开源新锐</a></li><li><a href="#section-24">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://rocm.blogs.amd.com/software-tools-optimization/atomesh-pd-serving/README.html" rel="noreferrer">ATOMesh：面向编码智能体的 Prefill/Decode 解耦推理与 KV 缓存调度</a></h3>
+<p class="item-meta">ROCm Blogs · 系统架构精读</p>
+<p>针对编码智能体超长上下文（中位 142K Token）与工具调用停顿引发的推理干扰和 HBM 缓存驱逐问题，ATOMesh 在 AMD Instinct MI355X 上构建了 Prefill/Decode（P/D）解耦推理栈。系统前置缓存感知型 Rust 路由器，Prefill 侧采用分块流水线并行，Decode 侧按负载在张量并行与上下文并行间切换；挂起会话的 KV-Cache 从 HBM 溢出至基于主机 DRAM 的 Mooncake Store 池并以大块写入传回。该方案在 AgentX 基准实现单卡 42.1K Token/s 吞吐，适用于高前缀命中率的多轮智能体负载，强依赖主机内存池与跨引擎高带宽互联。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/" rel="noreferrer">TLX.ops：跨 NVIDIA Blackwell 与 AMD CDNA 的架构级 GPU 算子优化</a></h3>
+<p class="item-meta">PyTorch Blog · 算子内核推导</p>
+<p>TLX.ops 算子库将面向特定硬件与真实负载张量形状的底层 Triton/TLX 内核封装为可复用接口，覆盖低精度 GEMM、Attention 与 MoE。针对 NVIDIA Blackwell 架构异步 <code>tcgen05</code> MMA 累加器驻留于每 SM 256 KB 张量内存（TMEM）的特性，内核通过 <code>tlx.tcgen05_commit</code> 异步触发满信号实现多缓冲流水，并在 Epilogue 读取完寄存器后立即释放 TMEM 无需等待 TMA 写回，结合集群启动控制（CLC）消除分块边界空泡。在特定矩阵形状下较 cuBLAS/hipBLASLt 提速达 1.4 倍，同时保持符号化结构以适配算子生成智能体。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://bair.berkeley.edu/blog/2026/12/03/fcs2/" rel="noreferrer">UC Berkeley 发布 FrontierCS 2：基于真实论文代码消融的自动化科研评测基准</a></h3>
+<p class="item-meta">BAIR Blog · Auto Research</p>
+<p>FrontierCS 2 涵盖机器学习系统、高性能计算与数据库等 13 个领域的 48 项开放研发任务。基准从已发表论文的开源仓库中删除核心贡献代码，要求智能体在 5 小时内结合开发集反馈提交补丁，且在隐藏测试集所有指标上超越原作者实现。评测中 Claude Opus 5.5 通过率达 58%，适用于检验科研智能体在真实系统代码库中的闭环实证能力。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-01-amazon-ergo" rel="noreferrer">Amazon 开源 1.1T 稀疏 MoE 模型 Ergo 及 vLLM Day-0 低比特推理方案</a></h3>
+<p class="item-meta">vLLM Blog / Hugging Face · 开源大模型</p>
+<p>Amazon Ergo 总参数 1.1T（每 Token 激活 55B），采用无门控 ReLU<sup>2</sup> 专家、3:1 滑动窗口与全局 NoPE 混合注意力，支持 1M 上下文与 MXFP4/MXFP8 量化。配合 vLLM 定制 DeepGEMM MegaMoE 算子、选择性 FP8 KV-Cache 及原生 5 层 DSpark 投机解码器，在 8×B300 上单用户解码提速近 3 倍，适配超长程代码工程任务。<br>相关延伸：<a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noreferrer">Amazon-FMR/Ergo</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noreferrer">Qwen4-35B-A3B 开源：线性与稀疏混合注意力架构支持 1M 原生上下文</a></h3>
+<p class="item-meta">Hugging Face Trending · 开源大模型</p>
+<p>Qwen4-35B-A3B 为 40 层稀疏 MoE 模型（总参数 35B、激活 3B，附加 20B 独立 n-gram 嵌入表），按 3:1 比例交替堆叠 Gated DeltaNet 线性注意力与稀疏注意力，大幅压缩长序列 KV 缓存占用并实现 1M 上下文窗口。n-gram 表可卸载至主机内存或 SSD，配合 GSQ-RCO 非均匀量化可在消费级硬件部署长程智能体。<br>相关延伸：<a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" rel="noreferrer">unsloth/Qwen4-35B-A3B-GGUF</a> · <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" rel="noreferrer">ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</a> · <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" rel="noreferrer">Qwen/Qwen4-35B-A3B-FP8</a> · <a href="https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata" rel="noreferrer">strata-engine/Qwen4-35B-A3B-Strata</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding" rel="noreferrer">Inferact 联合 Red Hat 推出面向超大规模模型的 DSpark 与 DFlash2 投机解码器</a></h3>
+<p class="item-meta">vLLM Blog · 推理加速</p>
+<p>针对万亿级参数模型解码延迟瓶颈，DSpark 引入马尔可夫头建模草稿 Token 间依赖与置信度预测，并采用 2048 窗口滑动注意力解耦目标模型长上下文开销；DFlash2 则融合局部动态卷积与候选选择器。在百万 Token 上下文 needle 检索与 AgentX 并发测试中保持超 5.4 的平均接受长度，最高实现 3.53 倍吞吐提升。</p>
+</article>
+<h2 id="section-20">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/jesdga95/basalt" rel="noreferrer">basalt：专为 NVIDIA Blackwell 架构优化的本地 C++ 推理引擎</a></h3>
+<p class="item-meta">GitHub Trending · ⭐+304 · C++</p>
+<p>basalt 是一个采用现代 C++ 编写的轻量级本地推理引擎，针对 NVIDIA Blackwell GPU 的微架构指令集、异步张量内存层次与低比特矩阵运算单元进行深度定制优化，旨在单机与工作站环境下充分释放新一代消费级与数据中心显卡的低延迟本地生成吞吐潜力。</p>
+</article>
+<h2 id="section-24">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m" rel="noreferrer">Intel 确认多代酷睿处理器存在硬件级超线程执行延迟缺陷</a></h3>
+<p class="item-meta">Hacker News · 313 points</p>
+<p>Intel 在微架构规范更新中确认 Alder Lake、Raptor Lake 与 Meteor Lake 等多代 CPU 存在硅片级超线程（Hyper-Threading）勘误。特定微架构条件下执行长延迟指令时，同一物理核上的一个逻辑线程会阻塞另一逻辑线程的指令派发。官方标记硬件层面无修复计划，仅能依赖后续主板 BIOS 固件缓解或关闭超线程，对高并发尾延迟敏感负载构成潜在抖动风险。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://rocm.blogs.amd.com/software-tools-optimization/atomesh-pd-serving/README.html" rel="noreferrer">ATOMesh：面向编码智能体的 Prefill/Decode 解耦推理与 KV 缓存调度</a></li><li><a href="https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/" rel="noreferrer">TLX.ops：跨 NVIDIA Blackwell 与 AMD CDNA 的架构级 GPU 算子优化</a></li><li><a href="https://bair.berkeley.edu/blog/2026/12/03/fcs2/" rel="noreferrer">UC Berkeley 发布 FrontierCS 2：基于真实论文代码消融的自动化科研评测基准</a></li><li><a href="https://vllm.ai/blog/2026-12-01-amazon-ergo" rel="noreferrer">Amazon 开源 1.1T 稀疏 MoE 模型 Ergo 及 vLLM Day-0 低比特推理方案</a></li><li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noreferrer">Qwen4-35B-A3B 开源：线性与稀疏混合注意力架构支持 1M 原生上下文</a></li><li><a href="https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding" rel="noreferrer">Inferact 联合 Red Hat 推出面向超大规模模型的 DSpark 与 DFlash2 投机解码器</a></li><li><a href="https://github.com/jesdga95/basalt" rel="noreferrer">basalt：专为 NVIDIA Blackwell 架构优化的本地 C++ 推理引擎</a></li><li><a href="https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m" rel="noreferrer">Intel 确认多代酷睿处理器存在硬件级超线程执行延迟缺陷</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-07 · 122 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
