@@ -1,6 +1,19 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-07",
+      "disclosures": 1,
+      "id": "technical-archaeology-2026-12-07",
+      "images": [
+        "assets/technical-archaeology-2026-12-07/nce_objective_and_gradient_card.png",
+        "assets/technical-archaeology-2026-12-07/nce_asymptotic_variance_vs_nu.png"
+      ],
+      "revision": 1,
+      "series": "技术考古",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-07",
       "disclosures": 0,
@@ -1336,13 +1349,13 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 122,
+  "articles_count": 123,
   "channels": {
-    "exploration": 57,
+    "exploration": 58,
     "trending": 65
   },
   "end": "2026-12-07",
-  "images_count": 95,
+  "images_count": 97,
   "start": "2026-10-01",
   "trending_items": 697
 }

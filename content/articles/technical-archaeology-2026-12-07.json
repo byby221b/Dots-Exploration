@@ -1,0 +1,305 @@
+{
+  "id": "technical-archaeology-2026-12-07",
+  "revision": 1,
+  "date": "2026-12-07",
+  "channel": "exploration",
+  "series": "技术考古",
+  "title": "噪声对比估计（NCE）与配分函数解耦：从能量模型参数估计到超大规模离散序列建模",
+  "summary": "回溯 2010 年至 2012 年噪声对比估计（NCE）破解未归一化统计模型全局配分函数维度灾难的奠基历程。本讲义从能量模型的极大似然积分阻塞切入，完整推导两类非对称对数比二分类机制、对数配分参数联合收敛梯度与渐近方差极限，并梳理其经由自归一化离散语言模型向当代推荐系统双塔召回、TransRec 序列建模及生成式推荐离散 Token 预测的演化脉络。",
+  "topics": [
+    "Noise-Contrastive Estimation",
+    "Partition Function",
+    "Unnormalized Statistical Models",
+    "Negative Sampling",
+    "Generative Recommendation",
+    "TransRec"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "时代真问题与技术困境",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "在统计机器学习与高维表征建模中，能量基模型（Energy-Based Models, EBM）、马尔可夫随机场（Markov Random Fields, MRF）以及神经概率语言模型（Neural Probabilistic Language Models, NPLM）均依赖未归一化概率密度函数刻画复杂数据分布。设真实未知的数据生成概率分布为 p~{d}(u)，模型由参数 θ 控制的未归一化非负打分函数记为 p~{m}^{0}(u; θ) = exp(-E(u; θ))。"
+    },
+    {
+      "type": "paragraph",
+      "text": "为满足概率公理的全局积分为 1 约束，必须除以全局配分函数（Partition Function）Z(θ)。在连续高维实数空间 u ∈ ℝ^{d} 或离散超大规模词表/候选物品空间 w ∈ V 中，配分函数分别呈现为高维多重积分与全空间指数求和："
+    },
+    {
+      "type": "paragraph",
+      "text": "Z(θ) = ∫_(ℝ^{d}) p~{m}^{0}(u; θ) du 或 Z(θ) = ∑_(w ∈ V) exp(hᵀ v~{w})"
+    },
+    {
+      "type": "paragraph",
+      "text": "当连续特征维度 d 超过数十维，或者离散候选集合规模 |V| 达到百万乃至十亿量级时，Z(θ) 无法求得闭式解析解，直接数值积分或全库遍历求和将遭遇指数级或极高线性的维度灾难。"
+    },
+    {
+      "type": "paragraph",
+      "text": "若采用极大似然估计（Maximum Likelihood Estimation, MLE）求解参数 θ，单样本对数似然 ln [p~{m}^{0}(u; θ) / Z(θ)] 对参数的梯度可分解为正相（Positive Phase）与负相（Negative Phase）两项之差："
+    },
+    {
+      "type": "paragraph",
+      "text": "∇_(θ) ln p~{m}^{0}(u; θ) / Z(θ) = ∇_(θ) ln p~{m}^{0}(u; θ) - 𝔼_(v ∼ p~{m}(·; θ))[ ∇_(θ) ln p~{m}^{0}(v; θ) ]"
+    },
+    {
+      "type": "paragraph",
+      "text": "式中第二项负相梯度要求在当前模型分布 p~{m}(v; θ) = p~{m}^{0}(v; θ) / Z(θ) 下计算期望。在 2010 年以前，学界主要探索了三条规避路径，但均存在严峻的理论或算力瓶颈。"
+    },
+    {
+      "type": "list",
+      "items": [
+        "马尔可夫链蒙特卡洛（MCMC）精确采样近似：在每次梯度更新迭代内部运行多步 Gibbs 采样逼近平衡态分布以估算负相期望，但高维多峰能量面上的混合时间（Mixing Time）极长，引发难以承受的训练计算延迟墙。",
+        "对比散度（Contrastive Divergence, CD）：Hinton (2002) 提出从真实数据样本出发仅执行 k 步截断 MCMC 转移，然而未达平稳分布的轨迹引入了系统性渐近偏差，且在深层连续非线性网络中容易在远离数据流形的区域产生伪极小值（Spurious Modes）。",
+        "得分匹配（Score Matching, SM）：Hyvärinen (2005) 通过匹配模型与真实分布对数据变量 u 的对数密度一阶导数（Score Function）消去常数 Z(θ)，但推导结果需要计算二阶导数 Hessian 矩阵的迹（Trace），在深层网络中带来高昂的二次反向传播开销，同时彻底丢失了全局密度归一化常数本身，且无法直接应用于离散符号空间。"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "核心符号",
+        "数学定义域与形式",
+        "物理与统计含义"
+      ],
+      "rows": [
+        [
+          "x ∈ ℝ^{d} / w ∈ V",
+          "连续高维向量或离散集合元素",
+          "真实数据空间样本点或离散词表/候选物品空间元素"
+        ],
+        [
+          "p~{d}(u)",
+          "∫ p~{d}(u) du = 1",
+          "真实未知的数据生成概率分布（Data Distribution）"
+        ],
+        [
+          "p~{m}^{0}(u; θ)",
+          "p~{m}^{0}(u; θ) > 0",
+          "由参数 θ 控制的未归一化概率密度函数"
+        ],
+        [
+          "Z(θ)",
+          "∫ p~{m}^{0}(u; θ) du",
+          "模型的全局配分函数（Partition Function）"
+        ],
+        [
+          "c ∈ ℝ",
+          "可学习实数标量参数",
+          "归一化因子的对数常数，理论收敛目标为 -ln Z(θ)"
+        ],
+        [
+          "p~{m}(u; Θ)",
+          "exp(c) · p~{m}^{0}(u; θ)",
+          "联合参数 Θ = {θ, c} 参数化后的模型概率密度"
+        ],
+        [
+          "p~{n}(u)",
+          "已知解析形式且易于采样",
+          "人工引入的辅助参考噪声分布（Noise Distribution）"
+        ],
+        [
+          "ν ∈ ℝ^{+}",
+          "ν = M / N",
+          "噪声样本数量 M 与真实样本数量 N 的采样比例因子"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "核心推导与机制演进",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "2010 年，Michael Gutmann 与 Aapo Hyvärinen 在 AISTATS 发表论文《Noise-contrastive estimation: A new estimation principle for unnormalized statistical models》（Gutmann & Hyvärinen, 2010），提出了噪声对比估计（Noise-Contrastive Estimation, NCE）框架。该工作的输入为来自未知真实分布的观测样本集与来自已知辅助噪声分布的合成样本集，输出为未归一化模型结构参数与全局归一化常数的联合点估计，整体流程通过构造二分类监督判别任务执行 Logistic 对数似然最大化（即“estimation by comparison”原理）。"
+    },
+    {
+      "type": "paragraph",
+      "text": "NCE 的第一项核心突破是将未知的配分函数倒数显式重参数化为一个独立的可学习标量参数 c ∈ ℝ。令联合参数向量为 Θ = {θ, c}，参数化后的模型密度写作："
+    },
+    {
+      "type": "paragraph",
+      "text": "p~{m}(u; Θ) = p~{m}^{0}(u; θ) exp(c)"
+    },
+    {
+      "type": "paragraph",
+      "text": "在此表述下，训练过程无需在每步前向传播时对全空间积分求解 Z(θ)，只需将 c 视同普通网络权重进行端到端梯度更新；当优化收敛至全局最优时，exp(-c) 自动逼近真实配分函数 Z(θ)。"
+    },
+    {
+      "type": "paragraph",
+      "text": "NCE 的第二项核心设计是构建两类非对称采样与后验对数比判别器。从真实数据分布 p~{d}(u) 独立同分布抽取 N 个正样本 X = {x~{1}, …, x~{N}}，再从人工设定的已知辅助噪声分布 p~{n}(u) 抽取 M = ν N 个噪声负样本 Y = {y~{1}, …, y~{M}}。合并混合样本集 U = X ∪ Y，引入二元类别指示随机变量 D ∈ {0, 1}，样本来源于真实分布记为 D=1，来源于噪声分布记为 D=0。"
+    },
+    {
+      "type": "paragraph",
+      "text": "混合采样机制决定了两类样本的先验概率分别为 P(D=1) = 1 / (1 + ν) 与 P(D=0) = ν / (1 + ν)。用参数化模型密度 p~{m}(u; Θ) 刻画条件类分布 p(u ∣ D=1)，已知密度 p~{n}(u) 刻画 p(u ∣ D=0)，由 Bayes 定理推导样本 u 属于真实数据的后验概率："
+    },
+    {
+      "type": "paragraph",
+      "text": "P(D=1 ∣ u; Θ) = p~{m}(u; Θ) / (p~{m}(u; Θ) + ν p~{n}(u)) = σ( G(u; Θ) )"
+    },
+    {
+      "type": "paragraph",
+      "text": "其中 σ(z) = (1 + e^{-z})^{-1} 为标准 Logistic Sigmoid 函数，对数几率比（Log-odds）定义为 G(u; Θ) = ln p~{m}(u; Θ) - ln [ν p~{n}(u)] = ln p~{m}^{0}(u; θ) + c - ln [ν p~{n}(u)]。将所有观测样本的二分类条件对数似然按正样本数 N 归一化，得到经验 NCE 目标函数："
+    },
+    {
+      "type": "paragraph",
+      "text": "J~{NCE}^{N}(Θ) = 1 / N ∑ᵢ₌₁^{N} ln P(D=1 ∣ x~{i}; Θ) + 1 / N ∑ⱼ₌₁^(ν N) ln P(D=0 ∣ y~{j}; Θ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "对参数 Θ 求偏导，利用 Sigmoid 导数恒等式 ∂ / (∂ Θ) ln σ(G) = [1 - σ(G)] ∇_(Θ) G，单组期望梯度具有极为简洁的误差加权形式："
+    },
+    {
+      "type": "paragraph",
+      "text": "∇_(Θ) J~{NCE}^{N}(Θ) = 1 / N ∑ᵢ₌₁^{N} [ 1 - P(D=1 ∣ x~{i}; Θ) ] ∇_(Θ) ln p~{m}(x~{i}; Θ) - 1 / N ∑ⱼ₌₁^(ν N) P(D=1 ∣ y~{j}; Θ) ∇_(Θ) ln p~{m}(y~{j}; Θ)"
+    },
+    {
+      "type": "paragraph",
+      "text": "2012 年，Gutmann 与 Hyvärinen 在 JMLR 发表长文《Noise-Contrastive Estimation of Unnormalized Statistical Models, with Applications to Natural Image Statistics》（Gutmann & Hyvärinen, 2012）。该论文在连续概率空间建立了 NCE 估计量的完整大样本渐近统计理论，并将算法推广至非正则化马尔可夫随机场与双层自然图像特征学习。"
+    },
+    {
+      "type": "paragraph",
+      "text": "当样本量 N → ∞ 时，由大数定律可知经验目标 J~{NCE}^{N}(Θ) 依概率一致收敛至群体期望目标 J(Θ) = 𝔼_(x ∼ p~{d})[ln P(D=1 ∣ x; Θ)] + ν 𝔼_(y ∼ p~{n})[ln P(D=0 ∣ y; Θ)]。Gutmann & Hyvärinen (2012) 证明了非参数化泛函极值定理：若噪声分布支撑集覆盖真实分布支撑集（即 p~{d}(u) > 0 ⇒ p~{n}(u) > 0），则泛函 J(p~{m}) 取得全局唯一极大值的充要条件是 p~{m}(u) = p~{d}(u) 几乎处处成立。此时模型密度在优化终点自动满足 ∫ p~{m}(u; Θ^(*)) du = ∫ p~{d}(u) du = 1，配分函数积分约束在无显式拉格朗日乘子的情况下自发达成。"
+    },
+    {
+      "type": "paragraph",
+      "text": "进一步考察估计量 Θ̂~{N} 的渐近正态性与统计效率。在正则可识别条件下，√N(Θ̂~{N} - Θ^(*)) 依分布收敛于零均值多元正态分布 N(0, Σ_(ν))。记真实参数处的归一化得分向量为 g(u) = ∇_(θ) ln p~{d}(u)，Fisher 信息矩阵为 I~{Fisher} = ∫ g(u)g(u)ᵀ p~{d}(u) du。当负正采样比例 ν → ∞ 时，单样本后验判别权重 (ν p~{n}(u)) / (p~{d}(u) + ν p~{n}(u)) → 1，结构参数子块的渐近协方差矩阵以 O(1/ν) 的速率单调收敛至极大似然估计的 Cramér-Rao 方差下界 I~{Fisher}^{-1}。"
+    },
+    {
+      "type": "paragraph",
+      "text": "同年，Andriy Mnih 与 Yee Whye Teh 在 ICML 2012 发表论文《A fast and simple algorithm for training neural probabilistic language models》（Mnih & Teh, 2012）。该研究首次将连续空间的 NCE 原理迁移至超大规模离散词表的条件神经概率语言建模任务，输入为历史上下文词序列 h，输出为下一目标词 w ∈ V 的条件分布参数更新，通过采样 K 个噪声词替代词表全量 Softmax 归一化。"
+    },
+    {
+      "type": "paragraph",
+      "text": "在条件生成场景下，每个不同的上下文状态 h 均对应一个独立的条件配分函数 Z(h) = ∑_(w' ∈ V) exp(s_(θ)(w' ∣ h))。若为所有可能的上下文状态分别维护参数 c(h)，在连续隐状态表征下根本无法存储或泛化。Mnih & Teh (2012) 发现了一项关键工程特性：当神经网络输出层拥有足够高的表达自由度（例如包含每个词独立的偏置向量与输出词嵌入）时，可直接强制固定所有上下文的对数归一化常数 c(h) = 0，即令 p~{m}(w ∣ h; θ) = exp(s_(θ)(w ∣ h))。"
+    },
+    {
+      "type": "paragraph",
+      "text": "固定 c=0 后，NCE 损失函数本身对偏离概率和为 1 的分布施加天然惩罚，诱导网络输出打分具备自归一化（Self-Normalization）特性（实验测得训练后任意上下文的全局指数和 ∑_(w') exp(s_(θ)(w' ∣ h)) 紧密聚集在 1.0 附近）。由此，单步训练的输出层时间复杂度从全词表遍历的 O(|V| · d) 骤降至仅依赖采样数 K（即 ν = K）的 O(K · d)，训练吞吐量提升超过一个数量级。"
+    },
+    {
+      "type": "image",
+      "src": "assets/technical-archaeology-2026-12-07/nce_objective_and_gradient_card.png",
+      "alt": "展示噪声对比估计重参数化密度、后验 Sigmoid 判别概率、对数似然目标及解析梯度的公式卡片",
+      "caption": "图 1：噪声对比估计（NCE）将全局配分函数解耦为可学习标量 c，并通过真实分布与辅助噪声分布的对数比构建二分类判别梯度闭环。"
+    },
+    {
+      "type": "image",
+      "src": "assets/technical-archaeology-2026-12-07/nce_asymptotic_variance_vs_nu.png",
+      "alt": "展示噪声采样比率 ν 从 1 增大到 50 时，匹配噪声与失配高方差噪声下 NCE 渐近均方误差向 MLE Cramer-Rao 下界 1.0 收敛的对比曲线图",
+      "caption": "图 2：根据 Gutmann & Hyvärinen (2012) 定理推导的标准高斯均值估计相对渐近方差（以 MLE 的 Cramér-Rao 下界为基准 1.0）。随着负正采样比 ν 增大，NCE 方差按 1 + α/ν 规律逼近 MLE；当噪声分布 p_n 与真实分布 p_d 严重失配时，系数 α 急剧放大，需要显著更高的采样比 ν 才能压低梯度方差。"
+    },
+    {
+      "type": "details",
+      "summary": "手算微实例：一维指数族未归一化模型的 NCE 后验概率与解析梯度验证",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "1. 玩具模型与采样设定：考虑定义在离散支撑集 {0, 1} 上的一维单参数指数族未归一化模型 p~{m}^{0}(u; θ) = exp(θ u)。当前迭代步参数设为 θ⁽⁰⁾ = 1.0，独立对数缩放常数设为 c⁽⁰⁾ = 0.0，则参数化表征密度为 p~{m}(u; θ, c) = exp(θ u + c) = exp(1.0 · u + 0.0)。辅助噪声分布选取集合 {0, 1} 上的均匀分布 p~{n}(0) = 0.5, p~{n}(1) = 0.5。取负正样本比例 ν = 1，假设当前步从真实分布抽取正样本 x = 1，从噪声分布抽取负样本 y = 0。"
+        },
+        {
+          "type": "paragraph",
+          "text": "2. 单点后验分类概率计算：对于正样本 x = 1，模型输出 p~{m}(1; 1.0, 0.0) = e^(1.0) ≈ 2.71828，代入后验公式得 P(D=1 ∣ 1) = 2.71828 / (2.71828 + 1 × 0.5) = 2.71828 / 3.21828 ≈ 0.84464，且 P(D=0 ∣ 1) = 1 - 0.84464 ≈ 0.15536。对于负样本 y = 0，模型输出 p~{m}(0; 1.0, 0.0) = e^{0} = 1.0，代入公式得 P(D=0 ∣ 0) = (1 × 0.5) / (1.0 + 1 × 0.5) = 0.5 / 1.5 ≈ 0.33333，且误判为真实样本的后验概率 P(D=1 ∣ 0) = 1 - 0.33333 ≈ 0.66667。"
+        },
+        {
+          "type": "paragraph",
+          "text": "3. 目标函数值计算：当前样本对的联合 NCE 对数似然值为 J~{NCE}(θ, c) = ln P(D=1 ∣ x=1) + ln P(D=0 ∣ y=0) = ln(0.84464) + ln(0.33333) ≈ -0.16885 + (-1.09861) = -1.26746。"
+        },
+        {
+          "type": "paragraph",
+          "text": "4. 解析梯度手算与收敛物理意义：注意到 (∂ ln p~{m}(u)) / (∂ θ) = u 且 (∂ ln p~{m}(u)) / (∂ c) = 1。针对结构参数 θ 的梯度为 (∂ J~{NCE}) / (∂ θ) = [1 - P(D=1 ∣ 1)] · 1 - P(D=1 ∣ 0) · 0 = (1 - 0.84464) × 1 - 0 = +0.15536；针对归一化常数 c 的梯度为 (∂ J~{NCE}) / (∂ c) = [1 - P(D=1 ∣ 1)] · 1 - P(D=1 ∣ 0) · 1 = 0.15536 - 0.66667 = -0.51131。此时该未归一化模型在全支撑集上的质量总和为 e^{0} + e^{1} ≈ 3.71828 > 1，导致负样本点 y=0 处的密度过高（P(D=1 ∣ 0) = 0.66667）；常数项梯度呈现显著负值（-0.51131），在梯度上升更新后直接驱动 c 减小，从全局空间压低概率质量总和使其向 1.0 收敛。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "历史局限与当代回响",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "尽管经典 NCE 在统计一致性与计算复杂度之间取得了优雅平衡，但在高维流形与工业级稀疏分布场景下仍暴露出明确的理论与工程失效边界。第一类边界来自辅助噪声分布 p~{n}(u) 与真实数据流形 p~{d}(u) 的散度错配：若 p~{n} 过于平坦或严重偏离高维空间中的低维目标流形，抽出的负样本全是极易区分的平凡负例（Easy Negatives），使得 P(D=1 ∣ y~{j}) ≈ 0，梯度信号迅速消失，渐近协方差矩阵迹呈指数级膨胀；反之若选取高度复杂的自适应噪声分布，采样开销与精确密度 p~{n}(y~{j}) 求值本身又会退化为新的计算瓶颈。"
+    },
+    {
+      "type": "paragraph",
+      "text": "第二类边界源于独立二元判别与排序目标的错位，由此催生了向多分类对比学习的演化。2013 年 Mikolov 等人在 Word2Vec 中进一步舍弃了 NCE 对数几率中的显式噪声密度修正项 -ln [ν p~{n}(w)]，简化为负采样（Negative Sampling, NEG），专注于学习相对几何表征而放弃精确密度估计。2018 年 Oord 等人在《Representation Learning with Contrastive Predictive Coding》中提出 InfoNCE，将 NCE 的 1 + ν 个样本独立二元 Sigmoid 交叉熵改写为“1 个正样本与 K 个噪声负样本同场竞争”的多分类交叉熵（Categorical Cross-Entropy）："
+    },
+    {
+      "type": "paragraph",
+      "text": "L~{InfoNCE} = -𝔼[ ln (p~{d}(x ∣ h) / p~{n}(x)) / (p~{d}(x ∣ h) / p~{n}(x) + ∑ⱼ₌₁^{K} p~{d}(y~{j} ∣ h) / p~{n}(y~{j})) ]"
+    },
+    {
+      "type": "paragraph",
+      "text": "当网络打分函数 exp(f(x, h)) 参数化密度比 p~{d}(x ∣ h) / p~{n}(x) 时，InfoNCE 不仅消除了单点绝对配分常数的学习负担，还构成了上下文 h 与目标 x 之间互信息 I(X; H) ≥ ln(K+1) - L~{InfoNCE} 的紧致变分下界。"
+    },
+    {
+      "type": "paragraph",
+      "text": "在当代工业级推荐系统、序列建模与生成式架构中，NCE 的“采样对比解耦全局配分函数 + 噪声密度对数修正”思想已经内化为核心基础设施："
+    },
+    {
+      "type": "list",
+      "items": [
+        "大规模双塔召回与 Batch 内负采样纠偏（LogQ Correction）：现代十亿级物品库双塔检索普遍采用 Batch 内其他正样本作为共享负样本（In-Batch Negative Sampling），其隐含的噪声分布 p~{n}(i) 正比于物品曝光热门度。若直接优化普通 Softmax 会严重打压热门物品，工业界标准方案（如 Yi et al., RecSys 2019）直接在内积 Logits 中减去 ln p~{n}(i)，其数学本质正是还原 NCE / Sampled Softmax 对非均匀噪声先验的对数几率精确抵消。",
+        "TransRec 全序列化统一建模的自监督判别预训练：在打破孤立特征交叉与序列边界的 TransRec 架构中，异构稀疏特征与用户多域超长行为序列被统一映射为连续/离散混合 Token 流。面对亿级实体 ID 空间与连续表征联合预测时，无法构建全库 Softmax 投影矩阵，系统普遍采用多负例对比损失（InfoNCE 及其困难负例重加权变体）在序列掩码位置执行对比判别训练，同时缓解大规模 Embedding 矩阵的秩坍缩（Rank Collapse）。",
+        "生成式推荐与离散化表征（Semantic ID / RQ-VAE）解码优化：当代生成式推荐通过残差量化变分自编码器（RQ-VAE）将海量物品编码为多层离散码本组成的 Semantic ID 序列，将十亿级平坦候选空间拆解为每步规模仅数千至数万的层次化自回归词表。即便如此，在长序列高并发在线低延迟推理与带有细粒度尾项 ID 的混合解码阶段，Mnih & Teh (2012) 确立的自归一化 NCE 约束（Self-Normalized Logits 正则项 λ [ln Z(h)]^{2}）依然被广泛用于省去推理期昂贵的全局词表归一化归约运算，直接以原始点积得分支持受限前缀树（Trie）Beam Search 检索。"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "对比估计范式",
+        "判别分类机制",
+        "配分函数 Z(h) 处理方式",
+        "噪声密度 p~{n} 修正项",
+        "现代推荐与序列典型场景"
+      ],
+      "rows": [
+        [
+          "经典 NCE (Gutmann 2010)",
+          "逐样本二分类 Sigmoid",
+          "显式学习参数 c = -ln Z",
+          "保留 -ln [ν p~{n}(u)]",
+          "低维连续能量模型精确密度估计"
+        ],
+        [
+          "离散自归一化 NCE (Mnih 2012)",
+          "逐样本二分类 Sigmoid",
+          "强制固定 c = 0 诱导自归一化",
+          "保留 -ln [K p~{n}(w)]",
+          "超大规模词表语言模型与低延迟在线打分"
+        ],
+        [
+          "Negative Sampling (Word2Vec 2013)",
+          "逐样本二分类 Sigmoid",
+          "忽略全局归一化约束",
+          "舍弃修正项（等效均匀假设）",
+          "早期静态 Item2Vec / Graph Embedding 预训练"
+        ],
+        [
+          "InfoNCE / LogQ Softmax",
+          "1+K 多分类 Softmax",
+          "分子分母密度比对消条件 Z(h)",
+          "Logits 减去 ln p~{n}(i) 纠偏",
+          "双塔召回、TransRec 序列对比与生成式推荐预训练"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gutmann, M., & Hyvärinen, A. (2010). Noise-contrastive estimation: A new estimation principle for unnormalized statistical models (AISTATS 2010, JMLR: W&CP vol. 9, pp. 297–304)",
+      "url": "https://proceedings.mlr.press/v9/gutmann10a.html"
+    },
+    {
+      "title": "Gutmann, M. U., & Hyvärinen, A. (2012). Noise-Contrastive Estimation of Unnormalized Statistical Models, with Applications to Natural Image Statistics (JMLR 2012, 13(11), pp. 307–361)",
+      "url": "https://www.jmlr.org/papers/v13/gutmann12a.html"
+    },
+    {
+      "title": "Mnih, A., & Teh, Y. W. (2012). A fast and simple algorithm for training neural probabilistic language models (ICML 2012, pp. 1751–1758)",
+      "url": "https://arxiv.org/abs/1206.6426"
+    }
+  ],
+  "public_reviewed": true
+}
