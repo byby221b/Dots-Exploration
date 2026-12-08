@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-08">2026-12-08</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-20">🔧 开源新锐</a></li><li><a href="#section-24">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://lmsys.org/blog/2026-12-02-paged-experts/" rel="noreferrer">SGLang Paged Experts：单卡小显存推理超大 MoE 模型的页式专家缓存机制</a></h3>
+<p class="item-meta">LMSYS Blog · 2026-12-08</p>
+<p>针对混合专家（MoE）模型全量专家权重超出单卡显存容量的问题，SGLang 推出 Paged Experts 机制，将 GPU 显存建模为页式专家缓存，仅驻留每层 K 个热点专家，其余全量专家存放于主机锁页内存（Pinned RAM）或 NVMe SSD。在解码步的 CUDA Graph 内部，GPU 通过轻量判定算子对比路由索引与驻留槽位，触发缺页时直接经 PCIe 异步替换最近最少使用（LRU）专家，全程在 GPU 完成计算。在 16GB 显存显卡上推理 48GB 规模的 Qwen3-Next-80B-A3B 可达 116 tok/s；该方案依赖连续 Token 路由的时间局部性，当单步并发请求激活专家数超出 K 或 PCIe 带宽受限时吞吐会明显回落。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu" rel="noreferrer">vLLM 深度休眠机制：同卡强化学习下释放全量显存至 3 MiB</a></h3>
+<p class="item-meta">vLLM Blog · 2026-12-07</p>
+<p>在训练与推理共卡部署的强化学习（Colocated RL）架构中，vLLM 采样休眠期残留的 CUDA 上下文与图执行体常占用十余 GB 显存，挤压训练微批次空间。vLLM 联合 NVIDIA 与阿里云通过两步实现近乎零残留：先剥离 API 进程的冗余上下文并以 <code>cudaHostAlloc</code> 锁定主机权重备份，再调用 <code>CUDACheckpointExecutor</code> 将工作进程剩余显存快照转储至主机内存、原址保留并重建 NVLS 与自定义 All-Reduce 通信句柄。该机制将单卡休眠显存从 16.7 GiB 压降至 3 MiB UVM 驱动底噪，唤醒耗时仅 2–7 秒且无需重捕获 CUDA Graph，目前跨节点 NCCL 对称内存场景仍受驱动限制需关闭。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" rel="noreferrer">Meta 广告推理集群优化智能体 ASEA：规模化算力配置与容量治理</a></h3>
+<p class="item-meta">Engineering at Meta · 2026-12-08</p>
+<p>Meta 发布广告服务效率智能体（ASEA），通过顶层编排器协同多领域子智能体，基于共享数据层与编码后的安全护栏，持续生成自动扩缩容、流量路由、容器规格及拓扑优化方案。上线四个月即完成广告推理服务约三分之二的容量效率目标；工程瓶颈目前已从发现优化空间转向变更安全性验证。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4" rel="noreferrer">Netflix 广告增量效果度量：基于 Ghost Ads 框架的无偏因果估计</a></h3>
+<p class="item-meta">Netflix TechBlog · 2026-12-08</p>
+<p>针对广告竞价中对照组直接屏蔽目标广告仅能度量“参竞资格效应”以及事后过滤曝光人群引入选择偏差的问题，Netflix 构建了 Ghost Ads（幽灵广告）在线实验框架。系统在对照组竞价中实时记录目标广告本应获胜的虚拟曝光事件，精准对齐实验组真实曝光人群，实现细粒度转化增量的低延迟无偏估计。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" rel="noreferrer">Qwen4-35B-A3B 混合注意力架构与 GSQ-RCO 非均匀低比特量化</a></h3>
+<p class="item-meta">Hugging Face Trending · ISTA-DASLab / Unsloth</p>
+<p>Qwen4-35B-A3B 采用 3:1 交替的 Gated DeltaNet 线性注意力与稀疏注意力混合架构（256 路由专家激活 8 个，支持 1M 上下文），外挂 20B 参数可卸载至 SSD 的 n-gram 嵌入表。ISTA-DASLab 结合 Gumbel-Softmax 标量量化（GSQ）与梯度敏感度预算分配（RCO），在 2.75–3.50 bit 下生成逐张量异构精度的标准 GGUF 权重。<br>相关延伸：<a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" rel="noreferrer">unsloth/Qwen4-35B-A3B-GGUF</a> · <a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF" rel="noreferrer">AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/" rel="noreferrer">CUDA 13.5 Tile/SIMT 互操作预览：单内核融合张量块代码与设备端数学库</a></h3>
+<p class="item-meta">NVIDIA Technical Blog · 2026-12-08</p>
+<p>CUDA 13.5 引入 Tile 与 SIMT 编程模型互操作机制，<code>tileiras</code> 编译器通过查询随库分发的 <code>.tilelib</code> 元数据文件，在编译期自动对齐线程块数据布局、分配共享内存并插入同步屏障。开发者可在单个 Tile 内核中直接内联调用 cuFFTDx、NVSHMEM 与 Warp 设备函数，消除跨内核全局内存读写开销。</p>
+</article>
+<h2 id="section-20">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/magnitudedev/magnitude" rel="noreferrer">Magnitude：跨 GPU、内存与 SSD 协同调度的轻量级本地推理引擎</a></h3>
+<p class="item-meta">GitHub Trending · Rust · ⭐+1026</p>
+<p>Magnitude 是基于 Rust 开发的开源本地推理引擎，支持将超出单级存储容量的模型权重切分并协同调度至 GPU 显存、系统内存与 SSD 闪存。项目兼容 Apple Silicon、NVIDIA、AMD、Intel 显卡及纯 CPU 环境，适用于消费级终端运行中大型参数规模的开源模型，但在高频跨介质换页时受限于本地磁盘 I/O 带宽。</p>
+</article>
+<h2 id="section-24">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" rel="noreferrer">AI 算法发现的演进形态：深入解析亚 $n \log n$ 整数乘法与银河算法</a></h3>
+<p class="item-meta">Vitalik Buterin · Lobsters AI/ML/Perf</p>
+<p>文章以近期 AI 辅助发现的亚 O(n log n) 整数乘法与 O(n^(9/4)) 矩阵乘法为切入点，从经典快速傅里叶变换（FFT）模运算卷积出发，拆解 AI 构造复杂渐近上界的数学路径。作者指出此类突破多属于常数因子极大、在实际输入规模下无工程优势的“银河算法”，并探讨了 AI 搜索在实用密码学攻击中的真实边界。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/" rel="noreferrer">Rust Tokio 高并发服务调优：替换 glibc 默认分配器消除跨线程锁竞争</a></h3>
+<p class="item-meta">Lobsters AI/ML/Perf · 2026-12-08</p>
+<p>文章复盘了多线程 Rust Tokio 生产服务中序列化延迟远高于本地基准测试的根因：异步任务跨工作线程迁移导致内存频繁异线程释放，触发 Linux 默认 <code>glibc malloc</code> 全局分配器锁竞争。通过引入 <code>tikv-jemallocator</code> 替换全局分配器，服务端中位延迟下降超 50%，P99 尾延迟降低约 40%。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://lmsys.org/blog/2026-12-02-paged-experts/" rel="noreferrer">SGLang Paged Experts：单卡小显存推理超大 MoE 模型的页式专家缓存机制</a></li><li><a href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu" rel="noreferrer">vLLM 深度休眠机制：同卡强化学习下释放全量显存至 3 MiB</a></li><li><a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" rel="noreferrer">Meta 广告推理集群优化智能体 ASEA：规模化算力配置与容量治理</a></li><li><a href="https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4" rel="noreferrer">Netflix 广告增量效果度量：基于 Ghost Ads 框架的无偏因果估计</a></li><li><a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" rel="noreferrer">Qwen4-35B-A3B 混合注意力架构与 GSQ-RCO 非均匀低比特量化</a></li><li><a href="https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/" rel="noreferrer">CUDA 13.5 Tile/SIMT 互操作预览：单内核融合张量块代码与设备端数学库</a></li><li><a href="https://github.com/magnitudedev/magnitude" rel="noreferrer">Magnitude：跨 GPU、内存与 SSD 协同调度的轻量级本地推理引擎</a></li><li><a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" rel="noreferrer">AI 算法发现的演进形态：深入解析亚 $n \log n$ 整数乘法与银河算法</a></li><li><a href="https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/" rel="noreferrer">Rust Tokio 高并发服务调优：替换 glibc 默认分配器消除跨线程锁竞争</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-08 · 124 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
