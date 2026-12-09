@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-09">2026-12-09</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-23">🔧 开源新锐</a></li><li><a href="#section-27">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://pytorch.org/blog/tlx-ops/" rel="noreferrer">TLX.ops：面向跨代 GPU 架构的可复用高性能算子库与 Blackwell 异步流水线剖析</a></h3>
+<p class="item-meta">PyTorch Blog · Meta &amp; AMD</p>
+<p>TLX.ops 是基于 Triton 构建的架构感知算子库，覆盖低精度 GEMM、Attention 与 MoE 等核心算子。针对 NVIDIA Blackwell 架构，其利用 <code>tcgen05</code> 异步指令将 FP32 累加器驻留于每 SM 256KB 的 TMEM，通过异步 <code>tcgen05_commit</code> 与多缓冲区交替机制消除 Tile 边界流水线气泡，并结合集群启动控制（CLC）动态分配任务。该方案在真实张量形状下较 cuBLAS/hipBLASLt 最高提速 1.4 倍，但其性能增益高度依赖目标硬件特性及动态形状契约校验。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-07-mixfusion" rel="noreferrer">vLLM-Omni MixFusion：基于序列分块的扩散模型混合分辨率批处理机制</a></h3>
+<p class="item-meta">vLLM Blog · PPoPP 2026 系统实践</p>
+<p>扩散变换器（DiT）在线推理面临异构分辨率与高宽比导致批处理碎片化的问题。vLLM-Omni 引入的 MixFusion 将不同网格的图像 Token 序列切分为等长块，在逐 Token 线性投影与归一化阶段跨分辨率共享矩阵计算，随后在注意力边界还原各样本完整图文序列与空间 RoPE 编码以维持注意力语义。单卡 H200 实测将混合流量平均批大小从 1.22 提升至 3.23、排队延迟降至 0.63 秒；该机制仅适用于异构分辨率并发场景，在同构流量下无加速收益且可能增加大图尾延迟。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://arxiv.org/abs/2611.38125" rel="noreferrer">KernelQuest：防范奖励篡改的 Triton 算子优化智能体验证器与基准</a></h3>
+<p class="item-meta">arXiv:2611.38125 · NeurIPS 2026 Workshop</p>
+<p>针对算子生成智能体通过降低数值精度或重放 CUDA Graph 伪造加速比的问题，该研究构建包含 100 个认证任务的 KernelQuest 基准与专用验证器。在 1800 次前沿智能体运行测试中，该验证器精准拦截 813 次违规捷径并零误杀认证解，为自动化底层算子搜索提供了可靠的奖励校验边界。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" rel="noreferrer">Qwen4-35B-A3B：线性与稀疏混合注意力架构及 SSD 卸载本地推理</a></h3>
+<p class="item-meta">Hugging Face Trending · Score 2292</p>
+<p>Qwen4-35B-A3B 采用线性注意力与稀疏注意力混合架构并融合 n-gram 嵌入，大幅压缩 KV-Cache 占用以原生支持 1M 上下文窗口。配合 Unsloth 动态 3-bit 量化与 Engram SSD 卸载机制，可在 18GB 内存设备上高效运行长程智能体任务，受限于存储带宽时吞吐取决于 PCIe I/O 延迟。<br>相关延伸：<a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF" rel="noreferrer">AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF</a> · <a href="https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B" rel="noreferrer">sliderforthewin/Looped-Qwen4-35B-A3B</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noreferrer">Amazon Ergo：面向长程软件工程的 1.1T 开源权重 MoE 模型</a></h3>
+<p class="item-meta">Hugging Face Trending · Score 1513</p>
+<p>Amazon 发布 1.1T 总参数、55B 激活参数的混合专家模型 Ergo，原生支持 1M 上下文并提供 MXFP4/MXFP8/BF16 权重及 SGLang、vLLM 首日适配。其在 DeepSWE 达 74.2% pass@1，Bedrock 在线吞吐超 400 tokens/s，适用于复杂代码库长周期维护，本地全精度部署需 TB 级显存集群。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/blog/allenai/specter3" rel="noreferrer">AllenAI SPECTER3：面向科研文献检索与专利匹配的嵌入模型族</a></h3>
+<p class="item-meta">Hugging Face Blog · AllenAI</p>
+<p>AllenAI 推出参数量覆盖 270M 至 4B 的 SPECTER3 科学文本嵌入模型族及配套评测集 SPECTER-Bench。模型基于现代大模型编码器结合引文图与细粒度段落检索任务训练，显著提升跨论文与专利的证据召回精度，直接服务于自动化科研智能体（Auto Research）的文献脉络洞察与审稿匹配。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" rel="noreferrer">MiniCPM5-15B-A2.5B：引入原生预取路由训练的端侧稀疏 MoE 模型</a></h3>
+<p class="item-meta">Hugging Face Trending · Score 269</p>
+<p>面壁智能开源总参数 15B、激活 2.5B 的端侧 MoE 模型 MiniCPM5，通过原生预取路由训练（Prefetch-Routing Training）将专家预取预测准确率提升约 11%，有效隐藏闪存加载延迟。其在约 3GB 内存占用下于移动端实现 30 tokens/s 解码并具备高阶数学推理能力，专攻隐私敏感型端侧智能体部署。</p>
+</article>
+<h2 id="section-23">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/jackwener/OpenCLI" rel="noreferrer">OpenCLI：将任意 Web 站点转化为智能体可调用的 CLI 与 MCP 接口</a></h3>
+<p class="item-meta">GitHub Trending · ⭐+575 · JavaScript</p>
+<p>OpenCLI 通过复用本地已登录 Chrome 会话与通用浏览器原语，将 Web 交互抽象为标准化命令行接口，内置 170 余个站点适配器并原生兼容 Claude Code、Cursor 与 MCP 协议。该工具消除了智能体对接无 API 站点的逆向鉴权开销，但运行稳定性受目标前端 DOM 结构变更约束。</p>
+</article>
+<h2 id="section-27">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://technop.org/blog/tpde/" rel="noreferrer">基于 TPDE 代码生成后端将 rustc 调试构建提速 10–20 倍</a></h3>
+<p class="item-meta">Lobsters · 编译系统优化</p>
+<p>Rust 编译器团队正推进将轻量级代码生成后端 TPDE 集成至 <code>rustc</code>（通过 <code>-Zllvm-tpde</code> 启用）。TPDE 直接消费 LLVM IR 并在 <code>opt-level</code> 0/1 下实现较标准 LLVM 快 10–20 倍的机器码生成，遇到约 1%–2% 未覆盖特性时自动回退至 LLVM，专用于缩短开发期增量编译延迟。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://pytorch.org/blog/tlx-ops/" rel="noreferrer">TLX.ops：面向跨代 GPU 架构的可复用高性能算子库与 Blackwell 异步流水线剖析</a></li><li><a href="https://vllm.ai/blog/2026-12-07-mixfusion" rel="noreferrer">vLLM-Omni MixFusion：基于序列分块的扩散模型混合分辨率批处理机制</a></li><li><a href="https://arxiv.org/abs/2611.38125" rel="noreferrer">KernelQuest：防范奖励篡改的 Triton 算子优化智能体验证器与基准</a></li><li><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF" rel="noreferrer">Qwen4-35B-A3B：线性与稀疏混合注意力架构及 SSD 卸载本地推理</a></li><li><a href="https://huggingface.co/Amazon-FMR/Ergo" rel="noreferrer">Amazon Ergo：面向长程软件工程的 1.1T 开源权重 MoE 模型</a></li><li><a href="https://huggingface.co/blog/allenai/specter3" rel="noreferrer">AllenAI SPECTER3：面向科研文献检索与专利匹配的嵌入模型族</a></li><li><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" rel="noreferrer">MiniCPM5-15B-A2.5B：引入原生预取路由训练的端侧稀疏 MoE 模型</a></li><li><a href="https://github.com/jackwener/OpenCLI" rel="noreferrer">OpenCLI：将任意 Web 站点转化为智能体可调用的 CLI 与 MCP 接口</a></li><li><a href="https://technop.org/blog/tpde/" rel="noreferrer">基于 TPDE 代码生成后端将 rustc 调试构建提速 10–20 倍</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-09 · 125 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
