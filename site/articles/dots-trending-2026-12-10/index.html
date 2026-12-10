@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-10">2026-12-10</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-17">🔧 开源新锐</a></li><li><a href="#section-21">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" rel="noreferrer">Meta 长记忆检索建模：面向广告推荐的超长用户历史序列扩展架构</a></h3>
+<p class="item-meta">Engineering at Meta · 2026-12-10</p>
+<p>Meta 长记忆检索建模（Long Memory Search Modeling）将检索增强生成（RAG）范式引入广告排序，以当前广告请求为查询、用户跨期交互历史为分块索引库，检索紧凑且去重的长期兴趣子集注入排序与基础模型 GEM。<br>该机制突破固定窗口截断瓶颈，在 Facebook 信息流与 Reels 上实现 CTR 提升 1%、CVR 提升 1.2%，算力效率达线性序列扩展的 5 至 10 倍；其增益边界受限于分块索引粒度与多源噪声过滤质量。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers" rel="noreferrer">动态短卷积：面向上下文自适应局部组合的 Transformer 新原语</a></h3>
+<p class="item-meta">IBM Research (NeurIPS 2026) · 2026-12-10</p>
+<p>动态短卷积（Dynamic Short Convolution）针对静态卷积核无法随上下文调整局部词元组合的问题，通过低秩瓶颈或分组通道共享从当前隐藏状态实时生成位置专属卷积核，仅增加约 3% 非词表参数。<br>在 150M 至 2B 参数扩展实验中，将其置于全部线性层后可节省约 37% 训练算力并迁移至 MoE 与 Mamba-2；工程部署需结合底层融合算子以掩盖动态权重生成的访存开销。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" rel="noreferrer">Qwen4-35B-A3B-FP8：混合线性稀疏注意力与百万上下文开源模型</a></h3>
+<p class="item-meta">Hugging Face Trending · Qwen</p>
+<p>Qwen4-35B-A3B 是总参数 35B、单步激活 3B 的稀疏混合专家模型，融合线性注意力与稀疏注意力以压缩键值缓存，支持原生 1M 上下文窗口，并通过可按需磁盘读取的 n-gram 嵌入表与多词元预测模块提升吞吐；适用于本地长程智能体推理，极端低显存设备需依赖分层卸载运行。<br>相关延伸：<a href="https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF" rel="noreferrer">AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF</a> · <a href="https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata" rel="noreferrer">strata-engine/Qwen4-35B-A3B-Strata</a> · <a href="https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF" rel="noreferrer">orcarouter/Qwen4-35B-A3B-abliterated-GGUF</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference" rel="noreferrer">vLLM 与 NVIDIA NIM 联合优化：Blackwell 低比特内核与分离式推理配置集</a></h3>
+<p class="item-meta">vLLM Blog · 2026-12-09</p>
+<p>vLLM 联合 NVIDIA 推出机器可读的硬件级部署配方与 NIM 验证配置集，集成面向 Blackwell 架构的 FlashInfer FP8 注意力、NVFP4 矩阵乘内核、FP8 KV 缓存及预填充与解码分离调度；支持单节点至 Kubernetes 集群自动化调优，最佳加速比依赖特定 GPU 精度与并行度匹配。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://weightspacelabs.ai/theta/" rel="noreferrer">Theta：直接在神经网络权重空间上预训练的基础模型</a></h3>
+<p class="item-meta">Weight Space Labs · 2026-12-10</p>
+<p>Theta 是基于 5 万个开源神经网络权重训练的 3B 参数变分自编码基础模型，将网络参数编码为平滑可微的潜空间表征并解码还原为可用权重，支持潜空间梯度优化与 2 倍参数压缩重构；目前在中小规模卷积与视觉骨干网络上验证有效，超大规模基础模型的无损重构仍有精度差距。</p>
+</article>
+<h2 id="section-17">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/google/anneal" rel="noreferrer">Google Anneal：基于 Lean 4 的 Rust 程序形式化验证工具</a></h3>
+<p class="item-meta">GitHub / Hacker News · Google</p>
+<p>Anneal 是 Google 开源的 Rust 形式化验证框架，接收源代码、行为规约与 Lean 4 证明三元组，将正确性校验从安全子集扩展至 unsafe Rust 代码与通用功能不变式，并输出可读证明凭据；当前处于早期 Alpha 阶段，主要面向底层高可靠模块缺陷排查而非完备正确性裁决。</p>
+</article>
+<h2 id="section-21">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://kyle.cascade.family/posts/solving-the-k8s-1m-problem/" rel="noreferrer">突破 Kubernetes 高吞吐批调度瓶颈：Karavel 单体内存架构探索</a></h3>
+<p class="item-meta">Lobsters · 2026-12-10</p>
+<p>该文剖析原生 Kubernetes 因多层微服务通过 gRPC 频繁读写 etcd 导致批处理调度吞吐受限的根因，并提出用 Rust 编写的单体核心 Karavel，在保留标准 API 兼容性的同时将调度与 Protobuf 对象置于内存 Arena 中协同处理；适用于大规模短生命周期批计算负载。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/" rel="noreferrer">前沿推理模型切入量子场论：辅助构建杨-米尔斯场严格数学框架</a></h3>
+<p class="item-meta">Quanta Magazine · 2026-12-10</p>
+<p>两组数学物理团队借助前沿推理大模型完成了千禧年大奖难题中杨-米尔斯量子场的严格数学构造，从理论上验证了物理学家长期使用的微扰近似对象在连续极限下的数学存在性；该突破为高维形式化推演提供了人机协同范例，但距离完整证明质量间隙猜想仍需进一步理论攻关。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/" rel="noreferrer">Meta 长记忆检索建模：面向广告推荐的超长用户历史序列扩展架构</a></li><li><a href="https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers" rel="noreferrer">动态短卷积：面向上下文自适应局部组合的 Transformer 新原语</a></li><li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" rel="noreferrer">Qwen4-35B-A3B-FP8：混合线性稀疏注意力与百万上下文开源模型</a></li><li><a href="https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference" rel="noreferrer">vLLM 与 NVIDIA NIM 联合优化：Blackwell 低比特内核与分离式推理配置集</a></li><li><a href="https://weightspacelabs.ai/theta/" rel="noreferrer">Theta：直接在神经网络权重空间上预训练的基础模型</a></li><li><a href="https://github.com/google/anneal" rel="noreferrer">Google Anneal：基于 Lean 4 的 Rust 程序形式化验证工具</a></li><li><a href="https://kyle.cascade.family/posts/solving-the-k8s-1m-problem/" rel="noreferrer">突破 Kubernetes 高吞吐批调度瓶颈：Karavel 单体内存架构探索</a></li><li><a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/" rel="noreferrer">前沿推理模型切入量子场论：辅助构建杨-米尔斯场严格数学框架</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-10 · 126 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>

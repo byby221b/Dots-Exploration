@@ -1,0 +1,168 @@
+{
+  "id": "dots-trending-2026-12-10",
+  "revision": 1,
+  "date": "2026-12-10",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Meta 长记忆检索建模：面向广告推荐的超长用户历史序列扩展架构](https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Engineering at Meta · 2026-12-10"
+    },
+    {
+      "type": "paragraph",
+      "text": "Meta 长记忆检索建模（Long Memory Search Modeling）将检索增强生成（RAG）范式引入广告排序，以当前广告请求为查询、用户跨期交互历史为分块索引库，检索紧凑且去重的长期兴趣子集注入排序与基础模型 GEM。\n该机制突破固定窗口截断瓶颈，在 Facebook 信息流与 Reels 上实现 CTR 提升 1%、CVR 提升 1.2%，算力效率达线性序列扩展的 5 至 10 倍；其增益边界受限于分块索引粒度与多源噪声过滤质量。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[动态短卷积：面向上下文自适应局部组合的 Transformer 新原语](https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers)"
+    },
+    {
+      "type": "paragraph",
+      "text": "IBM Research (NeurIPS 2026) · 2026-12-10"
+    },
+    {
+      "type": "paragraph",
+      "text": "动态短卷积（Dynamic Short Convolution）针对静态卷积核无法随上下文调整局部词元组合的问题，通过低秩瓶颈或分组通道共享从当前隐藏状态实时生成位置专属卷积核，仅增加约 3% 非词表参数。\n在 150M 至 2B 参数扩展实验中，将其置于全部线性层后可节省约 37% 训练算力并迁移至 MoE 与 Mamba-2；工程部署需结合底层融合算子以掩盖动态权重生成的访存开销。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Qwen4-35B-A3B-FP8：混合线性稀疏注意力与百万上下文开源模型](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Qwen"
+    },
+    {
+      "type": "paragraph",
+      "text": "Qwen4-35B-A3B 是总参数 35B、单步激活 3B 的稀疏混合专家模型，融合线性注意力与稀疏注意力以压缩键值缓存，支持原生 1M 上下文窗口，并通过可按需磁盘读取的 n-gram 嵌入表与多词元预测模块提升吞吐；适用于本地长程智能体推理，极端低显存设备需依赖分层卸载运行。\n相关延伸：[AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) · [strata-engine/Qwen4-35B-A3B-Strata](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata) · [orcarouter/Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM 与 NVIDIA NIM 联合优化：Blackwell 低比特内核与分离式推理配置集](https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-09"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM 联合 NVIDIA 推出机器可读的硬件级部署配方与 NIM 验证配置集，集成面向 Blackwell 架构的 FlashInfer FP8 注意力、NVFP4 矩阵乘内核、FP8 KV 缓存及预填充与解码分离调度；支持单节点至 Kubernetes 集群自动化调优，最佳加速比依赖特定 GPU 精度与并行度匹配。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Theta：直接在神经网络权重空间上预训练的基础模型](https://weightspacelabs.ai/theta/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Weight Space Labs · 2026-12-10"
+    },
+    {
+      "type": "paragraph",
+      "text": "Theta 是基于 5 万个开源神经网络权重训练的 3B 参数变分自编码基础模型，将网络参数编码为平滑可微的潜空间表征并解码还原为可用权重，支持潜空间梯度优化与 2 倍参数压缩重构；目前在中小规模卷积与视觉骨干网络上验证有效，超大规模基础模型的无损重构仍有精度差距。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Google Anneal：基于 Lean 4 的 Rust 程序形式化验证工具](https://github.com/google/anneal)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub / Hacker News · Google"
+    },
+    {
+      "type": "paragraph",
+      "text": "Anneal 是 Google 开源的 Rust 形式化验证框架，接收源代码、行为规约与 Lean 4 证明三元组，将正确性校验从安全子集扩展至 unsafe Rust 代码与通用功能不变式，并输出可读证明凭据；当前处于早期 Alpha 阶段，主要面向底层高可靠模块缺陷排查而非完备正确性裁决。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[突破 Kubernetes 高吞吐批调度瓶颈：Karavel 单体内存架构探索](https://kyle.cascade.family/posts/solving-the-k8s-1m-problem/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lobsters · 2026-12-10"
+    },
+    {
+      "type": "paragraph",
+      "text": "该文剖析原生 Kubernetes 因多层微服务通过 gRPC 频繁读写 etcd 导致批处理调度吞吐受限的根因，并提出用 Rust 编写的单体核心 Karavel，在保留标准 API 兼容性的同时将调度与 Protobuf 对象置于内存 Arena 中协同处理；适用于大规模短生命周期批计算负载。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[前沿推理模型切入量子场论：辅助构建杨-米尔斯场严格数学框架](https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Quanta Magazine · 2026-12-10"
+    },
+    {
+      "type": "paragraph",
+      "text": "两组数学物理团队借助前沿推理大模型完成了千禧年大奖难题中杨-米尔斯量子场的严格数学构造，从理论上验证了物理学家长期使用的微扰近似对象在连续极限下的数学存在性；该突破为高维形式化推演提供了人机协同范例，但距离完整证明质量间隙猜想仍需进一步理论攻关。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Meta 长记忆检索建模：面向广告推荐的超长用户历史序列扩展架构",
+      "url": "https://engineering.fb.com/2026/12/04/ml-applications/meta-long-memory-search/"
+    },
+    {
+      "title": "动态短卷积：面向上下文自适应局部组合的 Transformer 新原语",
+      "url": "https://research.ibm.com/blog/dynamic-short-convolutions-a-new-primitive-for-transformers"
+    },
+    {
+      "title": "Qwen4-35B-A3B-FP8：混合线性稀疏注意力与百万上下文开源模型",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
+    },
+    {
+      "title": "vLLM 与 NVIDIA NIM 联合优化：Blackwell 低比特内核与分离式推理配置集",
+      "url": "https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference"
+    },
+    {
+      "title": "Theta：直接在神经网络权重空间上预训练的基础模型",
+      "url": "https://weightspacelabs.ai/theta/"
+    },
+    {
+      "title": "Google Anneal：基于 Lean 4 的 Rust 程序形式化验证工具",
+      "url": "https://github.com/google/anneal"
+    },
+    {
+      "title": "突破 Kubernetes 高吞吐批调度瓶颈：Karavel 单体内存架构探索",
+      "url": "https://kyle.cascade.family/posts/solving-the-k8s-1m-problem/"
+    },
+    {
+      "title": "前沿推理模型切入量子场论：辅助构建杨-米尔斯场严格数学框架",
+      "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/"
+    }
+  ],
+  "public_reviewed": true
+}
