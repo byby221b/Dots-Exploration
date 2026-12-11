@@ -1,0 +1,184 @@
+{
+  "id": "dots-trending-2026-12-11",
+  "revision": 1,
+  "date": "2026-12-11",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[NVIDIA Vera Rubin 推理系统精读：Kimi K3.1 Pro 单卡吞吐提升 8 倍的训推解耦与分布式权重分片](https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-10"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kimi K3.1 Pro 为 2.78T 总参数、105B 激活参数的混合专家（MoE）模型，融合线性与稀疏注意力。针对 Prefill 与 Decode 算力访存差异，vLLM 结合 Dynamo 采用负载自适应并行：高吞吐 Prefill 阶段引入分布式权重数据并行（DWDP），将稠密权重分片并通过 NVLink 提前两层异步预取，使数据专家并行（DEP）下探至 8 卡组，单卡释放 58 GiB 显存并汇入全局 Mooncake KV 池，在满载下维持 95.5% 前缀缓存命中率；配合 Rubin 定制的 MegaMoE 与持久化线性注意力算子，单卡峰值吞吐达 175.8K tokens/s。该方案依赖全机柜统一 NVLink 域隐藏权重通信开销，在跨机低带宽网络下易受锁步同步拖累。\n相关延伸：[Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code](https://www.together.ai/blog/kimi-k3-1-pro-api)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[AMD MI455X 矩阵乘多播内核精读：基于 Triton Gluon 的工作组簇与 L2 带宽复用](https://rocm.blogs.amd.com/software-tools-optimization/triton-gluon-multicast/README.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ROCm Blogs · 2026-12-11"
+    },
+    {
+      "type": "paragraph",
+      "text": "在分块矩阵乘法 C_(M× N) = A_(M× K) B_(K× N) 中，相邻工作组频繁加载相同的输入分块，传统路径下即便命中 L2 缓存仍会向着色器引擎（SE）重复传输冗余数据。本文基于 Triton 实验性 Gluon 语言改造 BF16 GEMM：将 16 个工作组绑定至同一 SE 内的 16 个工作组处理器（WGP）构成 4× 4 簇，单步迭代仅需 256 KiB 唯一输入分块即可满足原本 1 MiB 的请求量；通过 Gluon 布局显式声明跨行 A 块与跨列 B 块复用，配合簇级屏障对齐张量数据搬运器（TDM）的异步加载请求，将多次读取合并为单次 L2 多播传输，实测算力达 2893 TFLOPS（提升 8.2%–12.0%）。该方法要求寄存器与本地数据共享内存（LDS）足以容纳完整簇并发驻留，小尺寸或不规则矩阵易因屏障等待抵消带宽收益。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM 首发支持 ZAYA1.5-8B-Diffusion：单次前向自投机解码框架](https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-10"
+    },
+    {
+      "type": "paragraph",
+      "text": "ZAYA1.5-8B-Diffusion 是总参数 8.8B、激活参数 1.3B 的自投机扩散 MoE 语言模型。vLLM 通过单次前向自投机解码在同一步内拼接 8 行因果验证序列与 16 行双向掩码草稿画布，共享单次 KV Cache 读取与 FP8 专家计算完成当前 7 个草稿词元无损校验及下一轮起草，在 GB300 上实现最高 2.2 倍自回归吞吐加速；该机制主要针对中小批量访存受限场景，极高并发下双向画布的额外算力开销会压缩加速比。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Nanbeige4.3-3B：融合循环 Transformer 与在线策略蒸馏的紧凑型智能体模型](https://huggingface.co/Nanbeige/Nanbeige4.3-3B)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Score 415"
+    },
+    {
+      "type": "paragraph",
+      "text": "Nanbeige4.3-3B 采用仅 3B 非嵌入参数的循环 Transformer（Looped Transformer）架构，在监督微调与强化学习之间引入面向 33B 教师模型的在线策略蒸馏（OPD），结合稠密词元级对齐、响应级奖励加权以及针对工具报错与规划节点的轨迹重采样，在 41 项编码与长程工具调用基准上超越 9B–15B 级模型；其循环层计算增加了单词元推理深度，在极端算力受限端侧需开启非思考模式以平衡首字延迟。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Meta 与 NVIDIA 基于 TorchTitan 在 Vera Rubin NVL72 上实现 MoE 预训练 4 倍加速](https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch Blog · 2026-12-11"
+    },
+    {
+      "type": "paragraph",
+      "text": "Meta PyTorch 团队与 NVIDIA 联合在 Vera Rubin NVL72 机柜系统上优化原生分布式训练框架 TorchTitan，面向 Muse Spark Open 混合专家（MoE）预训练负载开展软硬件协同设计，在 MXFP8 精度基线上通过机柜级高带宽互联与算子调度优化，取得较初始 GB300 NVL72 基线 4 倍的训练吞吐提升，相关配置与代码已回馈上游；该性能高度依赖机柜级全互联拓扑与低比特硬件原生支持。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[PyTorch Profiler 引入树外加速器解耦宏并集成 IBM Spyre 数据流芯片](https://pytorch.org/blog/pytorch-profiler-integration-with-spyre/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch Blog · 2026-12-10"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch 新增 `REGISTER_PRIVATEUSE1_PROFILER` 注册宏，使第三方硬件后端仅需约 7 行代码即可在主仓库依赖树外接入 Kineto 设备性能追踪体系，将主机侧算子分发与设备侧内核执行对齐至统一时间线。IBM Spyre 作为首款接入该机制的数据流加速器已实现与 CUDA 一致的 `torch.profiler` 分析体验；该接口仅负责事件采集与时间轴对齐，底层硬件计数器的细粒度归因仍取决于厂商驱动实现。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Hindsight：具备持续学习能力的智能体记忆层框架](https://github.com/hindsightai/hindsight)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+2235 · GitHub 总日榜 · Python"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hindsight 是面向自主智能体的可学习记忆管理开源库，针对多轮长周期任务中静态向量检索易丢失状态演化脉络的问题，将交互轨迹转化为可动态更新与归纳的结构化记忆表征，提升跨会话决策一致性；高频记忆写入与后台归纳会引入额外模型调用开销，需在实时交互延迟与长期记忆精度间权衡。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[GPUI：Zed 开源的混合即时与保留模式 Rust GPU 加速 UI 框架](https://github.com/zed-industries/gpui)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+948 · GitHub 总日榜 · Rust"
+    },
+    {
+      "type": "paragraph",
+      "text": "GPUI 由 Zed 编辑器团队开源，采用 Rust 构建底层 GPU 硬件加速渲染管线，在同一套视图抽象中融合即时模式（Immediate Mode）的状态声明简洁性与保留模式（Retained Mode）的局部布局缓存效率，支持高帧率低延迟桌面应用开发；框架重度绑定现代图形 API 与异步运行时，在老旧无核显终端或跨移动端移植上存在适配门槛。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[无分支零查表的 10 倍加速希伯来历转换算法设计](https://www.benjoffe.com/fast-hebrew-date)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lobsters AI/ML/Perf · 2026-12-11"
+    },
+    {
+      "type": "paragraph",
+      "text": "希伯来历包含 6 种年长、闰月周期及避开特定星期的延期规则，完整周期长达 689,472 年，传统实现吞吐比公历算法慢 10–15 倍。作者利用全 32 位原生整数算术与代数不变量构造出无分支、零内存查表的日计数转换算法，在 Apple M4 Pro 上单次转换仅耗时 2.36 纳秒，超越主流公历标准库函数；该极致标量优化专为有符号 32 位整数值域设计，超出该纪元范围需扩展位宽。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA Vera Rubin 推理系统精读：Kimi K3.1 Pro 单卡吞吐提升 8 倍的训推解耦与分布式权重分片",
+      "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin"
+    },
+    {
+      "title": "AMD MI455X 矩阵乘多播内核精读：基于 Triton Gluon 的工作组簇与 L2 带宽复用",
+      "url": "https://rocm.blogs.amd.com/software-tools-optimization/triton-gluon-multicast/README.html"
+    },
+    {
+      "title": "vLLM 首发支持 ZAYA1.5-8B-Diffusion：单次前向自投机解码框架",
+      "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion"
+    },
+    {
+      "title": "Nanbeige4.3-3B：融合循环 Transformer 与在线策略蒸馏的紧凑型智能体模型",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+    },
+    {
+      "title": "Meta 与 NVIDIA 基于 TorchTitan 在 Vera Rubin NVL72 上实现 MoE 预训练 4 倍加速",
+      "url": "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/"
+    },
+    {
+      "title": "PyTorch Profiler 引入树外加速器解耦宏并集成 IBM Spyre 数据流芯片",
+      "url": "https://pytorch.org/blog/pytorch-profiler-integration-with-spyre/"
+    },
+    {
+      "title": "Hindsight：具备持续学习能力的智能体记忆层框架",
+      "url": "https://github.com/hindsightai/hindsight"
+    },
+    {
+      "title": "GPUI：Zed 开源的混合即时与保留模式 Rust GPU 加速 UI 框架",
+      "url": "https://github.com/zed-industries/gpui"
+    },
+    {
+      "title": "无分支零查表的 10 倍加速希伯来历转换算法设计",
+      "url": "https://www.benjoffe.com/fast-hebrew-date"
+    }
+  ],
+  "public_reviewed": true
+}
