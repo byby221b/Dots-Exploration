@@ -1,6 +1,19 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-12",
+      "disclosures": 3,
+      "id": "interview-challenge-2026-12-12",
+      "images": [
+        "assets/interview-challenge-2026-12-12/cuped_ratio_formula_card.png",
+        "assets/interview-challenge-2026-12-12/cuped_sampling_density_shrinkage.png"
+      ],
+      "revision": 1,
+      "series": "每周面试挑战",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-12",
       "disclosures": 0,
@@ -1412,13 +1425,13 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 129,
+  "articles_count": 130,
   "channels": {
-    "exploration": 59,
+    "exploration": 60,
     "trending": 70
   },
   "end": "2026-12-12",
-  "images_count": 99,
+  "images_count": 101,
   "start": "2026-10-01",
   "trending_items": 741
 }
