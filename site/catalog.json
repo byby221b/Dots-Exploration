@@ -1,6 +1,19 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-11",
+      "disclosures": 2,
+      "id": "interview-challenge-2026-12-11",
+      "images": [
+        "assets/interview-challenge-2026-12-11/ares_exponential_competition_card.png",
+        "assets/interview-challenge-2026-12-11/ares_inclusion_probability_plot.png"
+      ],
+      "revision": 1,
+      "series": "每周面试挑战",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-11",
       "disclosures": 0,
@@ -1389,13 +1402,13 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 127,
+  "articles_count": 128,
   "channels": {
-    "exploration": 58,
+    "exploration": 59,
     "trending": 69
   },
   "end": "2026-12-11",
-  "images_count": 97,
+  "images_count": 99,
   "start": "2026-10-01",
   "trending_items": 732
 }
