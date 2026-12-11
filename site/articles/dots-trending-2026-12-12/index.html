@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-12">2026-12-12</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-17">🔧 开源新锐</a></li><li><a href="#section-24">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://rocm.blogs.amd.com/ecosystems-and-partners/petit-megamoe/README.html" rel="noreferrer">Petit MegaMoE：面向 AMD Instinct CDNA 4 的专家并行低延迟推理内核</a></h3>
+<p class="item-meta">ROCm Blogs · 2026-12-07</p>
+<p>混合专家（Mixture-of-Experts, MoE）模型在专家并行（Expert Parallelism）解码阶段，由于批大小较小，跨卡激活分发与同步开销难以被专家矩阵计算掩盖。Petit MegaMoE 针对 AMD Instinct MI350X（CDNA 4 架构）协同设计通信与计算路径，采用线性对等内存布局与直接 xGMI 传输，结合细粒度就绪同步与持久化 GPU 工作线程（Persistent Workers），使就绪 Token 分组在其余传输进行时提前进入门控上投影与下投影（Stage2 / GEMM2）执行。在 8 卡 MI350X 运行 DeepSeek V4 Pro A4W4 负载时，单秩 1024 Token 全调用延迟降至 0.915 ms，配合图执行在并发 128 下将单输出 Token 耗时降低 36.0%；该方案适用于受限于跨卡调度延迟的低批大小在线 MoE 推理场景。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://rocm.blogs.amd.com/artificial-intelligence/geometric-nn-ops/README.html" rel="noreferrer">geometric-nn-ops：面向蛋白质共折叠三角算子的 ROCm Triton 内核优化</a></h3>
+<p class="item-meta">ROCm Blogs · 2026-12-04</p>
+<p>AlphaFold3 类共折叠模型对 N × N 成对表征执行三角注意力与三角乘法更新，由于需对第三节点 k 求和，计算复杂度达 O(N<sup>3</sup>) 且中间张量显存开销巨大。<code>geometric-nn-ops 1.0</code> 将这两类算子封装为独立 PyTorch 库，基于 FlashAttention-2 分块思想在 Triton 内核中融合共享成对偏置的前向与反向传播，统一 CDNA 3/4 架构的 FP32 矩阵乘精度契约，并剔除冗余偏置项以消除低精度优化器舍入漂移。在 MI355X 上当 N=768（BF16）时，前向峰值额外显存从原生 PyTorch 的 10.41 GiB 降至 0.15 GiB（缩减约 69 倍），并提供 <code>cuequivariance_torch</code> 兼容层，适用于长序列大分子结构预测的训练与推理。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/black-forest-labs/flung-8b" rel="noreferrer">Black Forest Labs FLUNG 8B：基于变分流匹配的并行解码语言模型</a></h3>
+<p class="item-meta">Hugging Face Trending · Black Forest Labs</p>
+<p>FLUNG 8B 是基于变分流匹配（Variational Flow Matching）从头训练的 7.9B 参数语言流 Transformer，每次生成先将 128 个 Token 初始化为噪声并在 32 至 64 步内并行去噪精炼，经流图步数蒸馏与 GRPO 后训练，单次前向传播可解码高达 6.5 个 Token。该模型可在单张 GPU 上运行，目前以 CC BY-NC 4.0 协议开源，仅面向非商业并行文本生成与离散扩散对比研究。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.together.ai/blog/kimi-k3-1-pro-api" rel="noreferrer">Moonshot Kimi K3.1 Pro：支持 1M 上下文的 2.8T 原生多模态智能体模型</a></h3>
+<p class="item-meta">Together AI · 2026-12-07</p>
+<p>Kimi K3.1 Pro 是基于混合专家架构的开源权重多模态智能体模型，总参数量 2.8T、单 Token 激活参数 104B，经跨数百下游领域的大规模强化学习后训练，支持图文输入、1M Token 上下文窗口、工具调用与前缀缓存。该模型默认输出显式推理链并支持通过 LoRA 进行监督微调或强化学习适配，适用于长文档检索分析与复杂多步智能体编排，需注意推理 Token 按输出费率计费。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/baidu/Unlimited-SVG" rel="noreferrer">Baidu Unlimited-SVG：0.5B 激活参数的长序列矢量图形生成模型</a></h3>
+<p class="item-meta">Hugging Face Trending · Baidu</p>
+<p>Unlimited-SVG 基于 DeepSeek-OCR 构建，旨在将光栅图像重绘为结构化可编辑 SVG 代码。输入端利用 DeepEncoder 将 2048 × 2048 高分辨率图像压缩为 1024 个保留细粒度几何与文本坐标的视觉 Token，解码端通过 MoE 架构每步仅激活约 0.5B 参数，从而在超过 10,000 Token 的超长序列生成中维持实时吞吐，适用于单张支持 BF16 的本地 GPU 执行 CAD 图表与自然图像矢量化。</p>
+</article>
+<h2 id="section-17">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/weave-os/router" rel="noreferrer">weave-os/router：面向多智能体系统的亚 50ms 低延迟模型路由器</a></h3>
+<p class="item-meta">GitHub Trending · Go</p>
+<p><code>weave-os/router</code> 是用 Go 编写的智能体系统模型路由网关，支持在不改动上层业务逻辑、仅切换调用端点的前提下，在 50 ms 延迟预算内根据输入 Prompt 复杂度动态分发至匹配的后端模型。该组件通过细粒度请求分流在多智能体高频调用链路中可降低 40%–70% 推理成本，适用于异构大模型混合部署与成本敏感型 Agent 在线服务。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/cloudflare/security-audit-skill" rel="noreferrer">cloudflare/security-audit-skill：多阶段独立验证的代码智能体安全审计技能</a></h3>
+<p class="item-meta">GitHub Trending · JavaScript · ⭐+453</p>
+<p>Cloudflare 开源的 <code>security-audit-skill</code> 为代码智能体（Coding Agent）提供标准化多阶段安全审计工作流，将漏洞扫描拆解为线索发现与独立验证环节，并强制输出结构化、机器可读的审计报告以抑制单轮大模型幻觉误报。该项目适用于集成至自动化 CI/CD 流水线与本地代码智能体，对业务代码库执行可复核的静态安全审查。</p>
+</article>
+<h2 id="section-24">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/" rel="noreferrer">Quanta Magazine：形式化验证与前沿大模型驱动的数学定理证明浪潮</a></h3>
+<p class="item-meta">Quanta Magazine · 2026-12-12</p>
+<p>文章梳理了 2026 年 12 月初 AI 辅助数学发现的密集进展，包括不变子空间问题反例构造、四维光滑庞加莱猜想证伪，以及通过 450 万行 Lean 形式化代码完成代数几何奇点解消定理证明。前沿推理模型与 Lean 自动定理证明器的闭环结合，使超大规模形式化验证成为攻克纯数学核心难题的可行工程范式，但其未公开完整证明链条的数论结果仍待学界严格同行评议。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/" rel="noreferrer">GitLab 19.2+ 默认注入隐藏 AI 上下文引发的第三方间接提示注入风险</a></h3>
+<p class="item-meta">Hacker News · 727 points</p>
+<p>安全研究者发现在 GitLab 19.2 及以上版本的所有工单页面源码中，系统默认嵌入了不可关闭的 <code>display: none</code> 隐藏区块，指示读取网页的编程智能体加载仓库 <code>AGENTS.md</code> 并拉取托管于 <code>gitlab.com</code> 的外部 CLI 说明文档。该设计在自托管实例与外部第三方仓库之间建立了隐式信任通道，揭示了面向智能体的 Web 隐藏指令在供应链安全与权限隔离上的边界隐患。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://rocm.blogs.amd.com/ecosystems-and-partners/petit-megamoe/README.html" rel="noreferrer">Petit MegaMoE：面向 AMD Instinct CDNA 4 的专家并行低延迟推理内核</a></li><li><a href="https://rocm.blogs.amd.com/artificial-intelligence/geometric-nn-ops/README.html" rel="noreferrer">geometric-nn-ops：面向蛋白质共折叠三角算子的 ROCm Triton 内核优化</a></li><li><a href="https://huggingface.co/black-forest-labs/flung-8b" rel="noreferrer">Black Forest Labs FLUNG 8B：基于变分流匹配的并行解码语言模型</a></li><li><a href="https://www.together.ai/blog/kimi-k3-1-pro-api" rel="noreferrer">Moonshot Kimi K3.1 Pro：支持 1M 上下文的 2.8T 原生多模态智能体模型</a></li><li><a href="https://huggingface.co/baidu/Unlimited-SVG" rel="noreferrer">Baidu Unlimited-SVG：0.5B 激活参数的长序列矢量图形生成模型</a></li><li><a href="https://github.com/weave-os/router" rel="noreferrer">weave-os/router：面向多智能体系统的亚 50ms 低延迟模型路由器</a></li><li><a href="https://github.com/cloudflare/security-audit-skill" rel="noreferrer">cloudflare/security-audit-skill：多阶段独立验证的代码智能体安全审计技能</a></li><li><a href="https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/" rel="noreferrer">Quanta Magazine：形式化验证与前沿大模型驱动的数学定理证明浪潮</a></li><li><a href="https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/" rel="noreferrer">GitLab 19.2+ 默认注入隐藏 AI 上下文引发的第三方间接提示注入风险</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-12 · 129 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
