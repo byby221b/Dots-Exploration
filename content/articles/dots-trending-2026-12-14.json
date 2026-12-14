@@ -1,0 +1,28 @@
+{
+  "id": "dots-trending-2026-12-14",
+  "revision": 1,
+  "date": "2026-12-14",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 0 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "本期精选 0 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dots Exploration",
+      "url": "https://byby221b.github.io/Dots-Exploration/"
+    }
+  ],
+  "public_reviewed": true
+}
