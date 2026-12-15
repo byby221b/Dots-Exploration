@@ -1,0 +1,184 @@
+{
+  "id": "dots-trending-2026-12-15",
+  "revision": 1,
+  "date": "2026-12-15",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[AMD Instinct MI355X 上基于 4-bit UltraQuant KV-Cache 的投机解码性能与精度剖析](https://rocm.blogs.amd.com/software-tools-optimization/spec-decode-ultraquant/README.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ROCm Blogs · 系统内核精读"
+    },
+    {
+      "type": "paragraph",
+      "text": "长上下文并发推理受限于 KV-Cache 显存容量与访存带宽。本文固定 Qwen3.8-27B 目标模型与三种投机草稿器（MTP、DSpark、DFlash2），对比 FP8 与 UltraQuant 4-bit（Hadamard 旋转 + E2M1/UE8M0 分组缩放）KV-Cache。核心机制在于引入 Packed Verify 算子，使单步验证的 k+1 个草稿 Token 共享单次 4-bit 缓存读取。实验表明，高并发（C ≥ 32）下 UltraQuant 吞吐提升 19.7%–56.8%，GPQA/GSM8K 精度无损；低并发（C ≤ 24）下带宽未饱和，加速收益收敛至噪声水平。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Rosetta 神经元的扩展规律：跨模型普适性、特征叠加与单义极化](https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "BAIR Blog · NeurIPS 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rosetta 神经元指独立训练的神经网络中激活模式高度一致的普适多层感知机（MLP）神经元。本文在语言与视觉模型中量化了神经元群体的 Scaling Law：随总神经元规模扩大，Rosetta 神经元绝对数量遵循亚线性幂律增长，占总体比例持续收缩。同时揭示了“神经元极化效应”：规模增长驱使 Rosetta 神经元选择性增强并趋向单义性（Monosemanticity），其余非普适神经元仍保持多义特征叠加（Superposition）。该解析模型仅刻画前馈层基空间统计规律，跨层注意力残差流的特征解耦仍需结合字典学习验证。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[DeepSeek-V4.1-Flash-1214 发布及 vLLM-Ascend 宽专家并行推理优化](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)"
+    },
+    {
+      "type": "paragraph",
+      "text": "DeepSeek / vLLM Blog · 开源模型与系统"
+    },
+    {
+      "type": "paragraph",
+      "text": "DeepSeek 发布 MIT 协议 550B MoE 模型 V4.1-Flash-1214，通过并行工具调用减少交互轮次，大幅推进编码（SWE-sweep 13.1）与桌面操作（OSWorld 83.3）的性能-耗时帕累托前沿。同期 vLLM-Ascend 披露 64 卡 Atlas 950（W4A4 + EP64）评测：单卡驻留物理专家降至 7 个，128K 上下文吞吐较 EP8 提升 93.7%；至 EP64 时非 MoE 主干耗时占比过半，继续拓宽专家并行的边际收益趋缓。\n相关延伸：[Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models’ regulatory uncertainty](https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek) · [Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend](https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash) · [DeepSeek-v4.1-Flash-1214](https://api-docs.deepseek.com/zh-cn/updates/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Thinking Machines 开源多模态循环稀疏 MoE 基座模型 Inkling-2-Mini-Base](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Thinking Machines Lab · Apache 2.0"
+    },
+    {
+      "type": "paragraph",
+      "text": "Inkling-2-Mini-Base 为面向对齐与机制可解释性研究的原生多模态自回归基座模型（总参数 26.4B）。架构采用 24 层权重构成的稀疏 MoE 解码器（128 选 8 路由），其中间 12 层通过共享权重循环执行 3 次，单 Token 等效经历 48 层计算（计入循环的激活参数为 5.4B）。模型以 NVFP4/MXFP8 混合精度分发（约 20GB），仅作为预训练检查点提供，需经后训练方可投入对话生产部署。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[IBM 提出程序化推理（ProgInf）：将用户请求编译为自验证执行流](https://huggingface.co/blog/ibm-research/programmatic-inference)"
+    },
+    {
+      "type": "paragraph",
+      "text": "IBM Research · Hugging Face Blog"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对语言模型在满足细粒度格式、排序与数值核对约束上的脆弱性，IBM 提出程序化推理架构 ProgInf。系统利用轻量级 LoRA 微调的生成器，基于 Mellea 库将输入请求编译为包含控制流、显式断言校验与底座模型调用的 Python 程序；校验失败时在预设预算内携带反馈局部重试。该机制冻结底座模型即可提升指令遵循率，仅适用于约束条件可被程序或判别器显式表达的任务。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[KeygraphHQ/shannon：面向 Web 与 API 的源码级自动化渗透测试智能体](https://github.com/KeygraphHQ/shannon)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Trending · TypeScript · ⭐+673"
+    },
+    {
+      "type": "paragraph",
+      "text": "Shannon 是一款面向 Web 应用与 API 的自动化安全验证智能体。系统先对目标代码库执行静态控制流与数据流分析以识别潜在攻击面，再在隔离测试环境中构造并执行真实漏洞利用载荷（Exploit）以完成可证伪的漏洞实证，减少传统静态扫描的误报干扰，适用于上线前预发环境的安全回归闭环。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[AlexsJones/llmfit：本地异构硬件与开源大模型推理资源匹配工具](https://github.com/AlexsJones/llmfit)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Trending · Rust · ⭐+547"
+    },
+    {
+      "type": "paragraph",
+      "text": "llmfit 是基于 Rust 构建的本地大模型部署评估命令行工具。它自动探测宿主机的 GPU 显存容量、内存带宽与计算架构，结合主流开源模型在不同量化位宽及上下文长度下的权重与 KV-Cache 内存占用公式，快速筛选当前硬件可流畅运行的模型规格与推理后端配置。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Meta 广告排序实时特征流水线的有状态流处理架构迁移](https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Engineering at Meta · 广告排序架构"
+    },
+    {
+      "type": "paragraph",
+      "text": "Meta 披露了支撑展示广告 CTR/CVR 排序的实时用户交互特征流水线重构实践。针对流式状态访问的高局部性特征，团队将 XStream 流计算状态从远程分布式键值库 ZippyDB 迁移至本地化状态后端，消除了高频网络往返开销与按峰值分片预留的资源浪费，并通过新旧任务双跑比对保障了大规模排序特征在线迁移的一致性。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[大规模分布式训练间歇性 NaN 的四步指令级溯源工作流](https://rocm.blogs.amd.com/artificial-intelligence/random-training-nan/README.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ROCm Blogs · 训练可靠性工程"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对大规模预训练中难以复现的非确定性梯度 NaN，AMD 提出四步控制变量隔离法：先通过改变多进程并发度与访存压力验证故障率对时序的敏感性以确认竞态条件，再逐级收缩至单算子复现程序。团队借此定位并修复了 hipBLASLt TF32 GEMM 算子波内等待计数不足及 Composable Kernel 注意力算子跨波同步缺失两处底层缺陷。\n相关延伸：[The GradScaler implosion: how filtered-out NaN gradients became NaN weights](https://www.gilesthomas.com/2026/12/gradscaler-implosion-nans-from-filtered-nans)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AMD Instinct MI355X 上基于 4-bit UltraQuant KV-Cache 的投机解码性能与精度剖析",
+      "url": "https://rocm.blogs.amd.com/software-tools-optimization/spec-decode-ultraquant/README.html"
+    },
+    {
+      "title": "Rosetta 神经元的扩展规律：跨模型普适性、特征叠加与单义极化",
+      "url": "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/"
+    },
+    {
+      "title": "DeepSeek-V4.1-Flash-1214 发布及 vLLM-Ascend 宽专家并行推理优化",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    },
+    {
+      "title": "Thinking Machines 开源多模态循环稀疏 MoE 基座模型 Inkling-2-Mini-Base",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
+    },
+    {
+      "title": "IBM 提出程序化推理（ProgInf）：将用户请求编译为自验证执行流",
+      "url": "https://huggingface.co/blog/ibm-research/programmatic-inference"
+    },
+    {
+      "title": "KeygraphHQ/shannon：面向 Web 与 API 的源码级自动化渗透测试智能体",
+      "url": "https://github.com/KeygraphHQ/shannon"
+    },
+    {
+      "title": "AlexsJones/llmfit：本地异构硬件与开源大模型推理资源匹配工具",
+      "url": "https://github.com/AlexsJones/llmfit"
+    },
+    {
+      "title": "Meta 广告排序实时特征流水线的有状态流处理架构迁移",
+      "url": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/"
+    },
+    {
+      "title": "大规模分布式训练间歇性 NaN 的四步指令级溯源工作流",
+      "url": "https://rocm.blogs.amd.com/artificial-intelligence/random-training-nan/README.html"
+    }
+  ],
+  "public_reviewed": true
+}

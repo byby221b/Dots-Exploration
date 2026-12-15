@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-15">2026-12-15</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-17">🔧 开源新锐</a></li><li><a href="#section-24">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://rocm.blogs.amd.com/software-tools-optimization/spec-decode-ultraquant/README.html" rel="noreferrer">AMD Instinct MI355X 上基于 4-bit UltraQuant KV-Cache 的投机解码性能与精度剖析</a></h3>
+<p class="item-meta">ROCm Blogs · 系统内核精读</p>
+<p>长上下文并发推理受限于 KV-Cache 显存容量与访存带宽。本文固定 Qwen3.8-27B 目标模型与三种投机草稿器（MTP、DSpark、DFlash2），对比 FP8 与 UltraQuant 4-bit（Hadamard 旋转 + E2M1/UE8M0 分组缩放）KV-Cache。核心机制在于引入 Packed Verify 算子，使单步验证的 k+1 个草稿 Token 共享单次 4-bit 缓存读取。实验表明，高并发（C ≥ 32）下 UltraQuant 吞吐提升 19.7%–56.8%，GPQA/GSM8K 精度无损；低并发（C ≤ 24）下带宽未饱和，加速收益收敛至噪声水平。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/" rel="noreferrer">Rosetta 神经元的扩展规律：跨模型普适性、特征叠加与单义极化</a></h3>
+<p class="item-meta">BAIR Blog · NeurIPS 2026</p>
+<p>Rosetta 神经元指独立训练的神经网络中激活模式高度一致的普适多层感知机（MLP）神经元。本文在语言与视觉模型中量化了神经元群体的 Scaling Law：随总神经元规模扩大，Rosetta 神经元绝对数量遵循亚线性幂律增长，占总体比例持续收缩。同时揭示了“神经元极化效应”：规模增长驱使 Rosetta 神经元选择性增强并趋向单义性（Monosemanticity），其余非普适神经元仍保持多义特征叠加（Superposition）。该解析模型仅刻画前馈层基空间统计规律，跨层注意力残差流的特征解耦仍需结合字典学习验证。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" rel="noreferrer">DeepSeek-V4.1-Flash-1214 发布及 vLLM-Ascend 宽专家并行推理优化</a></h3>
+<p class="item-meta">DeepSeek / vLLM Blog · 开源模型与系统</p>
+<p>DeepSeek 发布 MIT 协议 550B MoE 模型 V4.1-Flash-1214，通过并行工具调用减少交互轮次，大幅推进编码（SWE-sweep 13.1）与桌面操作（OSWorld 83.3）的性能-耗时帕累托前沿。同期 vLLM-Ascend 披露 64 卡 Atlas 950（W4A4 + EP64）评测：单卡驻留物理专家降至 7 个，128K 上下文吞吐较 EP8 提升 93.7%；至 EP64 时非 MoE 主干耗时占比过半，继续拓宽专家并行的边际收益趋缓。<br>相关延伸：<a href="https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek" rel="noreferrer">Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models’ regulatory uncertainty</a> · <a href="https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash" rel="noreferrer">Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend</a> · <a href="https://api-docs.deepseek.com/zh-cn/updates/" rel="noreferrer">DeepSeek-v4.1-Flash-1214</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base" rel="noreferrer">Thinking Machines 开源多模态循环稀疏 MoE 基座模型 Inkling-2-Mini-Base</a></h3>
+<p class="item-meta">Thinking Machines Lab · Apache 2.0</p>
+<p>Inkling-2-Mini-Base 为面向对齐与机制可解释性研究的原生多模态自回归基座模型（总参数 26.4B）。架构采用 24 层权重构成的稀疏 MoE 解码器（128 选 8 路由），其中间 12 层通过共享权重循环执行 3 次，单 Token 等效经历 48 层计算（计入循环的激活参数为 5.4B）。模型以 NVFP4/MXFP8 混合精度分发（约 20GB），仅作为预训练检查点提供，需经后训练方可投入对话生产部署。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/blog/ibm-research/programmatic-inference" rel="noreferrer">IBM 提出程序化推理（ProgInf）：将用户请求编译为自验证执行流</a></h3>
+<p class="item-meta">IBM Research · Hugging Face Blog</p>
+<p>针对语言模型在满足细粒度格式、排序与数值核对约束上的脆弱性，IBM 提出程序化推理架构 ProgInf。系统利用轻量级 LoRA 微调的生成器，基于 Mellea 库将输入请求编译为包含控制流、显式断言校验与底座模型调用的 Python 程序；校验失败时在预设预算内携带反馈局部重试。该机制冻结底座模型即可提升指令遵循率，仅适用于约束条件可被程序或判别器显式表达的任务。</p>
+</article>
+<h2 id="section-17">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/KeygraphHQ/shannon" rel="noreferrer">KeygraphHQ/shannon：面向 Web 与 API 的源码级自动化渗透测试智能体</a></h3>
+<p class="item-meta">GitHub Trending · TypeScript · ⭐+673</p>
+<p>Shannon 是一款面向 Web 应用与 API 的自动化安全验证智能体。系统先对目标代码库执行静态控制流与数据流分析以识别潜在攻击面，再在隔离测试环境中构造并执行真实漏洞利用载荷（Exploit）以完成可证伪的漏洞实证，减少传统静态扫描的误报干扰，适用于上线前预发环境的安全回归闭环。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/AlexsJones/llmfit" rel="noreferrer">AlexsJones/llmfit：本地异构硬件与开源大模型推理资源匹配工具</a></h3>
+<p class="item-meta">GitHub Trending · Rust · ⭐+547</p>
+<p>llmfit 是基于 Rust 构建的本地大模型部署评估命令行工具。它自动探测宿主机的 GPU 显存容量、内存带宽与计算架构，结合主流开源模型在不同量化位宽及上下文长度下的权重与 KV-Cache 内存占用公式，快速筛选当前硬件可流畅运行的模型规格与推理后端配置。</p>
+</article>
+<h2 id="section-24">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/" rel="noreferrer">Meta 广告排序实时特征流水线的有状态流处理架构迁移</a></h3>
+<p class="item-meta">Engineering at Meta · 广告排序架构</p>
+<p>Meta 披露了支撑展示广告 CTR/CVR 排序的实时用户交互特征流水线重构实践。针对流式状态访问的高局部性特征，团队将 XStream 流计算状态从远程分布式键值库 ZippyDB 迁移至本地化状态后端，消除了高频网络往返开销与按峰值分片预留的资源浪费，并通过新旧任务双跑比对保障了大规模排序特征在线迁移的一致性。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://rocm.blogs.amd.com/artificial-intelligence/random-training-nan/README.html" rel="noreferrer">大规模分布式训练间歇性 NaN 的四步指令级溯源工作流</a></h3>
+<p class="item-meta">ROCm Blogs · 训练可靠性工程</p>
+<p>针对大规模预训练中难以复现的非确定性梯度 NaN，AMD 提出四步控制变量隔离法：先通过改变多进程并发度与访存压力验证故障率对时序的敏感性以确认竞态条件，再逐级收缩至单算子复现程序。团队借此定位并修复了 hipBLASLt TF32 GEMM 算子波内等待计数不足及 Composable Kernel 注意力算子跨波同步缺失两处底层缺陷。<br>相关延伸：<a href="https://www.gilesthomas.com/2026/12/gradscaler-implosion-nans-from-filtered-nans" rel="noreferrer">The GradScaler implosion: how filtered-out NaN gradients became NaN weights</a></p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://rocm.blogs.amd.com/software-tools-optimization/spec-decode-ultraquant/README.html" rel="noreferrer">AMD Instinct MI355X 上基于 4-bit UltraQuant KV-Cache 的投机解码性能与精度剖析</a></li><li><a href="https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/" rel="noreferrer">Rosetta 神经元的扩展规律：跨模型普适性、特征叠加与单义极化</a></li><li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" rel="noreferrer">DeepSeek-V4.1-Flash-1214 发布及 vLLM-Ascend 宽专家并行推理优化</a></li><li><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base" rel="noreferrer">Thinking Machines 开源多模态循环稀疏 MoE 基座模型 Inkling-2-Mini-Base</a></li><li><a href="https://huggingface.co/blog/ibm-research/programmatic-inference" rel="noreferrer">IBM 提出程序化推理（ProgInf）：将用户请求编译为自验证执行流</a></li><li><a href="https://github.com/KeygraphHQ/shannon" rel="noreferrer">KeygraphHQ/shannon：面向 Web 与 API 的源码级自动化渗透测试智能体</a></li><li><a href="https://github.com/AlexsJones/llmfit" rel="noreferrer">AlexsJones/llmfit：本地异构硬件与开源大模型推理资源匹配工具</a></li><li><a href="https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/" rel="noreferrer">Meta 广告排序实时特征流水线的有状态流处理架构迁移</a></li><li><a href="https://rocm.blogs.amd.com/artificial-intelligence/random-training-nan/README.html" rel="noreferrer">大规模分布式训练间歇性 NaN 的四步指令级溯源工作流</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-15 · 133 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
