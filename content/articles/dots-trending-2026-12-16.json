@@ -1,0 +1,168 @@
+{
+  "id": "dots-trending-2026-12-16",
+  "revision": 1,
+  "date": "2026-12-16",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[用物理上限校准 Profiler：vLLM 排查虚假 All-Reduce 瓶颈与 W4A8 MoE 优化](https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-15"
+    },
+    {
+      "type": "paragraph",
+      "text": "在 8 卡 AMD MI355X 上剖析 `gpt-oss-120b` 张量并行（TP8）推理时，`rocprof` 轨迹显示集合通信 `All-Reduce` 耗时占预填充一半（跨卡延迟 7.81 ms）。团队引入 Roofline 物理上限模型，计算 39 MB BF16 双通道传输理论耗时仅 0.16–0.26 ms，定位出真实根因在于 Host 侧 HIP 图捕获不完整与 CPU 争用导致的 130–160 ms 调度空泡。消除主机侧阻塞后，结合 625 FLOP/byte 拐点优化 W4A8 分组 MoE GEMM 算子，使单节点解码与预填充吞吐分别提升 63% 与 48%；该方法适用于多卡分布式推理的性能归因，前提是准确获取硬件带宽与算力峰值参数。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM-Ascend 扩展专家并行：Atlas 950 超节点推理 DeepSeek-V4.1-Flash 剖析](https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-14"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对 384 路由专家规模的 `DeepSeek-V4.1-Flash` 在 128K 上下文下的低延迟解码需求，vLLM-Ascend 在 64 卡 Atlas 950 SuperPoD 上评测了宽专家并行（DEP64，即 DP64+EP64+TP1）与 W4A4 量化路径。将专家并行度从 EP8 扩展至 EP64 后，单 NPU 驻留物理专家数由 49 降至 7，特征表（Engram）得以全量常驻 HBM，单步 MegaMoE 耗时从 18.16 ms 压缩至 5.06 ms；配合跨 KV-Cache 组共享请求边界元数据与合并滑动窗口索引算子，单卡输出吞吐提升 93.7% 至 6,604.65 tok/s。当并行度达 EP64 后非 MoE 耗时占比超 60%，继续扩宽 EP 收益趋缓。\n相关延伸：[Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon](https://vllm.ai/blog/2026-12-14-radeon-attention)"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[NVIDIA Kumo-Labs TLP 与 IBM RAD-TFM：表格基础模型与上下文学习融合](https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Blog · 2026-12-16"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对大语言模型直接序列化大型业务表格导致的上下文膨胀与结构丢失问题，NVIDIA 发布多模态表格预测模型 Kumo-Labs TLP，利用表格基础模型编码器提取结构表征，并与字段语义文本共同输入 LLM 执行少样本上下文预测；同期 IBM 提出 RAD-TFM（NeurIPS 2026），通过自适应合成数据靶向修复缺失值模式盲区。该范式适用于冷启动风控与结构化预估，极大规模高维稀疏特征仍需专门的分块采样机制。\n相关延伸：[Building Robust and Domain-Adapted Tabular Foundation Models](https://huggingface.co/blog/ibm-research/rad-tfm)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Modular MAX 硬件插件架构：解耦异构 AI 加速器底层编译器与运行时接入](https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Modular Blog · 2026-12-15"
+    },
+    {
+      "type": "paragraph",
+      "text": "为降低新型 ASIC 与异构 GPU 接入推理引擎的工程改造开销，Modular 在 MAX 框架中推出硬件插件系统并开源 Qualcomm Cloud AI 100 Ultra 生产级插件。该架构将硬件适配收敛为四个独立模块：Mojo 编译期芯片规格描述（`targets`）、内联算子映射钩子（`hooks`）、封装厂商 MLIR/LLVM 后端的编译器插件以及管理内存与核函数启动的 C 接口驱动插件，使上层算子库保持设备无关，适用于定制推理芯片的快速软件栈点亮。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[DeepSeek-V4.1-Flash-1214 开源：550B 参数 MIT 协议 MoE 模型发布](https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Interconnects · 2026-12-14"
+    },
+    {
+      "type": "paragraph",
+      "text": "DeepSeek 发布采用 MIT 协议开源的 `DeepSeek-V4.1-Flash-1214` 权重，延续 550B 总参数的混合专家（MoE）架构。该版本在代码生成与内部递归自我改进（RSI）评测上取得显著跃升，综合基准位居开源阵营前列且参数规模更紧凑；但在 Terminal Bench Science 等前沿科学推理任务上与顶尖闭源模型仍存差距，适合代码智能体与高吞吐私有化部署。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[NousResearch/hermes-agent：支持长期状态演化的开源自主智能体框架](https://github.com/NousResearch/hermes-agent)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+671 · GitHub 总日榜 · Python"
+    },
+    {
+      "type": "paragraph",
+      "text": "Nous Research 开源的 `hermes-agent` 构建了面向持续交互与自我演化的 Python 智能体运行时，结合工具调用闭环、经验记忆沉淀与上下文状态管理，使智能体在长周期任务执行中逐步积累领域工作流。该项目适合作为自动化科研实验与复杂代码仓库维护的底层基座，实际稳定性高度依赖底层基座模型的长程规划与指令遵循能力。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[MIT 独立形式化验证报告：1457 万行 Lean 4 代码通过内核校验](https://math.mit.edu/~drew/alpoge-anon-claude/index.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 143 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "MIT 数学系 Andrew Sutherland 团队利用沙箱环境与多套独立检查器，对 Alpöge-Anonymous-Claude 提交的 15 个 Lean 4 工程（基于 Mathlib，共 100,327 个模块、1,457 万行代码）完成形式化核验。包括 abc 猜想与广义黎曼猜想形式化命题在内的全部 41 项定理均仅依赖 Lean 三条标准公理并通过内核校验；这标志着自动化定理证明工程规模跨越千万行门槛，但形式化定义与原始数学意图的一致性仍需人工审计。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[自主 AI 闭环工程原则与 Go 语言社区的 LLM 代码洪流治理](https://jonathannen.com/principles-of-loop-engineering/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 452 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "随着编码智能体普及，Go 官方博客披露近三个月提交量翻倍而外部临时贡献合入率腰斩至 30%，审查瓶颈从代码实现转向架构价值判断；同期热议的《Loop Engineering 原则》系统提出自主迭代闭环的工程约束，包括基于队列上限的反压限流（Backpressure）、单一职责无环归属、允许删除代码的负向演进、禁止循环自改指令以及硬性熔断开关，为自动化科研与无人值守研发提供了防退化设计准则。\n相关延伸：[Go Contributions in the LLM Era](https://go.dev/blog/llm-era)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "用物理上限校准 Profiler：vLLM 排查虚假 All-Reduce 瓶颈与 W4A8 MoE 优化",
+      "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce"
+    },
+    {
+      "title": "vLLM-Ascend 扩展专家并行：Atlas 950 超节点推理 DeepSeek-V4.1-Flash 剖析",
+      "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash"
+    },
+    {
+      "title": "NVIDIA Kumo-Labs TLP 与 IBM RAD-TFM：表格基础模型与上下文学习融合",
+      "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
+    },
+    {
+      "title": "Modular MAX 硬件插件架构：解耦异构 AI 加速器底层编译器与运行时接入",
+      "url": "https://www.modular.com/blog/accelerating-hardware-bringup-in-max-with-plugins"
+    },
+    {
+      "title": "DeepSeek-V4.1-Flash-1214 开源：550B 参数 MIT 协议 MoE 模型发布",
+      "url": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek"
+    },
+    {
+      "title": "NousResearch/hermes-agent：支持长期状态演化的开源自主智能体框架",
+      "url": "https://github.com/NousResearch/hermes-agent"
+    },
+    {
+      "title": "MIT 独立形式化验证报告：1457 万行 Lean 4 代码通过内核校验",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html"
+    },
+    {
+      "title": "自主 AI 闭环工程原则与 Go 语言社区的 LLM 代码洪流治理",
+      "url": "https://jonathannen.com/principles-of-loop-engineering/"
+    }
+  ],
+  "public_reviewed": true
+}
