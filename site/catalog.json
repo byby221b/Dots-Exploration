@@ -1,6 +1,19 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-16",
+      "disclosures": 2,
+      "id": "interdisciplinary-transfer-2026-12-16",
+      "images": [
+        "assets/interdisciplinary-transfer-2026-12-16/mp_bbp_spectrum_detachment.png",
+        "assets/interdisciplinary-transfer-2026-12-16/aspect_ratio_kv_phase_diagram.png"
+      ],
+      "revision": 1,
+      "series": "跨学科偷师",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-16",
       "disclosures": 0,
@@ -1465,13 +1478,13 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 134,
+  "articles_count": 135,
   "channels": {
-    "exploration": 60,
+    "exploration": 61,
     "trending": 74
   },
   "end": "2026-12-16",
-  "images_count": 101,
+  "images_count": 103,
   "start": "2026-10-01",
   "trending_items": 767
 }
