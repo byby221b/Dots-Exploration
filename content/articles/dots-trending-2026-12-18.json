@@ -1,0 +1,184 @@
+{
+  "id": "dots-trending-2026-12-18",
+  "revision": 1,
+  "date": "2026-12-18",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[编译期绑定节点 ID：将 CUDA Graph 融合算子映射回 PyTorch 层级全限定名](https://pytorch.org/blog/performant-profiling-mapping-cuda-graph-kernels/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch Blog · 在线推理性能剖析"
+    },
+    {
+      "type": "paragraph",
+      "text": "在 SGLang 或 vLLM 等推理引擎同时开启 `torch.compile` 与 CUDA Graph 时，Inductor 算子融合与单次整图重放会抹除 CPU 侧发射痕迹与 NVTX 标记，导致 GPU 剖析器中的热点算子无法回溯至模型定义层。\n\n该特性在 Inductor 编译与图捕获阶段调用 `mark_kernels()`，将模块全限定名（FQN）绑定至 CUDA 13.1 `cudaGraphNodeGetToolsId` 分配的持久化图节点 ID（融合算子以 `+` 拼接多层名称），运行后与 Trace 关联即可实现零开销映射；该方案依赖 CUDA 13.1+ 环境与静态图捕获路径。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM 多节点训推/预填充-解码分离推理：Kimi K3.1 Pro 在 MI355X 上的系统优化](https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 分布式低延迟推理"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对 2.8T 混合架构模型 Kimi K3.1 Pro 在超长多轮 Agent 负载下的显存瓶颈与算力空转问题，vLLM 构建了跨节点预填充-解码分离（Disaggregated Inference）系统，将预填充（Prefill）与解码（Decode）解耦至独立的 8 卡 MI355X 节点池。\n\n系统在预填充侧采用无张量并行集合通信的 EP8 与 MXFP4 量化，并通过 MoRI-UMBP 将驱逐的 KV 历史卸载至每节点 1.8 TB 主机内存以替代重计算；解码侧按批次宽度切换持久化和融合验证内核，单位成本吞吐较单节点提升 21.9%–48.4%，适用于高并发长上下文生产集群。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[PyTorch 2.16 发布：原生集成 Mooncake 传输后端与 AOTInductor 服务预编译](https://pytorch.org/blog/pytorch-2-16/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch Foundation · 深度学习框架"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch 2.16 在 `torch.distributed._transport` 中引入支持一对多连接与带内通知的 Mooncake 后端，便于强化学习与训推解耦架构迁移权重；同时新增基于 Dynamo 的 AOTInductor 预编译捕获与 CUDA Graph 重放，并提供 MoE 专属 FSDP2 非均匀分片与多硬件 FP8/FP4 内核支持。\n相关延伸：[PyTorch 2.16 Release Blog](https://pytorch.org/blog/pytorch-2-16-release-blog/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[ZAYA1.5-8B-Diffusion 登陆 vLLM：单次前向传播同步完成掩码扩散起草与自回归验证](https://vllm.ai/blog/zaya1.5-8b-diffusion/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM / Zyphra · 投机解码与推理加速"
+    },
+    {
+      "type": "paragraph",
+      "text": "ZAYA1.5-8B-Diffusion（总参 8.8B、激活 1.3B 的 MoE 模型）在单次前向传播中复用同一组权重与 KV-Cache，通过 8 行因果序列验证当前 7 个候选 Token，同时利用 16 行双向掩码画布与 FP8 马尔可夫头起草下一批 Token，在 GB300 上实现最高 2.2 倍无损吞吐加速，受限于激活参数访存比高的中小批量场景。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Pinterest 广告自动出价系统：以安全约束强化学习作为 PID 元控制器](https://medium.com/@Pinterest_Engineering/reinforcement-learning-for-smarter-safer-auto-bidding-at-pinterest-c83d8142d2fd?source=rss-ef81ef829bcb------2)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pinterest Engineering · 展示广告与智能出价"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对广告自动出价中固定参数比例-积分-微分（PID）控制器难以适配异构预算与流量波动的问题，Pinterest 训练离线安全约束强化学习策略作为元控制器，按天依据广告计划上下文生成个性化 (k~{p}, k~{i}, k~{d}) 参数写入检索表并由在线 PID 实时调价，兼顾序列决策收益与工业竞价稳定性边界。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Mistral 5 Nano 与 Flash 预览版发布：面向单卡高吞吐部署的稀疏 MoE 模型](https://mistral.ai/news/mistral-5/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mistral AI / NVIDIA · 开源权重模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mistral 联合 NVIDIA 推出 Mistral 5 系列开源权重模型，其中 Nano 版总参数 95.2B、激活参数仅 6.7B（Flash 版为 422B/24B），支持 MXFP4 精度、1M 上下文窗口、图文多模态输入及按请求粒度的三级推理计算量调节，可在单张 H100/H200 GPU 上承载高并发长序列智能体负载。\n相关延伸：[mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[BitterSecurity/Decepticon：面向红队评估的自主渗透测试智能体](https://github.com/BitterSecurity/Decepticon)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Trending ⭐+1419 · Python"
+    },
+    {
+      "type": "paragraph",
+      "text": "Decepticon 是今日飙升的自主红队安全测试智能体框架，将漏洞探测、攻击路径规划与工具调用封装为闭环多步执行工作流，支持自动化环境侦察与漏洞验证，适用于授权隔离靶场与企业安全基线自动化压力测试。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Claude Conjectures：基于基因组公开数据的规模化科学猜想生成与实证资助计划](https://www.anthropic.com/conjectures)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Anthropic · 自动化科研（Auto Research）"
+    },
+    {
+      "type": "paragraph",
+      "text": "Anthropic 分子生物学团队利用多智能体系统扫描公开基因组学数据，从数万条候选模式中筛选并经人类科学家校验后开源数百项具备强证据支撑的生物学猜想（涵盖八碱基遗传密码读取、新型脑活跃基因与自然基因编辑器等），同时配套 1 亿美元科研基金资助湿实验可证伪验证。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[bpath：经 Lean 4 形式化验证的跨度无关精确桶队列与有界多源最短路求解器](https://zenodo.org/records/25328478)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Zenodo / Lobsters · 算法工程与形式化验证"
+    },
+    {
+      "type": "paragraph",
+      "text": "bpath 采用 C99/C11 实现有界多源松弛最短路求解器，结合两级位图环形 Dial 桶队列与 Base-16 IEEE-754 单调基数堆回退机制消除边权跨度依赖，并在 Lean 4 中完成全部 34 条核心定理的零 `sorry` 机器证明，为高性能图算法实现与形式化验证闭环提供了可复现范本。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "编译期绑定节点 ID：将 CUDA Graph 融合算子映射回 PyTorch 层级全限定名",
+      "url": "https://pytorch.org/blog/performant-profiling-mapping-cuda-graph-kernels/"
+    },
+    {
+      "title": "vLLM 多节点训推/预填充-解码分离推理：Kimi K3.1 Pro 在 MI355X 上的系统优化",
+      "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x"
+    },
+    {
+      "title": "PyTorch 2.16 发布：原生集成 Mooncake 传输后端与 AOTInductor 服务预编译",
+      "url": "https://pytorch.org/blog/pytorch-2-16/"
+    },
+    {
+      "title": "ZAYA1.5-8B-Diffusion 登陆 vLLM：单次前向传播同步完成掩码扩散起草与自回归验证",
+      "url": "https://vllm.ai/blog/zaya1.5-8b-diffusion/"
+    },
+    {
+      "title": "Pinterest 广告自动出价系统：以安全约束强化学习作为 PID 元控制器",
+      "url": "https://medium.com/@Pinterest_Engineering/reinforcement-learning-for-smarter-safer-auto-bidding-at-pinterest-c83d8142d2fd?source=rss-ef81ef829bcb------2"
+    },
+    {
+      "title": "Mistral 5 Nano 与 Flash 预览版发布：面向单卡高吞吐部署的稀疏 MoE 模型",
+      "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+      "title": "BitterSecurity/Decepticon：面向红队评估的自主渗透测试智能体",
+      "url": "https://github.com/BitterSecurity/Decepticon"
+    },
+    {
+      "title": "Claude Conjectures：基于基因组公开数据的规模化科学猜想生成与实证资助计划",
+      "url": "https://www.anthropic.com/conjectures"
+    },
+    {
+      "title": "bpath：经 Lean 4 形式化验证的跨度无关精确桶队列与有界多源最短路求解器",
+      "url": "https://zenodo.org/records/25328478"
+    }
+  ],
+  "public_reviewed": true
+}
