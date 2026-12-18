@@ -1,6 +1,20 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-18",
+      "disclosures": 2,
+      "id": "math-shared-foundations-2026-12-18",
+      "images": [
+        "assets/math-shared-foundations-2026-12-18/gradient_push_pull_comparison.png",
+        "assets/math-shared-foundations-2026-12-18/asymptotic_variance_vs_k.png",
+        "assets/math-shared-foundations-2026-12-18/unnormalized_sum_integral_drift.png"
+      ],
+      "revision": 1,
+      "series": "数学共性小课",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-18",
       "disclosures": 0,
@@ -1498,13 +1512,13 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 137,
+  "articles_count": 138,
   "channels": {
-    "exploration": 61,
+    "exploration": 62,
     "trending": 76
   },
   "end": "2026-12-18",
-  "images_count": 103,
+  "images_count": 106,
   "start": "2026-10-01",
   "trending_items": 785
 }
