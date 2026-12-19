@@ -1,6 +1,16 @@
 {
   "articles": [
     {
+      "channel": "trending",
+      "date": "2026-12-19",
+      "disclosures": 0,
+      "id": "dots-trending-2026-12-19",
+      "images": [],
+      "revision": 1,
+      "series": "每日 Trending",
+      "trending_items": 8
+    },
+    {
       "channel": "exploration",
       "date": "2026-12-18",
       "disclosures": 2,
@@ -1512,13 +1522,13 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 138,
+  "articles_count": 139,
   "channels": {
     "exploration": 62,
-    "trending": 76
+    "trending": 77
   },
-  "end": "2026-12-18",
+  "end": "2026-12-19",
   "images_count": 106,
   "start": "2026-10-01",
-  "trending_items": 785
+  "trending_items": 793
 }

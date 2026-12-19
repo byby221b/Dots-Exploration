@@ -1,0 +1,168 @@
+{
+  "id": "dots-trending-2026-12-19",
+  "revision": 1,
+  "date": "2026-12-19",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM Ascend 异步专家并行负载均衡（EPLB）：纯异步三平面与协方差风险放置](https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-18"
+    },
+    {
+      "type": "paragraph",
+      "text": "在多 NPU 专家并行（EP）部署混合专家（MoE）模型时，长尾倾斜的 Token 路由会导致热门专家所在单卡成为同步屏障，拖慢首字延迟（TTFT）与解码延迟（TPOT）。vLLM Ascend 提出纯异步三平面专家并行负载均衡架构（EPLB），将重排控制、权重搬运与前向推理解耦：控制平面采用统计与时序感知增量重排策略（STAIR），计算窗口内专家共激活协方差矩阵并以分位数风险 μ + z·σ 结合双迟滞门限规划放置，避免突发流量下的共振热点与频繁抖动；搬运平面基于 HIXL 单边通信直接传输原生 `FRACTAL_NZ` 分形格式量化权重，并在前向步间隙逐层原地提交路由表，实现零停顿负载均衡。该方案适用于昇腾 A2/A3/A5 集群与静态图重放场景，跨节点带宽受限时需通过 `cross_node_transfer_limit` 约束拓扑迁移预算。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[FlashAttention-4 架构解析：面向 Blackwell SM100 的硬件 TMA 分块流水线](https://www.spheron.network/blog/flashattention-4-blackwell-gpu-cloud-guide)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Spheron Technical Radar · 2026-12-19"
+    },
+    {
+      "type": "paragraph",
+      "text": "FlashAttention-4（FA4）是针对 NVIDIA Blackwell 数据中心架构（SM100/SM103）构建的高吞吐注意力算子，旨在消除长上下文推理中的高带宽显存（HBM）读写瓶颈。基于 CUDA 13 CuTeDSL 分块抽象，FA4 以 SM100 硬件张量内存加速器（TMA）的自主分块 DMA 预取机制替代了 Hopper 架构 FA3 的软件 Warp 特化同步流水线，消除了 Softmax 与矩阵乘（GEMM）重叠阶段的软件调度停顿，在 128K 超长序列下使 B200 吞吐较 H100 FA3 提升约 2.1 倍。该算子已在 vLLM v0.17.0+ 中默认启用，仅兼容数据中心级 B200/B300（SM100/SM103），消费级或工作站 Blackwell（SM120）与 Hopper 硬件不支持该指令路径，且若需块稀疏 KV-Cache 或 FP4 量化融合仍需叠加 FlashInfer 算子库。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[PyTorch 生产实践：多线程在线语音服务中捕获扩散轨迹 CUDA Graph](https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch Blog · 2026-12-19"
+    },
+    {
+      "type": "paragraph",
+      "text": "Diffio AI 针对混合自回归与扩散去噪的在线语音服务，利用 PyTorch 2.9 `torch.cuda.graph` 消除扩散循环重复启动内核的开销。工程上将随机噪声采样移出图外、使用私有输入缓冲区并将解码缓存索引置于 CPU，同时开启 `capture_error_mode=\"thread_local\"` 隔离并发线程的 CUDA 词对齐校验冲突，在单卡 Blackwell 上将中位延迟降低 21%。该模式要求图内计算完全确定且张量内存地址固定。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Google Research Cogentic：基于 Gemini 4 多智能体系统的数学证明发现](https://research.google/blog/mathematical-proof-discovery-with-gemini/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Google Research Blog · 2026-12-19"
+    },
+    {
+      "type": "paragraph",
+      "text": "Google Research 发布基于 Gemini 4 系列构建的多智能体科研系统 Cogentic，通过自主假设生成与形式化验证协作探索理论计算机与纯数学开放问题。系统在 Cohen–Lenstra 启发式猜想 5-挠精确均值证明、整数分解可证复杂度上界（推进至 L~{N}[1/3]）及 VC 类多项式样本压缩界等课题上取得突破；此类自动化科研闭环当前仍需人类领域专家参与问题形式化界定与关键引理审校。\n相关延伸：[Beyond the bottleneck: Rapid AI prototyping with Model Specializer](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Mistral 5 NemoChonk 预览版开源：单卡可部署的 95B-A7B 百万上下文 MoE](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · 2026-12-19"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mistral 联合 NVIDIA 开源 NemoChonk 系列混合专家模型，其中 Nano 版总参数 95.2B、激活参数 6.7B（同步发布 422B-A24B Flash 版），采用 MXFP4/FP8 精度并支持 1M 上下文窗口、图文多模态输入及按请求动态调节推理深度（Low/High/Max）。Nano 版仅需单张 H100/H200 即可支撑高并发低延迟在线服务，适用于长文档分析与多步工具调用，高风险专业决策场景仍需人工审核。\n相关延伸：[mistralai/NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Loyal 6GB：旋转基三值量化的 27B 端侧智能体模型](https://huggingface.co/LoyalAI/loyal-6gb)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · 2026-12-19"
+    },
+    {
+      "type": "paragraph",
+      "text": "Loyal AI 发布 27B 参数三值权重语言模型 Loyal 6GB，将绝大多数权重离散化为 {-1, 0, +1} 并存储于旋转基空间中，使完整 GGUF 模型体积压缩至 6.16 GB（较 16-bit 缩减 8.7 倍），同时保留 262K 上下文窗口与多轮工具调用能力，在 BFCL v4 与 τ^{3}-bench 上超越同尺寸 FP16 基座。部署时依赖打有专用旋转变换补丁的 `llama.cpp` 运行时在加载阶段还原计算，不支持标准未修改推理引擎直接加载。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[NoModem：基于 $5 ESP32-S3 软件定义无线电的无基带芯片 4G LTE 协议栈](https://github.com/jonathanmuller/NoModem)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub / HN 660 pts · C"
+    },
+    {
+      "type": "paragraph",
+      "text": "NoModem 利用通用 ESP32-S3 微控制器的 Wi-Fi 射频前端作为软件定义无线电（SDR）直接收发原始 I/Q 采样，移植精简版 `srsRAN` 信号处理协议栈并结合 SoftSIM 配置文件，在无独立基带调制解调器与实体 SIM 卡的硬件上实现完整 4G LTE 网络接入与标准 TCP/UDP 套接字通信。受限于授权频段无线电发射法规，主动入网发射仅限屏蔽测试实验室环境，普通硬件仅可合法运行只读基站扫描模式。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[全双工实时语音交互的级联系统重构：低延迟推理下的可观测性与控制权衡](https://avartha.ai/blog/cascaded-approach-to-duplex/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Avartha Engineering · 2026-12-19"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对端到端语音大模型（Speech-to-Speech）难以干预局部发音与领域词表错误的问题，本文探讨在超低延迟推理约束下重构传统语音识别、语言模型与语音合成（ASR-LLM-TTS）级联流水线以实现自然打断、边听边说等全双工交互能力。通过细粒度流式状态解耦，级联架构可在逼近端到端交互动态的同时保留单模块独立替换、数字化审计与确定性错误归因优势，但对全链路首包流式延迟预算提出严苛要求。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "vLLM Ascend 异步专家并行负载均衡（EPLB）：纯异步三平面与协方差风险放置",
+      "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb"
+    },
+    {
+      "title": "FlashAttention-4 架构解析：面向 Blackwell SM100 的硬件 TMA 分块流水线",
+      "url": "https://www.spheron.network/blog/flashattention-4-blackwell-gpu-cloud-guide"
+    },
+    {
+      "title": "PyTorch 生产实践：多线程在线语音服务中捕获扩散轨迹 CUDA Graph",
+      "url": "https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/"
+    },
+    {
+      "title": "Google Research Cogentic：基于 Gemini 4 多智能体系统的数学证明发现",
+      "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+    },
+    {
+      "title": "Mistral 5 NemoChonk 预览版开源：单卡可部署的 95B-A7B 百万上下文 MoE",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    {
+      "title": "Loyal 6GB：旋转基三值量化的 27B 端侧智能体模型",
+      "url": "https://huggingface.co/LoyalAI/loyal-6gb"
+    },
+    {
+      "title": "NoModem：基于 $5 ESP32-S3 软件定义无线电的无基带芯片 4G LTE 协议栈",
+      "url": "https://github.com/jonathanmuller/NoModem"
+    },
+    {
+      "title": "全双工实时语音交互的级联系统重构：低延迟推理下的可观测性与控制权衡",
+      "url": "https://avartha.ai/blog/cascaded-approach-to-duplex/"
+    }
+  ],
+  "public_reviewed": true
+}
