@@ -1,0 +1,168 @@
+{
+  "id": "dots-trending-2026-12-20",
+  "revision": 1,
+  "date": "2026-12-20",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM 异构 GPU 集群零误差强化学习对齐机制](https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-18"
+    },
+    {
+      "type": "paragraph",
+      "text": "分离式强化学习跨异构 GPU 解耦训练与采样时，算子数值偏差易致梯度发散。vLLM 实测七代架构建立 (G,F) 块定点模型：Tensor Core 每 G 项乘积对齐指数并截断留 F 位小数，特殊函数单元则跨代逐比特一致。同代 FP8 可零误差对齐，跨代混跑需统一至 F=25 的 BF16 等价类。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[自动化科研智能体集群的扩展规律与接力机制](https://www.paradigm.xyz/2026/12/swarm-scaling-laws)"
+    },
+    {
+      "type": "paragraph",
+      "text": "全网独立技术雷达 · www.paradigm.xyz"
+    },
+    {
+      "type": "paragraph",
+      "text": "自动化科研需在预算内搜索最优架构，但长周期单智能体易陷入局部调参锁定。Paradigm 基于 128 智能体实证提出接力（Relay）集群扩展律：短周期节点仅向后继传递当前最优解以消除锚定偏置，在高难优化目标上兼具速度与成本的超线性收益。该范式依赖可量化评估指标，且须限制节点间直接通信以防过早收敛。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Netflix 基于语义 ID 的大模型生成式推荐实践](https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Netflix TechBlog · 2026-12-19"
+    },
+    {
+      "type": "paragraph",
+      "text": "Netflix 将影视内容表征离散化为 4 词元语义 ID（SID）并注入大语言模型词表，利用前缀共享缓解新内容冷启动。离线实证表明逐词元自回归生成精度与训练成本更优，并行多词元预测仅适用于高吞吐低延迟场景。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[PyTorch 2.16 发布：AOT 推理预编译与 MoE 训练优化](https://pytorch.org/blog/pytorch-2-16-release-blog/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch Blog · 2026-12-18"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch 2.16 新增支持 CUDA Graph 重放的 AOTInductor 预编译推理，引入 FSDP2 非均匀专家分片与 Mooncake 传输后端，降低大规模 MoE 训推延迟与显存开销。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Meta 开源 30B 多模态智能体模型 Muse Glimmer 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Score 733"
+    },
+    {
+      "type": "paragraph",
+      "text": "Muse Glimmer 1.5 采用 30B 稠密架构与 3:1 局部-全局混合注意力（GQA 16:1），支持百万上下文与视频输入，结合量化感知蒸馏与投机解码适配消费级硬件本地代码智能体部署。\n相关延伸：[unsloth/Muse-Glimmer-1.5-30B-GGUF](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF)"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[google/GNM：Google 参数化人体建模与感知开源栈](https://github.com/google/GNM)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+351 · GitHub 总日榜 · Python"
+    },
+    {
+      "type": "paragraph",
+      "text": "GNM 提供开源参数化人体几何表征与视觉感知工具栈，首发 GNM Head 高保真头部模型，统一三维重建与姿态跟踪接口，适用于多模态虚拟化身生成与单目视觉感知任务，但全身联合建模模块尚待后续扩展。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Lachesis：基于 Lean 的 GPU PTX 算子形式化验证](https://p-b-p-b.github.io/blog/2026/lachesis-part-1/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "全网独立技术雷达 · p-b-p-b.github.io"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lachesis 在 Lean 中构建 PTX 内存序形式化模型，结合硬件测试消解文档歧义，可证明 GPU 算子无数据竞争且满足浮点误差界，已检出 FBGEMM 与 CUTLASS 中 26 处并发缺陷。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Anthropic 限制大模型预训练科研能力引发开源社区反制](https://www.interconnects.ai/p/anthropics-guardrails-against-open)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Interconnects · 2026-12-19"
+    },
+    {
+      "type": "paragraph",
+      "text": "Anthropic 宣布在下一代 Opus 中拦截分词器、架构与优化器等预训练科研请求并压制公开模型研发上限，生物计算已现误伤；社区随即推出排除其数据训练权限的 MITNC 许可证。\n相关延伸：[Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) · [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc) · [Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code](https://news.ycombinator.com/item?id=50968353) · [Anthropic is becoming one of the greatest threats to scientific freedom](https://twitter.com/mark_k/status/2134189805395120497)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "vLLM 异构 GPU 集群零误差强化学习对齐机制",
+      "url": "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41"
+    },
+    {
+      "title": "自动化科研智能体集群的扩展规律与接力机制",
+      "url": "https://www.paradigm.xyz/2026/12/swarm-scaling-laws"
+    },
+    {
+      "title": "Netflix 基于语义 ID 的大模型生成式推荐实践",
+      "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4"
+    },
+    {
+      "title": "PyTorch 2.16 发布：AOT 推理预编译与 MoE 训练优化",
+      "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/"
+    },
+    {
+      "title": "Meta 开源 30B 多模态智能体模型 Muse Glimmer 1.5",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+    },
+    {
+      "title": "google/GNM：Google 参数化人体建模与感知开源栈",
+      "url": "https://github.com/google/GNM"
+    },
+    {
+      "title": "Lachesis：基于 Lean 的 GPU PTX 算子形式化验证",
+      "url": "https://p-b-p-b.github.io/blog/2026/lachesis-part-1/"
+    },
+    {
+      "title": "Anthropic 限制大模型预训练科研能力引发开源社区反制",
+      "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open"
+    }
+  ],
+  "public_reviewed": true
+}
