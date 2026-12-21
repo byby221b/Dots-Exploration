@@ -1,0 +1,184 @@
+{
+  "id": "dots-trending-2026-12-21",
+  "revision": 1,
+  "date": "2026-12-21",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[MegaVerify：基于任务分解的 GPU Megakernel 自动化并发验证](https://blog.mlc.ai/2026/12/14/automated-checking-of-gpu-megakernels-with-task-decomposition)"
+    },
+    {
+      "type": "paragraph",
+      "text": "MLC Blog · GPU 系统与算子验证"
+    },
+    {
+      "type": "paragraph",
+      "text": "MegaVerify 是面向融合 GPU 巨型算子（Megakernel）的组合式并发静态检查器，输入内核代码与测试形状，输出数据竞争与死锁诊断。针对跨线程块（CTA）异步写、硬件屏障 `mbarrier` 与全局内存计数器轮询导致的验证状态空间爆炸，智能体先将算子显式拆解为独立计算子任务与同步契约（Contract），再逐模块完成全调度路径检验。在 97 个复杂算子中检出 52 处缺陷，FP8 MoE 巨型算子检查耗时压缩至数分钟；该方法限定在给定测试输入下保障调度安全性，跨输入全符号化形式证明仍需依赖 PTX 级定理证明器。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[PyTorch 2.16 核心架构演进：训推解耦传输层、AOTInductor 服务化与异构低比特编译](https://pytorch.org/blog/pytorch-2-16-release/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch Foundation · 深度学习编译与分布式系统"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch 2.16 聚焦大规模训推解耦与在线低延迟推理编译优化。分布式通信层 `torch.distributed._transport` 新增单端点对多节点的 Mooncake 传输后端与带内通知 API，支撑强化学习与异步训练中训练器向推理引擎的高效权重同步；推理侧扩展基于 Dynamo 预编译捕获的 AOTInductor 离线二进制打包与 CUDA Graph 回放，并为 MoE 训练提供原生 `Shard(1)` 非均匀专家分片（FSDP2）。此外，框架原生集成面向多硬件后端的 MXFP8 与 NVFP4 块缩放低比特矩阵乘内核，适用于高吞吐训推一体与跨架构生产部署。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[多教师同策略蒸馏（MOPD）与 Nemotron-Cascade-3 30B-A3B 实践](https://www.together.ai/blog/multi-teacher-on-policy-distillation)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Together AI & NVIDIA · 后训练与强化学习"
+    },
+    {
+      "type": "paragraph",
+      "text": "多教师同策略蒸馏（MOPD）先通过群组相对策略优化（GRPO）在各垂直领域独立训练专家模型，再令学生模型自回归采样轨迹，由对应领域教师逐 Token 计算输出对数概率实施监督。在 Qwen3.8-27B 与混合 Mamba-MoE 架构的 Cascade-3（30B 总参数/3B 激活）上，该方法有效消除多任务联合强化学习的梯度冲突；工程上需严格清洗教师输出，防止学生继承特定领域的奖励黑客（Reward Hacking）偏差。\n相关延伸：[nvidia/Nemotron-Labs-Cascade-3-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Mistral NemoChonk-Flash-422B-A24B：百万上下文稀疏 MoE 模型](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mistral AI · Hugging Face Trending"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mistral 联合 NVIDIA 发布的稀疏混合专家（MoE）预训练模型，总参数量 422.1B，单 Token 激活参数量 24.1B，支持图文多模态输入、1M 超长上下文窗口以及请求级动态推理预算（Low/High/Max）调节。高稀疏激活比显著降低了长序列 Agent 工具调用与代码生成场景的解码访存开销，生产全精度部署需配置 8×H100 或 2×B200 级显存集群。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Google Model Specializer：面向领域自适应的自动化建模智能体](https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Google Research · Auto Research"
+    },
+    {
+      "type": "paragraph",
+      "text": "Model Specializer 是面向垂直领域模型定制的自主科研智能体系统，接收原始数据集与自然语言目标后，自动串联基座选型、防穿越数据切分校验、提示词优化与参数微调闭环。该系统通过程序化审计阻断跨样本数据泄漏与非均衡指标失真，大幅压缩小样本探索与最小消融实验周期，主要定位于早期原型验证，超大规模分布式在线服务仍需底层系统工程介入。\n相关延伸：[google-research/harness2](https://github.com/google-research/harness2)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[PyTorch 与 vLLM 联合推出基于 Xet 内容分块的容器镜像仓库](https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "PyTorch & vLLM & Hugging Face · AI 基础设施"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对每日构建的 15GB 级 CUDA 深度学习镜像因单文件变动引发整层重传的痛点，`cr.hf.co` 引入 Xet 内容感知切块存储，在未压缩 OCI 层粒度上进行跨版本块级去重后再独立压缩。客户端拉取或推送 Nightly 镜像时仅传输差异数据块，显著降低大规模 GPU 集群 CI/CD 与弹性扩缩容冷启动带宽消耗，完整块级增量上传需配合专用 CLI 插件使用。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[antirez/ds4：跨平台纯 C 语言 DeepSeek-V4 本地推理引擎](https://github.com/antirez/ds4)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Trending · C · ⭐+202"
+    },
+    {
+      "type": "paragraph",
+      "text": "由 Redis 作者 antirez 编写的轻量级本地推理引擎，专为 DeepSeek-V4 Flash 与 Pro 架构设计，采用无重型框架依赖的纯 C 实现，统一对接 Apple Metal、NVIDIA CUDA 与 AMD ROCm 硬件后端。该引擎针对稀疏 MoE 路由与低比特量化访存路径进行了精简调度，适合单机工作站低延迟部署与算子级内核剖析，暂不包含分布式多机张量并行与高并发连续批处理调度。\n相关延伸：[unsloth/DeepSeek-V4.1-Flash-1214-GGUF](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[deepseek-ai/3FS vnext：支持纠删码与直通 KVCache 块接口的分布式文件系统](https://github.com/deepseek-ai/3fs)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub & Hacker News · Rust/C++ · 249 pts"
+    },
+    {
+      "type": "paragraph",
+      "text": "DeepSeek 开源的 Fire-Flyer 分布式文件系统（3FS）在 `vnext` 分支引入纠删码（Erasure Coding）冗余存储与专用 KVCache 客户端。系统基于全闪存 SSD 与 RDMA 网络构建存算分离架构，采用链式复制分摊查询（CRAQ）保障强一致性；新客户端绕过传统 POSIX 文件抽象直接调用底层 Chunk API 读写长序列 KV-Cache，适用于高吞吐训推存储集群，运行强依赖高速 RDMA 网络与事务型元数据存储。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[2026 开源大模型架构演进综述：全注意力退场与循环 Transformer 兴起](https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sebastian Raschka · 架构综述"
+    },
+    {
+      "type": "paragraph",
+      "text": "基于 2026 年下半年主流开源权重模型的架构统计表明，纯全局稠密注意力（Full Global Attention）已在前沿模型中全面退场，取而代之的是融合滑动窗口注意力、Gated DeltaNet、Mamba-2、多头潜在注意力（MLA）的混合线性/稀疏架构，以及参数共享的多步循环 Transformer（Looped Transformer）。这一范式转移将超长上下文的键值缓存（KV-Cache）显存占用与注意力计算复杂度同步压降至亚二次方级别，但在极远距离精确键值检索任务上仍需保留少量全局层或块级稀疏路由兜底。\n相关延伸：[ACE-Music/ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MegaVerify：基于任务分解的 GPU Megakernel 自动化并发验证",
+      "url": "https://blog.mlc.ai/2026/12/14/automated-checking-of-gpu-megakernels-with-task-decomposition"
+    },
+    {
+      "title": "PyTorch 2.16 核心架构演进：训推解耦传输层、AOTInductor 服务化与异构低比特编译",
+      "url": "https://pytorch.org/blog/pytorch-2-16-release/"
+    },
+    {
+      "title": "多教师同策略蒸馏（MOPD）与 Nemotron-Cascade-3 30B-A3B 实践",
+      "url": "https://www.together.ai/blog/multi-teacher-on-policy-distillation"
+    },
+    {
+      "title": "Mistral NemoChonk-Flash-422B-A24B：百万上下文稀疏 MoE 模型",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    },
+    {
+      "title": "Google Model Specializer：面向领域自适应的自动化建模智能体",
+      "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+    },
+    {
+      "title": "PyTorch 与 vLLM 联合推出基于 Xet 内容分块的容器镜像仓库",
+      "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
+    },
+    {
+      "title": "antirez/ds4：跨平台纯 C 语言 DeepSeek-V4 本地推理引擎",
+      "url": "https://github.com/antirez/ds4"
+    },
+    {
+      "title": "deepseek-ai/3FS vnext：支持纠删码与直通 KVCache 块接口的分布式文件系统",
+      "url": "https://github.com/deepseek-ai/3fs"
+    },
+    {
+      "title": "2026 开源大模型架构演进综述：全注意力退场与循环 Transformer 兴起",
+      "url": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4"
+    }
+  ],
+  "public_reviewed": true
+}
