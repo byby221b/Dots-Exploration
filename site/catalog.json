@@ -1,6 +1,19 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-21",
+      "disclosures": 1,
+      "id": "technical-archaeology-2026-12-21",
+      "images": [
+        "assets/technical-archaeology-2026-12-21/fm_algebraic_reduction_card.png",
+        "assets/technical-archaeology-2026-12-21/fm_vs_polysvm_flops_curve.png"
+      ],
+      "revision": 1,
+      "series": "技术考古",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-21",
       "disclosures": 0,
@@ -1542,13 +1555,13 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 141,
+  "articles_count": 142,
   "channels": {
-    "exploration": 62,
+    "exploration": 63,
     "trending": 79
   },
   "end": "2026-12-21",
-  "images_count": 106,
+  "images_count": 108,
   "start": "2026-10-01",
   "trending_items": 810
 }
