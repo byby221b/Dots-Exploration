@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-22">2026-12-22</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-20">🔧 开源新锐</a></li><li><a href="#section-27">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://bair.berkeley.edu/blog/2026/12/21/population-serving/" rel="noreferrer">Population Serving：基于无梯度进化策略的推理算力在线持续学习</a></h3>
+<p class="item-meta">BAIR Blog · 2026-12-22</p>
+<p>针对在线服务中反向传播需缓存激活值并计算梯度导致推理成本激增的瓶颈，BAIR 提出 Population Serving 推理期持续学习范式。系统向基础权重 θ<sub>t</sub> 注入微量高斯噪声生成 N 个扰动模型变体服务真实流量，仅利用常规前向传播与进化策略（Evolution Strategies, ES）评估各变体在线奖励，并周期性聚合更新至 θ<sub>t+1</sub>。<br><br>该机制在零额外梯度算力开销下实现了参数级持续演进（类似于在线增量学习 ODL）。工程适用前提为服务具备可量化的在线反馈信号，且需控制扰动幅度以规避各变体独立采样流与噪声奖励引发的参数偏移。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/" rel="noreferrer">Projection Healing：面向高能辐射多比特翻转的神经网络前向自愈机制</a></h3>
+<p class="item-meta">BAIR Blog · 2026-12-22</p>
+<p>高带宽显存（HBM）的多层堆叠结构在强辐射下易发生超越传统单比特纠错码（ECC）上限的多比特翻转，引发无标签推理静默失效。UC Berkeley 提出运行时防御机制 Projection Healing，利用隐空间表征的低维流形结构在前向传播中实时检测并修复受损权重或激活行向量 t ∈ ℝ^(1 × N)。<br><br>算法采用秩为 k 的离散余弦变换基（DCT-II）计算投影重构 t<sub>rec</sub> = tBB<sup>T</sup> 与峰值归一化校验子 s，当误差幅值超出阈值 τ<sub>flag</sub> 且呈局部稀疏集中时触发坐标修复。该方案无需冗余权重副本即可将商用硬件存活率提升约 2 倍，边界在于要求目标层特征满足低秩子空间分布且翻转呈现局部脉冲特性。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://medium.com/@Pinterest_Engineering/building-a-more-adaptive-and-engaging-ads-retrieval-system-at-pinterest-30d15a0336d7?source=rss-ef81ef829bcb------2" rel="noreferrer">Pinterest 广告召回架构演进：基于负载均衡 MoE 双塔的多意图建模</a></h3>
+<p class="item-meta">Pinterest Engineering · 2026-12-22</p>
+<p>针对千万至十亿级候选池广告检索中并行交叉网络（Parallel DCN-v2）意图区分度受限的问题，Pinterest 将物料塔与查询塔升级为混合专家（MoE）双塔架构，在推理期全量计算多专家并由门控动态加权融合。引入受 Switch Transformer 启发的负载均衡损失约束批次分配比例与门控均值，使各专家调用率收敛至 16%–24%，代价是全场景训练 FLOPs 增加约 2 倍。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5" rel="noreferrer">Meta 开源 30B 多模态智能体模型 Muse Glimmer 1.5 与 DFlash2 树状投机解码生态</a></h3>
+<p class="item-meta">vLLM Blog / Hugging Face · 2026-12-21</p>
+<p>Meta 开源 29.6B 稠密多模态模型 Muse Glimmer 1.5（3 局部滑动窗口层与 1 全局注意力层交替堆叠，支持 1M 上下文），配合 DFlash2 投机解码器在单张 32GB RTX 5090 上实现 413.5 tok/s 解码，GB300 高并发吞吐达 9919 tok/s 且随批大小动态收缩草稿长度。同期 LiquidAI 针对端侧 4-bit LFM3 扩展出自适应树状路径评分验证的 DFlash2 草稿模型，在手机端实现最高 4.5 倍无损推理加速。<br>相关延伸：<a href="https://huggingface.co/blog/LiquidAI/lfm3-dflash2" rel="noreferrer">Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</a> · <a href="https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF" rel="noreferrer">unsloth/Muse-Glimmer-1.5-30B-GGUF</a> · <a href="https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF" rel="noreferrer">AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" rel="noreferrer">NVIDIA 开源 Nemotron-Labs Cascade-3：面向智能体编程的 30B-A3B 混合架构模型</a></h3>
+<p class="item-meta">Hugging Face Trending · 2026-12-22</p>
+<p>NVIDIA 发布总参数 30B、激活参数 3B 的开源智能体编程模型 Cascade-3，底层采用 23 层 Mamba、23 层 MoE（128 路由专家选 6 加 1 共享专家）与 6 层注意力的 52 层异构骨干。通过近百万任务环境下的级联强化学习（Cascade RL）与多域同策略蒸馏训练，在 SWE Pro V2 与 Terminal Bench 2.1 分别取得 95.3 与 85.3 分，适用于低激活算力预算的代码智能体工作流。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" rel="noreferrer">Anthropic 发布 Claude 5.6 系列并实施大模型预训练研究自动化拦截策略</a></h3>
+<p class="item-meta">Anthropic / Simon Willison · 2026-12-22</p>
+<p>Anthropic 推出维持原定价的 Claude Opus 5.6 与 Sonnet 5.6，前者登顶 Artificial Analysis 智能指数且单任务成本显著降低。同步上线的安全护栏首次拦截涉及大模型预训练数据、分词器、模型架构、优化器与 Scaling Law 的算力乘数探索请求并将其降级路由至旧版模型，直接限制了外部研究者借助前沿闭源模型开展递归自我改进（RSI）与自动化科研。<br>相关延伸：<a href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" rel="noreferrer">Quoting Artificial Analysis</a> · <a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" rel="noreferrer">Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</a> · <a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html" rel="noreferrer">Anthropic to block Claude from being used to pretrain new AI models</a></p>
+</article>
+<h2 id="section-20">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/HiveForensics-AI/knolo-core" rel="noreferrer">knolo-core：基于摘要校验与 MCP 挂载的无向量库智能体知识镜像框架</a></h3>
+<p class="item-meta">GitHub Trending · ⭐+471 · JavaScript</p>
+<p>knolo-core 提出面向多智能体确定性知识共享的开放协议，将领域知识打包为可移植、带加密摘要锚定的知识镜像（Knowledge Image），通过模型上下文协议（MCP）在本地直接挂载并提供调用溯源证明。该方案摆脱了对外部向量数据库与概率近似检索的依赖，适用于要求严格可复现与零幻觉审计的本地智能体协作场景。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/1jehuang/jcode" rel="noreferrer">jcode：面向高并发多智能体软件研发的 Rust 原生高性能执行底座</a></h3>
+<p class="item-meta">GitHub Trending · ⭐+442 · Rust</p>
+<p>jcode 是采用 Rust 编写的高性能编程智能体运行底座（Agent Harness），专为重度多智能体并行开发工作流设计。相比基于解释型语言的常规封装，其通过原生并发调度与低内存开销支撑多路智能体同时执行代码检索、沙箱测试与状态同步，适用于大规模代码库上的高吞吐并行自动化工程任务。</p>
+</article>
+<h2 id="section-27">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/" rel="noreferrer">AI 证伪计算复杂性基石假设：指数时间假设（ETH）被推翻冲击算法复杂度下界体系</a></h3>
+<p class="item-meta">Quanta Magazine · 2026-12-22</p>
+<p>Quanta Magazine 深度报道了 OpenAI 与 Anthropic 的前沿模型相继独立证伪指数时间假设（Exponential Time Hypothesis, ETH）的重大突破。AI 构造性证明了基础 NP 完全问题 3SAT 存在突破原有指数级下界的更快求解路径，直接动摇了数十年来建立在 ETH 之上的细粒度计算复杂性理论体系，标志着自动化科研已具备证伪核心数学猜想的能力。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://bair.berkeley.edu/blog/2026/12/21/population-serving/" rel="noreferrer">Population Serving：基于无梯度进化策略的推理算力在线持续学习</a></li><li><a href="https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/" rel="noreferrer">Projection Healing：面向高能辐射多比特翻转的神经网络前向自愈机制</a></li><li><a href="https://medium.com/@Pinterest_Engineering/building-a-more-adaptive-and-engaging-ads-retrieval-system-at-pinterest-30d15a0336d7?source=rss-ef81ef829bcb------2" rel="noreferrer">Pinterest 广告召回架构演进：基于负载均衡 MoE 双塔的多意图建模</a></li><li><a href="https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5" rel="noreferrer">Meta 开源 30B 多模态智能体模型 Muse Glimmer 1.5 与 DFlash2 树状投机解码生态</a></li><li><a href="https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B" rel="noreferrer">NVIDIA 开源 Nemotron-Labs Cascade-3：面向智能体编程的 30B-A3B 混合架构模型</a></li><li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" rel="noreferrer">Anthropic 发布 Claude 5.6 系列并实施大模型预训练研究自动化拦截策略</a></li><li><a href="https://github.com/HiveForensics-AI/knolo-core" rel="noreferrer">knolo-core：基于摘要校验与 MCP 挂载的无向量库智能体知识镜像框架</a></li><li><a href="https://github.com/1jehuang/jcode" rel="noreferrer">jcode：面向高并发多智能体软件研发的 Rust 原生高性能执行底座</a></li><li><a href="https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/" rel="noreferrer">AI 证伪计算复杂性基石假设：指数时间假设（ETH）被推翻冲击算法复杂度下界体系</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-22 · 143 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
