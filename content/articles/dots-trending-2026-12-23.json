@@ -1,0 +1,184 @@
+{
+  "id": "dots-trending-2026-12-23",
+  "revision": 1,
+  "date": "2026-12-23",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM 算子优化实证：利用 Amazon Ergo 模型的 ReLU² 激活稀疏性加速 MoE 解码](https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-22"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对 1.1T 参数混合专家（MoE）模型 Amazon Ergo 在解码阶段访存受限的瓶颈，vLLM 团队利用其专家层原生 ReLU^{2} 激活函数产生的精确零值构建稀疏 GEMM 内核。在 Batch Size 为 16 时，路由专家下投影矩阵（GEMM2）84%–97% 的输入为零，通过仅读取路由至同一专家的所有 Token 非零通道并集对应的权重行，可跳过 76%–97% 的 MXFP4 权重访存。在 B200 上并发 4–32 个编程智能体会话时单用户解码提速 7%–10%；当单步总 Token 数超过 64（含投机采样草稿）或作用于全量汇聚的共享专家时，稀疏索引开销反超访存收益，系统需自动回退至稠密路径。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[KernelForge：面向 AMD Instinct GPU 的长周期无人值守算子优化多智能体系统](https://rocm.blogs.amd.com/software-tools-optimization/kernelforge/README.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ROCm Blogs · 2026-12-23"
+    },
+    {
+      "type": "paragraph",
+      "text": "KernelForge 是 ROCm Hyperloom 开源推理优化框架中的底层算子优化系统，旨在固定物理时间预算（数小时至数天）内无人值守优化单个 GPU 内核。为治理长周期迭代中的奖励黑客（Reward Hacking）、上下文溢出与搜索停滞，系统实行严格职责解耦：LLM 智能体仅负责提出与实现代码变更，评测脚本防篡改校验、分层磁盘记忆按需读取、Prompt Cache 复用及停滞时的多级作用域扩展均由确定性代码框架接管。在 GLM 5.2 推理的 21 个 GEMM 与 MoE 算子 48 小时评测中，相对 AITER 生产级实现取得平均 1.50× 加速；其工程前提是具备隔离且确定性的硬件基准测试环境。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Zebra-Instella-1M：无位置编码混合线性注意力 MoE 模型的百万上下文升级](https://rocm.blogs.amd.com/artificial-intelligence/zebra-instella-1m/README.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ROCm Blogs · 2026-12-23"
+    },
+    {
+      "type": "paragraph",
+      "text": "Zebra 流水线将预训练的 Instella-MoE-16B-A3B 升级为混合架构，仅保留 7 或 14 层多头潜在注意力（MLA），其余层替换为门控线性递归模块 Gated DeltaNet（GDN），并结合 Gordian 无位置编码（NoPE）方案与 8 卡上下文并行完成 500 步 1M 长度训练。7-MLA 混合模型在 vLLM 64K 并发生成吞吐达全 MLA 基线的 1.55×，适用于超长上下文低显存推理，但细粒度长程检索仍依赖保留的少量全局 MLA 层。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[LiquidAI LFM3-DFlash2：基于自适应概率草稿树的端侧 4-bit 投机解码器](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Blog · 2026-12-22"
+    },
+    {
+      "type": "paragraph",
+      "text": "LiquidAI 发布 338.8M 参数的投机解码草稿模型家族 LFM3-DFlash2，单次前向并行生成 15 个候选位置，并按完整路径累积概率动态构建自适应候选树，再由 4-bit 量化目标模型通过祖先掩码单次前向完成分布无损拒绝采样校验。在 Galaxy S26 Ultra 与 M5 Max 上分别取得 4.5× 与 3.4× 解码加速，专用于单并发端侧低比特推理，高并发大 Batch 算力饱和场景下加速收益会显著衰减。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Google Shopping 零 Embedding 离散文本域主题发现与差分隐私查询聚合](https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Google Research Blog · 2026-12-22"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对电商长尾搜索词因传统 k-匿名频次阈值被大量过滤且稠密向量几何聚类缺乏高层意图可解释性的问题，Google 提出完全在离散文本域运行的 LLM 迭代组织与分区框架。系统利用大模型直接对海量非重复长查询执行语义归纳与层级划分，并耦合形式化差分隐私（DP）保证，已在 Google Merchant Center 落地，适用于高隐私合规约束下的亿级商业查询意图挖掘，离线批处理推理开销高于传统向量聚类。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Torch-TensorRT-RTX：基于 torch.export AOT 图编译加速 FP8 扩散模型推理](https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "NVIDIA Technical Blog · 2026-12-23"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对默认 `torch.compile` Inductor 后端在低比特扩散模型上加速有限（约 1.1×）的瓶颈，NVIDIA 推出结合 `torch.export` 与 Torch-TensorRT-RTX 的提前（AOT）图编译工作流。将去噪 Transformer 导出并编译为 TensorRT RTX 引擎无缝回填至 Diffusers 管线后，FLUX FP8 模型在 Blackwell 工作站 GPU 上推理提速达 3.30× 且峰值显存降低约 25%，要求静态或预定义动态张量形状，且 NVFP4 精度仅限 Blackwell 架构。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[NVIDIA/NOCA：面向隔离目标机的开源桌面、浏览器与终端操作智能体](https://github.com/NVIDIA/NOCA)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+2518 · GitHub 总日榜 · Python"
+    },
+    {
+      "type": "paragraph",
+      "text": "NVIDIA 开源计算机操作智能体（NOCA），提供统一的命令行接口与智能体运行时，支持在隔离的目标机器上跨桌面 GUI、浏览器与系统终端执行自动化工作流。项目通过环境隔离机制约束智能体的系统级交互权限，适用于自动化软件测试、跨应用运维编排与沙箱化 Computer-Use 智能体基准评测，对宿主机虚拟化或容器隔离环境有强依赖。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[tufazip：基于测试时在线学习 Transformer 的十亿字节无损文本压缩](https://tufalabs.ai/research/tufazip/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lobsters AI/ML/Perf · 2026-12-23"
+    },
+    {
+      "type": "paragraph",
+      "text": "tufazip 在大型文本压缩基准（LTCB）中仅用单一神经网络预测器将 1GB 维基百科无损压缩至 105.39MB（含解码器与离线权重）。系统将量化至 4.33MB 的 34M 离线模型双层权重复制扩展为 12 层 163M 参数 Transformer，在压缩流式推进时持续在线梯度更新，解码端同步复现相同学习轨迹从而免除在线权重传输，以极高编解码算力与严格跨平台浮点确定性换取极限压缩率。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Netflix 实时广告实体图：破解联邦 GraphQL 层级反查与 N+1 瓶颈](https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Netflix TechBlog · 2026-12-22"
+    },
+    {
+      "type": "paragraph",
+      "text": "Netflix 广告系统包含 245 类共 6500 万实体与约 1 亿条关联关系，原有联邦 GraphQL 网关受限于单向下行树状模式与微服务边界，在执行“反查存在欠量风险的广告主”等逆向层级聚合时面临严重 N+1 查询放大。团队通过抽取并预计算广告子图的双向实体图表示，支持任意方向单次遍历、过滤与聚合，适用于复杂广告投放诊断与预算节奏监控，需额外维护近实时图同步管道的一致性。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "vLLM 算子优化实证：利用 Amazon Ergo 模型的 ReLU² 激活稀疏性加速 MoE 解码",
+      "url": "https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity"
+    },
+    {
+      "title": "KernelForge：面向 AMD Instinct GPU 的长周期无人值守算子优化多智能体系统",
+      "url": "https://rocm.blogs.amd.com/software-tools-optimization/kernelforge/README.html"
+    },
+    {
+      "title": "Zebra-Instella-1M：无位置编码混合线性注意力 MoE 模型的百万上下文升级",
+      "url": "https://rocm.blogs.amd.com/artificial-intelligence/zebra-instella-1m/README.html"
+    },
+    {
+      "title": "LiquidAI LFM3-DFlash2：基于自适应概率草稿树的端侧 4-bit 投机解码器",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+    },
+    {
+      "title": "Google Shopping 零 Embedding 离散文本域主题发现与差分隐私查询聚合",
+      "url": "https://research.google/blog/embedding-free-topic-discovery-in-google-shopping/"
+    },
+    {
+      "title": "Torch-TensorRT-RTX：基于 torch.export AOT 图编译加速 FP8 扩散模型推理",
+      "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/"
+    },
+    {
+      "title": "NVIDIA/NOCA：面向隔离目标机的开源桌面、浏览器与终端操作智能体",
+      "url": "https://github.com/NVIDIA/NOCA"
+    },
+    {
+      "title": "tufazip：基于测试时在线学习 Transformer 的十亿字节无损文本压缩",
+      "url": "https://tufalabs.ai/research/tufazip/"
+    },
+    {
+      "title": "Netflix 实时广告实体图：破解联邦 GraphQL 层级反查与 N+1 瓶颈",
+      "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4"
+    }
+  ],
+  "public_reviewed": true
+}
