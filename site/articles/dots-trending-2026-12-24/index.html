@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-24">2026-12-24</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-4">🤖 模型与前沿动态</a></li><li><a href="#section-20">🔧 开源新锐</a></li><li><a href="#section-27">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-23-glm54-day0" rel="noreferrer">vLLM 零日适配 GLM-5.4：754B 循环解码器与双库稀疏注意力推理机制</a></h3>
+<p class="item-meta">vLLM Blog · 2026-12-23</p>
+<p>GLM-5.4 是总参 754B、激活 32B 的多模态混合专家（MoE）模型，针对固定参数规模下的深度扩展问题，将 78 层存储权重中的中部 28 层循环执行两次，实现单 Token 106 层计算深度。每轮循环通过门控系数 β = σ(gate(RMSNorm(x))) 将输出混合回残差流，并在多头潜在注意力（MLA）与动态稀疏注意力（DSA）基础上，令二次循环复用首轮权重及 Top-2048 稀疏索引，联合首轮前缀 KV 库与本轮 128-Token 滑动窗口 KV 库完成单次 Softmax 注意力。<br><br>vLLM 结合 MXFP8 权重、NVFP4 KV-Cache 量化、原生多 Token 预测（MTP）投机解码与 NIXL 预填充-解码分离，在 GB300 上实现单会话 P90 465 tok/s 与高并发单卡 65K tok/s，并达成与 Megatron-LM 强化学习采样逐比特对齐的推理精度；该方案适用于 1M 超长上下文智能体部署，代价是二次循环引入额外算力开销与 128-Token 窗口状态维护。<br>相关延伸：<a href="https://huggingface.co/zai-org/GLM-5.4" rel="noreferrer">zai-org/GLM-5.4</a></p>
+</article>
+<h2 id="section-4">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/apple/FLiTo" rel="noreferrer">Apple FLiTo：基于表面光场离散 Token 蒸馏的单步高保真 3D 生成</a></h3>
+<p class="item-meta">Hugging Face Trending · Score 628</p>
+<p>FLiTo（Fast High-Fidelity 3D Generation via Image Supervision）将单张 518×518 图像单步映射为表面光场分词器（LiTo）的潜在离散 Token，并解码为视角相关的 3D 高斯泼溅或网格。通过从 25 步流匹配（Flow-Matching）教师模型蒸馏，在 B200 上耗时 0.2 秒完成生成，适用于低延迟单视图三维资产重建，受限于单视角输入的遮挡几何先验。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF" rel="noreferrer">Meta Muse Glimmer 1.5-30B：百万上下文局部-全局交替注意力多模态智能体模型</a></h3>
+<p class="item-meta">Hugging Face Trending · Score 622</p>
+<p>Muse Glimmer 1.5 是 Meta 开源的 29.6B 稠密多模态因果 Transformer，集成 1.8B ViT-G/14 视觉编码器，采用 3:1 局部滑动窗口（2048）与全局注意力交替结构及 16:1 分组查询注意力（GQA）。支持 1M+ 上下文、视频输入与四档推理预算调节，配合 INT4/NVFP4 量化感知训练适配单卡本地代码库级智能体闭环。<br>相关延伸：<a href="https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF" rel="noreferrer">AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF" rel="noreferrer">Mistral 5 Nano Preview（NemoChonk 95B-A7B）：单卡可部署的 MXFP4 混合专家模型</a></h3>
+<p class="item-meta">Hugging Face Trending · Score 310</p>
+<p>Mistral 与 NVIDIA 联合预训练的 NemoChonk-Nano 采用总参 95.2B、激活 6.7B 的 MoE 架构，原生支持 MXFP4/FP8 精度、1M 上下文窗口及按请求调节的三档推理强度。模型可在单张 H100/H200 或消费级显卡（RTX 5090 达 172 tok/s）上低成本承载高吞吐多模态长文档与智能体负载，不适用于无人工复核的高风险专业决策。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" rel="noreferrer">Google Research：结合化学规则与多智能体闭环的核磁共振波谱分子结构解析</a></h3>
+<p class="item-meta">Google Research Blog · 2026-12-23</p>
+<p>针对一维核磁共振（1D NMR）波谱峰重叠与同分异构体一对多映射难题，Google Research 融合化学规则约束、3D 机器学习模拟与多智能体协作框架，将实测 ¹H/¹³C 波谱反演为精确 3D 分子结构，并利用模拟 2D 交叉峰指导靶向补充实验，适用于自动化合成实验室的候选药物高通量结构验证。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-21-vllm-sr-recipes" rel="noreferrer">vLLM Semantic Router Recipes：面向多轮智能体会话的分级模型语义路由</a></h3>
+<p class="item-meta">vLLM Blog · 2026-12-21</p>
+<p>vLLM 推出语义路由器配置库 recipes.vllm-sr.ai，利用轻量级决策模型在智能体多轮会话中按规划、工具循环、实现与会话压缩等意图，将请求动态分发至五级算力模型，并在回答失败时自动上调模型层级。支持跨开源本地与云端 API 混合部署，适用于降低复杂软件工程与科研智能体的端到端推理成本。</p>
+</article>
+<h2 id="section-20">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/ruvnet/RuView" rel="noreferrer">ruvnet/RuView：基于商用 WiFi 信号与 Rust 的无视觉实时空间感知系统</a></h3>
+<p class="item-meta">⭐+649 · GitHub 总日榜 · Rust</p>
+<p>RuView 利用 Rust 处理商用无线网卡采集的 WiFi 信道状态信息（CSI）多径传播特征，在零摄像头像素输入下实现实时人员存在检测、空间定位与生命体征监测。该项目展示了无线电物理层信号处理与高性能系统语言结合的边缘感知范式，适用于高隐私约束下的室内环境监测，精度受限于多径干扰与天线拓扑结构。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/kalil0321/reverse-api-engineer" rel="noreferrer">kalil0321/reverse-api-engineer：面向编程智能体的网站强类型 API 客户端自动逆向工具</a></h3>
+<p class="item-meta">⭐+851 · GitHub 总日榜 · Python</p>
+<p>reverse-api-engineer 自动捕获并分析目标站点的网络交互流量、认证链路与载荷结构，将其逆向编译为具备完整类型签名的 API 客户端代码，可直接接入 Claude Code 与 Codex 等编程智能体。通过将脆弱的 DOM 浏览器自动化转化为确定性接口调用提升执行效率，受限于强混淆动态签名与反爬风控接口。</p>
+</article>
+<h2 id="section-27">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vectorware.com/blog/beating-cuda-with-ordinary-rust/" rel="noreferrer">VectorWare：探讨 GPU 原生常规 Rust 代码超越手写优化 CUDA 18% 的编译路径</a></h3>
+<p class="item-meta">Lobsters AI/ML/Perf · 2026-12-24</p>
+<p>VectorWare 剖析了传统 CPU（多线程无锁并发、SIMD 向量化与缓存局部性）与 GPU（显式管理片上共享内存、合并访存与手工 Kernel 调优）的性能鸿沟，展示将遵循并发安全与所有权约束的常规 Rust 代码直接编译至 GPU 原生执行并超越优化 CUDA 18% 的基础设施探索，为统一异构算子开发提供新视角。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://vllm.ai/blog/2026-12-23-glm54-day0" rel="noreferrer">vLLM 零日适配 GLM-5.4：754B 循环解码器与双库稀疏注意力推理机制</a></li><li><a href="https://huggingface.co/apple/FLiTo" rel="noreferrer">Apple FLiTo：基于表面光场离散 Token 蒸馏的单步高保真 3D 生成</a></li><li><a href="https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF" rel="noreferrer">Meta Muse Glimmer 1.5-30B：百万上下文局部-全局交替注意力多模态智能体模型</a></li><li><a href="https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF" rel="noreferrer">Mistral 5 Nano Preview（NemoChonk 95B-A7B）：单卡可部署的 MXFP4 混合专家模型</a></li><li><a href="https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/" rel="noreferrer">Google Research：结合化学规则与多智能体闭环的核磁共振波谱分子结构解析</a></li><li><a href="https://vllm.ai/blog/2026-12-21-vllm-sr-recipes" rel="noreferrer">vLLM Semantic Router Recipes：面向多轮智能体会话的分级模型语义路由</a></li><li><a href="https://github.com/ruvnet/RuView" rel="noreferrer">ruvnet/RuView：基于商用 WiFi 信号与 Rust 的无视觉实时空间感知系统</a></li><li><a href="https://github.com/kalil0321/reverse-api-engineer" rel="noreferrer">kalil0321/reverse-api-engineer：面向编程智能体的网站强类型 API 客户端自动逆向工具</a></li><li><a href="https://vectorware.com/blog/beating-cuda-with-ordinary-rust/" rel="noreferrer">VectorWare：探讨 GPU 原生常规 Rust 代码超越手写优化 CUDA 18% 的编译路径</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-24 · 145 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
