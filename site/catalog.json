@@ -1,6 +1,20 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-25",
+      "disclosures": 3,
+      "id": "interview-challenge-2026-12-25",
+      "images": [
+        "assets/interview-challenge-2026-12-25/dfm_posterior_decay_curve.png",
+        "assets/interview-challenge-2026-12-25/dfm_em_convergence_curve.png",
+        "assets/interview-challenge-2026-12-25/dfm_em_closed_form_card.png"
+      ],
+      "revision": 1,
+      "series": "每周面试挑战",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-25",
       "disclosures": 0,
@@ -1595,13 +1609,13 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 146,
+  "articles_count": 147,
   "channels": {
-    "exploration": 63,
+    "exploration": 64,
     "trending": 83
   },
   "end": "2026-12-25",
-  "images_count": 108,
+  "images_count": 111,
   "start": "2026-10-01",
   "trending_items": 845
 }
