@@ -1,0 +1,152 @@
+{
+  "id": "dots-trending-2026-12-26",
+  "revision": 1,
+  "date": "2026-12-26",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 7 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[TurboAttention：面向高吞吐大语言模型推理的低比特注意力近似机制](https://www.microsoft.com/en-us/research/publication/turboattention-efficient-attention-approximation-for-high-throughputs-llms/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Microsoft Research · ArXiv"
+    },
+    {
+      "type": "paragraph",
+      "text": "微软研究院提出 TurboAttention，旨在解决大语言模型（Large Language Model, LLM）推理中键值缓存（Key-Value Cache, KV-Cache）量化后仍需反量化至高精度浮点数执行注意力计算的瓶颈。系统先通过按头注意力量化技术 FlashQ 同时压缩 KV-Cache 并直接执行低比特激活-激活矩阵乘法，再引入基于稀疏性的 Softmax 近似（Sparsity-based Softmax Approximation, SAS）消除指数运算向 `FP32` 反量化的开销。实验显示该方案可将 KV-Cache 压缩 4.4 倍以上并提升最高 2.37 倍吞吐量，适用于显存带宽与算力双重受限的在线低延迟序列推理，部署时需结合目标分布校验稀疏截断阈值。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[KernelBench：评估与驱动智能体自动生成高性能 GPU 算子的基准](https://scalingintelligence.stanford.edu/blogs/kernelbench/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Stanford Scaling Intelligence Lab"
+    },
+    {
+      "type": "paragraph",
+      "text": "斯坦福大学提出 KernelBench 基准，旨在评测大语言模型将参考 PyTorch 算子自动重写为正确且高硬件利用率（Model FLOPs Utilization, MFU）的自定义 GPU 内核代码的能力。该基准涵盖基础算子、算子融合模式及完整神经网络架构共 250 项核心任务与 20 项实际库集成任务，结合性能剖析器（Profiler）提供稠密反馈信号，支持自动化科研智能体在闭环中迭代优化内核延迟与数值稳定性。该框架可加速新型注意力与序列结构在实证阶段的公平硬件评测，当前主要面向单卡算子级编译优化，跨节点通信内核仍需独立扩展。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[DeepSeek-V3 技术报告：无辅助损失负载均衡与 FP8 混合精度训练架构](https://arxiv.org/abs/2412.19437)"
+    },
+    {
+      "type": "paragraph",
+      "text": "DeepSeek-AI · arXiv:2412.19437"
+    },
+    {
+      "type": "paragraph",
+      "text": "DeepSeek-V3 为总参数 671B、单 Token 激活 37B 的混合专家（Mixture-of-Experts, MoE）语言模型。该架构沿用多头潜在注意力（Multi-head Latent Attention, MLA）压缩推理缓存，引入无辅助损失负载均衡策略与多 Token 预测目标，配合 FP8 混合精度在 278.8 万 H800 GPU 小时内完成 14.8T Token 稳定预训练，适用于大规模稀疏模型的高性价比训推系统设计。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[腾讯混元 Hy4.1-flash：融合 LatentMoE 与内置投机解码器的百万上下文模型](https://huggingface.co/tencent/Hy4.1-flash)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Tencent"
+    },
+    {
+      "type": "paragraph",
+      "text": "腾讯开源的 Hy4.1-flash 拥有 220B 总参数（含 64B 多头哈希检索 N-gram 表征参数）与 12B 激活参数，支持 1M 上下文多模态输入。主干网络以 1:3 比例交错稀疏注意力与滑动窗口注意力，并在低维潜在空间运行专家路由（LatentMoE）；内置 0.85B 投机草稿器复用目标 KV-Cache 与稀疏索引，适用于超长序列的低延迟在线生成。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Neutrino-2：基于循环 Transformer 架构的 10.8 倍极致压缩推理模型](https://huggingface.co/FermionResearch/Neutrino-2)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Fermion Research"
+    },
+    {
+      "type": "paragraph",
+      "text": "Neutrino-2 基于循环架构（Looped Architecture）推理模型 Inkling-2-Mini 构建，将 26.4B 参数从 16 比特下的 52.14 GB 压缩 10.87 倍至 4.80 GB，在九项推理与代码基准上保留 98.8% 准确率。配合 131 MB 投机解码头与专用键值缓存压缩，该模型可在单张 H100 或 16 GB 端侧设备上实现高吞吐 128K 长上下文推理。\n相关延伸：[Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap](https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3)"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[dsh-Go：支持移动端本地运行与跨端远程编排的编码智能体框架](https://github.com/ccch1mneyyy/dsh-Go)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Trending · ⭐+2375 · Dart / TypeScript"
+    },
+    {
+      "type": "paragraph",
+      "text": "dsh-Go 提供面向 DeepSeek、Claude Code 与 Codex 等多种编程智能体的移动端运行容器与远程控制协议，并配套低开销终端交互插件 dsh-TUI。系统支持在移动设备本地执行轻量化智能体任务或通过加密通道调度远程工作站开发环境，适用于多智能体协同开发与自动化实验流水线的远程监控。\n相关延伸：[ccch1mneyyy/dsh-TUI](https://github.com/ccch1mneyyy/dsh-TUI)"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Linux 供应链与开发环境安全警示：NixOS 伪装服务后门与 Anacron 提权漏洞复盘](https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 511 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "安全社区披露两起高隐蔽性 Linux 安全事件：其一为伪装成 `nix-update` 用户态定时服务的定制化反向隧道后门，采用 `uTLS` 指纹模拟与抗量子加密算法连接伪装成 PyTorch 模型 CDN 的控制端，绕过了常规特征扫描；其二为潜伏于 Debian/Ubuntu 上游源码达一年的 Anacron 本地提权后门，凸显研发环境依赖审计的严峻性。\n相关延伸：[Anacron was backdoored, what now](https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TurboAttention：面向高吞吐大语言模型推理的低比特注意力近似机制",
+      "url": "https://www.microsoft.com/en-us/research/publication/turboattention-efficient-attention-approximation-for-high-throughputs-llms/"
+    },
+    {
+      "title": "KernelBench：评估与驱动智能体自动生成高性能 GPU 算子的基准",
+      "url": "https://scalingintelligence.stanford.edu/blogs/kernelbench/"
+    },
+    {
+      "title": "DeepSeek-V3 技术报告：无辅助损失负载均衡与 FP8 混合精度训练架构",
+      "url": "https://arxiv.org/abs/2412.19437"
+    },
+    {
+      "title": "腾讯混元 Hy4.1-flash：融合 LatentMoE 与内置投机解码器的百万上下文模型",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash"
+    },
+    {
+      "title": "Neutrino-2：基于循环 Transformer 架构的 10.8 倍极致压缩推理模型",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+    },
+    {
+      "title": "dsh-Go：支持移动端本地运行与跨端远程编排的编码智能体框架",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go"
+    },
+    {
+      "title": "Linux 供应链与开发环境安全警示：NixOS 伪装服务后门与 Anacron 提权漏洞复盘",
+      "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793"
+    }
+  ],
+  "public_reviewed": true
+}
