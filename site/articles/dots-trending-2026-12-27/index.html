@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-27">2026-12-27</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-17">🔧 开源新锐</a></li><li><a href="#section-21">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://arxiv.org/abs/2612.36146" rel="noreferrer">SIGER：面向生成式推荐的尺度感知残差量化与语义 ID 构建</a></h3>
+<p class="item-meta">arXiv:2612.36146 · cs.IR</p>
+<p>生成式推荐依赖分层残差量化（RQ）构建物品语义标识符（SID）以进行自回归预测。标准 RQ 逐层直接减去所选码字，忽略沿码字方向的投影模长，易产生非正交残差与跨层冗余分解。本文提出尺度感知残差量化（SRQ），先计算残差在码字上的投影尺度并减去带尺度的码字以获取最小范数正交残差，再将连续模长按分位数离散化为尺度 Token，与码字共同组成 SIGER。在 128 个尺度分箱下，SIGER 将 SID 冲突率从 5.26% 压降至 0.04%，两阶段推荐 Recall@5 提升达 9.6%；但引入尺度 Token 会延长目标序列长度，增加在线自回归解码步数。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://arxiv.org/abs/2612.39491" rel="noreferrer">TensorBridge：在 Hopper GPU 上桥接微缩放 FP4 权重与 FP8 Tensor Core</a></h3>
+<p class="item-meta">arXiv:2612.39491 · SIGOPS ATC 2026</p>
+<p>低比特 LLM 推理倾向采用 W4A8 兼顾显存带宽与计算吞吐，而微缩放格式 NVFP4（E2M1 载荷配 16 组 E4M3 缩放因子）在无原生 FP4 支持的 Hopper GPU 上常退化为 A16 执行或需离线膨胀为 FP8。TensorBridge 构建软件定义的 NVFP4A8 执行路径，在寄存器级直接构造 WGMMA 操作数：针对 Hopper CUDA Core 缺乏原生 FP8 乘法器的硬件约束，利用浮点乘法近似（FPMA）将 E2M1 与 E4M3 的缩放转换化简为整数移位与加法指令，使 Tensor Core 专注于 FP8 矩阵乘。该方案平均零样本精度仅比 BF16 低 0.28 个百分点，吞吐较 vLLM CUTLASS W4A8 提升 1.15×，主要适用于 Hopper 等缺乏原生 FP4 单元但具备高吞吐 FP8 Tensor Core 的架构。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://arxiv.org/abs/2612.38337" rel="noreferrer">KDA：基于可执行任务契约与硬件剖析技能的 GPU 算子设计智能体</a></h3>
+<p class="item-meta">arXiv:2612.38337 · cs.AI</p>
+<p>Kernel Design Agents（KDA）将真实推理负载转化为可执行任务契约，通过共享 GPU 调度器、隔离评测器与跨代迁移的硬件剖析技能驱动算子自动迭代。在 NVIDIA B300 端到端推理中，KDA 较 SGLang 将单 Token 生成耗时缩短 1.13--1.42×，已有 53 个优化 PR 合入 SGLang 与 FlashInfer 上游，适用于注意力与 MoE 等复杂算子的自动化调优。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://arxiv.org/abs/2612.36450" rel="noreferrer">SFFS：结合动态阈值剪枝与 FP8 Softmax 的稀疏 FlashAttention</a></h3>
+<p class="item-meta">arXiv:2612.36450 · cs.AR</p>
+<p>针对 GPU 矩阵乘吞吐翻倍后指数运算成为长上下文注意力瓶颈的问题，SFFS（Sparse FlashAttention with FP8 Softmax）将低于行运行最大值截断阈值的注意力分数置零，对剩余项采用 FP8 计算指数并跳过整块全零 PV 乘加。在 32K 预填充分析中跳过 92.6% 指数运算与 40.2% 候选 PV 块，但需容忍约 0.72 个百分点的基准精度回落。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/inclusionAI/Ling-3.3-flash" rel="noreferrer">inclusionAI 开源 Ling-3.3-flash：560B 总参 / 25B 激活的原生多模态 MoE</a></h3>
+<p class="item-meta">Hugging Face Trending · Score 332</p>
+<p>Ling-3.3-flash 采用混合专家（MoE）架构，总参数量 560B、每 Token 激活 25B，支持文本、图像与视频在 1M 上下文窗口内统一输入。该模型在 Terminal-Bench-Science 0.1 上得分翻倍至 39.0%，并将 AA-Omniscience 幻觉率降低 40% 至 20.8%，适用于长文档解析与多步自动化工作流，但本地部署仍受限于 560B 权重的总显存容量。</p>
+</article>
+<h2 id="section-17">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/future-agi/future-agi" rel="noreferrer">future-agi：开源端到端 LLM 与智能体评测可观测平台</a></h3>
+<p class="item-meta">GitHub Trending · ⭐+906 · Python</p>
+<p>future-agi 提供覆盖链路追踪（Tracing）、自动化评测（Evals）、交互仿真、数据集管理与运行时护栏（Guardrails）的端到端开源基础设施。项目采用 Apache 2.0 协议并支持私有化自托管部署，适用于复杂多步智能体工作流的回归测试、错误归因与线上质量监控。</p>
+</article>
+<h2 id="section-21">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" rel="noreferrer">Epoch AI 实证追踪：消费级笔记本可运行的开源模型平均滞后前沿模型 11 个月</a></h3>
+<p class="item-meta">Hacker News · 758 points · Epoch AI</p>
+<p>Epoch AI 基于能力指数（ECI）统计 2024 年以来 40B 参数以下开源权重模型演进规律，发现可在 48GB 内存 MacBook Pro 本地运行的开源模型追平云端前沿闭源模型平均耗时 11.2 个月。实测表明当前顶级 30B 级开源模型已能离线完成一年前仅限云端大模型处理的复杂代码智能体与推理任务，为端侧隐私敏感型研发提供了可行算力边界。<br>相关延伸：<a href="https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3" rel="noreferrer">Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://news.ycombinator.com/item?id=51063238" rel="noreferrer">为什么在 AI 编程时代仍需坚持阅读源码：精确行为规约与系统心智模型</a></h3>
+<p class="item-meta">Hacker News · 271 points</p>
+<p>针对近期社区涌现的“放弃阅读代码、全靠自然语言提示词编程”论调，系统工程师从形式化规约视角展开探讨：编译器从高级语言到汇编属于确定性翻译，而 LLM 生成代码实质上接管了未充分定义的架构决策。源码仍是程序行为最紧凑的精确规约，高频审阅核心代码是维护团队在复杂依赖系统中建立准确心智模型与排查边界故障的必要前提。<br>相关延伸：<a href="https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42" rel="noreferrer">Is It Still Worth Learning to Code in the Age of AI?</a></p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://arxiv.org/abs/2612.36146" rel="noreferrer">SIGER：面向生成式推荐的尺度感知残差量化与语义 ID 构建</a></li><li><a href="https://arxiv.org/abs/2612.39491" rel="noreferrer">TensorBridge：在 Hopper GPU 上桥接微缩放 FP4 权重与 FP8 Tensor Core</a></li><li><a href="https://arxiv.org/abs/2612.38337" rel="noreferrer">KDA：基于可执行任务契约与硬件剖析技能的 GPU 算子设计智能体</a></li><li><a href="https://arxiv.org/abs/2612.36450" rel="noreferrer">SFFS：结合动态阈值剪枝与 FP8 Softmax 的稀疏 FlashAttention</a></li><li><a href="https://huggingface.co/inclusionAI/Ling-3.3-flash" rel="noreferrer">inclusionAI 开源 Ling-3.3-flash：560B 总参 / 25B 激活的原生多模态 MoE</a></li><li><a href="https://github.com/future-agi/future-agi" rel="noreferrer">future-agi：开源端到端 LLM 与智能体评测可观测平台</a></li><li><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" rel="noreferrer">Epoch AI 实证追踪：消费级笔记本可运行的开源模型平均滞后前沿模型 11 个月</a></li><li><a href="https://news.ycombinator.com/item?id=51063238" rel="noreferrer">为什么在 AI 编程时代仍需坚持阅读源码：精确行为规约与系统心智模型</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-27 · 149 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>

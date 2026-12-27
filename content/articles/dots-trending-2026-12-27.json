@@ -1,0 +1,168 @@
+{
+  "id": "dots-trending-2026-12-27",
+  "revision": 1,
+  "date": "2026-12-27",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[SIGER：面向生成式推荐的尺度感知残差量化与语义 ID 构建](https://arxiv.org/abs/2612.36146)"
+    },
+    {
+      "type": "paragraph",
+      "text": "arXiv:2612.36146 · cs.IR"
+    },
+    {
+      "type": "paragraph",
+      "text": "生成式推荐依赖分层残差量化（RQ）构建物品语义标识符（SID）以进行自回归预测。标准 RQ 逐层直接减去所选码字，忽略沿码字方向的投影模长，易产生非正交残差与跨层冗余分解。本文提出尺度感知残差量化（SRQ），先计算残差在码字上的投影尺度并减去带尺度的码字以获取最小范数正交残差，再将连续模长按分位数离散化为尺度 Token，与码字共同组成 SIGER。在 128 个尺度分箱下，SIGER 将 SID 冲突率从 5.26% 压降至 0.04%，两阶段推荐 Recall@5 提升达 9.6%；但引入尺度 Token 会延长目标序列长度，增加在线自回归解码步数。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[TensorBridge：在 Hopper GPU 上桥接微缩放 FP4 权重与 FP8 Tensor Core](https://arxiv.org/abs/2612.39491)"
+    },
+    {
+      "type": "paragraph",
+      "text": "arXiv:2612.39491 · SIGOPS ATC 2026"
+    },
+    {
+      "type": "paragraph",
+      "text": "低比特 LLM 推理倾向采用 W4A8 兼顾显存带宽与计算吞吐，而微缩放格式 NVFP4（E2M1 载荷配 16 组 E4M3 缩放因子）在无原生 FP4 支持的 Hopper GPU 上常退化为 A16 执行或需离线膨胀为 FP8。TensorBridge 构建软件定义的 NVFP4A8 执行路径，在寄存器级直接构造 WGMMA 操作数：针对 Hopper CUDA Core 缺乏原生 FP8 乘法器的硬件约束，利用浮点乘法近似（FPMA）将 E2M1 与 E4M3 的缩放转换化简为整数移位与加法指令，使 Tensor Core 专注于 FP8 矩阵乘。该方案平均零样本精度仅比 BF16 低 0.28 个百分点，吞吐较 vLLM CUTLASS W4A8 提升 1.15×，主要适用于 Hopper 等缺乏原生 FP4 单元但具备高吞吐 FP8 Tensor Core 的架构。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[KDA：基于可执行任务契约与硬件剖析技能的 GPU 算子设计智能体](https://arxiv.org/abs/2612.38337)"
+    },
+    {
+      "type": "paragraph",
+      "text": "arXiv:2612.38337 · cs.AI"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kernel Design Agents（KDA）将真实推理负载转化为可执行任务契约，通过共享 GPU 调度器、隔离评测器与跨代迁移的硬件剖析技能驱动算子自动迭代。在 NVIDIA B300 端到端推理中，KDA 较 SGLang 将单 Token 生成耗时缩短 1.13--1.42×，已有 53 个优化 PR 合入 SGLang 与 FlashInfer 上游，适用于注意力与 MoE 等复杂算子的自动化调优。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[SFFS：结合动态阈值剪枝与 FP8 Softmax 的稀疏 FlashAttention](https://arxiv.org/abs/2612.36450)"
+    },
+    {
+      "type": "paragraph",
+      "text": "arXiv:2612.36450 · cs.AR"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对 GPU 矩阵乘吞吐翻倍后指数运算成为长上下文注意力瓶颈的问题，SFFS（Sparse FlashAttention with FP8 Softmax）将低于行运行最大值截断阈值的注意力分数置零，对剩余项采用 FP8 计算指数并跳过整块全零 PV 乘加。在 32K 预填充分析中跳过 92.6% 指数运算与 40.2% 候选 PV 块，但需容忍约 0.72 个百分点的基准精度回落。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[inclusionAI 开源 Ling-3.3-flash：560B 总参 / 25B 激活的原生多模态 MoE](https://huggingface.co/inclusionAI/Ling-3.3-flash)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Score 332"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ling-3.3-flash 采用混合专家（MoE）架构，总参数量 560B、每 Token 激活 25B，支持文本、图像与视频在 1M 上下文窗口内统一输入。该模型在 Terminal-Bench-Science 0.1 上得分翻倍至 39.0%，并将 AA-Omniscience 幻觉率降低 40% 至 20.8%，适用于长文档解析与多步自动化工作流，但本地部署仍受限于 560B 权重的总显存容量。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[future-agi：开源端到端 LLM 与智能体评测可观测平台](https://github.com/future-agi/future-agi)"
+    },
+    {
+      "type": "paragraph",
+      "text": "GitHub Trending · ⭐+906 · Python"
+    },
+    {
+      "type": "paragraph",
+      "text": "future-agi 提供覆盖链路追踪（Tracing）、自动化评测（Evals）、交互仿真、数据集管理与运行时护栏（Guardrails）的端到端开源基础设施。项目采用 Apache 2.0 协议并支持私有化自托管部署，适用于复杂多步智能体工作流的回归测试、错误归因与线上质量监控。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Epoch AI 实证追踪：消费级笔记本可运行的开源模型平均滞后前沿模型 11 个月](https://epoch.ai/data-insights/laptop-open-models-eci-gap)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 758 points · Epoch AI"
+    },
+    {
+      "type": "paragraph",
+      "text": "Epoch AI 基于能力指数（ECI）统计 2024 年以来 40B 参数以下开源权重模型演进规律，发现可在 48GB 内存 MacBook Pro 本地运行的开源模型追平云端前沿闭源模型平均耗时 11.2 个月。实测表明当前顶级 30B 级开源模型已能离线完成一年前仅限云端大模型处理的复杂代码智能体与推理任务，为端侧隐私敏感型研发提供了可行算力边界。\n相关延伸：[Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap](https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[为什么在 AI 编程时代仍需坚持阅读源码：精确行为规约与系统心智模型](https://news.ycombinator.com/item?id=51063238)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 271 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对近期社区涌现的“放弃阅读代码、全靠自然语言提示词编程”论调，系统工程师从形式化规约视角展开探讨：编译器从高级语言到汇编属于确定性翻译，而 LLM 生成代码实质上接管了未充分定义的架构决策。源码仍是程序行为最紧凑的精确规约，高频审阅核心代码是维护团队在复杂依赖系统中建立准确心智模型与排查边界故障的必要前提。\n相关延伸：[Is It Still Worth Learning to Code in the Age of AI?](https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SIGER：面向生成式推荐的尺度感知残差量化与语义 ID 构建",
+      "url": "https://arxiv.org/abs/2612.36146"
+    },
+    {
+      "title": "TensorBridge：在 Hopper GPU 上桥接微缩放 FP4 权重与 FP8 Tensor Core",
+      "url": "https://arxiv.org/abs/2612.39491"
+    },
+    {
+      "title": "KDA：基于可执行任务契约与硬件剖析技能的 GPU 算子设计智能体",
+      "url": "https://arxiv.org/abs/2612.38337"
+    },
+    {
+      "title": "SFFS：结合动态阈值剪枝与 FP8 Softmax 的稀疏 FlashAttention",
+      "url": "https://arxiv.org/abs/2612.36450"
+    },
+    {
+      "title": "inclusionAI 开源 Ling-3.3-flash：560B 总参 / 25B 激活的原生多模态 MoE",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+    },
+    {
+      "title": "future-agi：开源端到端 LLM 与智能体评测可观测平台",
+      "url": "https://github.com/future-agi/future-agi"
+    },
+    {
+      "title": "Epoch AI 实证追踪：消费级笔记本可运行的开源模型平均滞后前沿模型 11 个月",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    },
+    {
+      "title": "为什么在 AI 编程时代仍需坚持阅读源码：精确行为规约与系统心智模型",
+      "url": "https://news.ycombinator.com/item?id=51063238"
+    }
+  ],
+  "public_reviewed": true
+}
