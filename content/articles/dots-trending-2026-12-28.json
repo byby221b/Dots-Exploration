@@ -1,0 +1,168 @@
+{
+  "id": "dots-trending-2026-12-28",
+  "revision": 1,
+  "date": "2026-12-28",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Epoch AI 拆解 Nvidia Rubin 算力爬坡、推理性价比边界与全球 EUV 产能瓶颈](https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Epoch AI · 2026-12-23"
+    },
+    {
+      "type": "paragraph",
+      "text": "Epoch AI 针对 Nvidia 最新旗舰 GPU Rubin 建立出货量与有效算力评估体系：先剥离 Vera Rubin 平台 200 亿美元季度系统营收中约 20% 的网络占比，结合 NVL72 机柜定价推算出单卡计算营收约 7.5 万美元，估算首季出货约 21 万张（折合 180 万张 FP8 H100 等效算力）。\n\n单颗 Rubin 的标称 FP8 峰值算力达 GB300 的 3.5 倍，但受显存容量与带宽增幅限制，综合考量访存瓶颈的推理性能指数（Inference Performance Index）显示其单位成本收益仅较 Blackwell 提升约 20%。同时，Nvidia 芯片与高带宽显存（HBM）已消耗全球 6%–9% 的 ASML 极紫外光刻（EUV）曝光产能，后续集群扩容直接受限于显存带宽与全球 EUV 扩产速率。\n相关延伸：[Nvidia’s AI chips are taking up a growing share of the world’s EUV chip-printing capacity](https://epoch.ai/data-insights/nvidia-euv-capacity-share)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Apple M5 Pro 跨 32 KiB 远距离伪共享定位与微架构缓存争用实测](https://orlp.net/blog/spooky-false-sharing/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lobsters AI/ML/Perf · 2026-12-28"
+    },
+    {
+      "type": "paragraph",
+      "text": "并发编程中通常采用单缓存行填充（如 C++ `std::hardware_destructive_interference_size`）规避多线程修改同一缓存行引发的伪共享（False Sharing）。本文在 Apple M5 Pro 上构造基准测试：多个线程高频随机读取 256 KiB 只读共享内存区，同时在各自独立对齐的 256 字节私有块内执行原子读-改-写（RMW）操作。\n\n实测表明，仅执行私有块原子 RMW 时 18 线程无任何争用；一旦叠加跨区只读加载，吞吐量骤降 3–4 倍，且共享区与私有区间距需扩大至 32 KiB 才能彻底消除干扰。这揭示了现代微架构缓存组相联索引或硬件预取器在特定地址同余步长下的隐式耦合边界，对低延迟多线程在线推理引擎的内存池对齐具有直接指导意义。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[NVIDIA Dory2.0-4B：基于弹性潜空间循环（Elastic Latent Recurrence）的混合架构语言模型](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Score 317"
+    },
+    {
+      "type": "paragraph",
+      "text": "NVIDIA 开源 40 亿参数模型 Dory2.0-4B，融合门控 DeltaProduct（GDP）与注意力机制，通过重复执行共享层块在潜空间动态扩展单 Token 计算量。推理阶段支持按请求在 1 至 4 次循环间弹性调节：4 次循环下 AIME25 准确率从 74.8% 跃升至 94.6% 且大幅压缩输出 Token 长度，适用于受限显存下的低成本在线弹性推理。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Telegram TinyASR：面向全端侧的 ~35 MiB INT4 量化多语种流式语音识别库](https://huggingface.co/TelegramMessenger/TinyASR)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Score 457"
+    },
+    {
+      "type": "paragraph",
+      "text": "Telegram 开源轻量级语音识别引擎 TinyASR 及 75 语种量化权重。模型采用量化感知训练（QAT）导出并在运行期全程驻留 INT4 权重（内存占用约 46 MB），底层基于零依赖多线程 Rust 编写并针对 ARM i8mm、x86 AVX-512 VNNI 与 WebAssembly SIMD128 定制算子，在移动端与浏览器内实现流式加二次重打分的高吞吐端侧推理。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[Moltskin-Browser：面向 AI 智能体的隔离指纹 Chromium 本地运行时](https://github.com/yushui2022/Moltskin-Browser)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+227 · GitHub 总日榜 · Python"
+    },
+    {
+      "type": "paragraph",
+      "text": "Moltskin-Browser 基于深度定制的 Chromium 内核构建开源反检测浏览器运行时，原生对接 MCP 协议与主流代码/通用智能体。系统提供底层硬件指纹隔离、独立会话配置文件与代理路由管理，解决自动化科研与网页交互智能体在复杂反爬站点执行长周期任务时的环境封禁与状态串扰问题。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[JSON Huang：基于幺半群与并行前缀扫描的 GPU 原生 JSON 解析算法](https://chunkofcoal.com/posts/gpu-json/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 448 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对传统 JSON 解析因上下文引号嵌套依赖而难以并行化的瓶颈，作者提出 JSON Huang 算法并使用自研 Rust GPU 迭代器库 `pleasant` 实现。该方案将字节流有限状态机（FSM）的状态转移建模为结合律幺半群映射，利用 GPU 高并发前缀扫描（Prefix Scan）一次性消除全局状态依赖，为高吞吐日志与训练语料预处理提供新路径。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[dav1d 1.6.0 Concorde：基于无锁任务栈重构的多核高扩展 AV1 解码调度器](https://jbkempf.com/blog/2026/dav1d-1.6.0/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 257 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "VideoLAN 发布高性能 AV1 解码器 dav1d 1.6.0，核心重构了多线程帧/瓦片任务调度器。新内核移除帧级互斥锁并引入显式内存序控制的无锁任务栈（Lock-free Stack）与按需精准唤醒机制，在 64 线程高并发下将上下文切换降低 20 倍、1080p 解码吞吐提升约 40%，彻底消除超多核服务器上的锁竞争性能倒挂。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[清华大学提出 37/38 步 SHA-512 首个实用级标准 IV 碰撞攻击](https://eprint.iacr.org/2026/3595)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 544 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "清华大学研究团队在 IACR ePrint 发表针对步数约减 SHA-512 哈希函数的密码分析进展。通过构造提前一步收敛的消息差分结构，结合基于布尔可满足性（SAT）的特征搜索与缓存分组窗口位图匹配算法，将 37 步与 38 步标准初始向量（IV）碰撞复杂度分别降至 2^(52.39) 与 2^(53.58) 次压缩并给出实证碰撞对，刷新 SHA-2 家族安全裕度评估边界。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Epoch AI 拆解 Nvidia Rubin 算力爬坡、推理性价比边界与全球 EUV 产能瓶颈",
+      "url": "https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout"
+    },
+    {
+      "title": "Apple M5 Pro 跨 32 KiB 远距离伪共享定位与微架构缓存争用实测",
+      "url": "https://orlp.net/blog/spooky-false-sharing/"
+    },
+    {
+      "title": "NVIDIA Dory2.0-4B：基于弹性潜空间循环（Elastic Latent Recurrence）的混合架构语言模型",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+    },
+    {
+      "title": "Telegram TinyASR：面向全端侧的 ~35 MiB INT4 量化多语种流式语音识别库",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+    },
+    {
+      "title": "Moltskin-Browser：面向 AI 智能体的隔离指纹 Chromium 本地运行时",
+      "url": "https://github.com/yushui2022/Moltskin-Browser"
+    },
+    {
+      "title": "JSON Huang：基于幺半群与并行前缀扫描的 GPU 原生 JSON 解析算法",
+      "url": "https://chunkofcoal.com/posts/gpu-json/"
+    },
+    {
+      "title": "dav1d 1.6.0 Concorde：基于无锁任务栈重构的多核高扩展 AV1 解码调度器",
+      "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/"
+    },
+    {
+      "title": "清华大学提出 37/38 步 SHA-512 首个实用级标准 IV 碰撞攻击",
+      "url": "https://eprint.iacr.org/2026/3595"
+    }
+  ],
+  "public_reviewed": true
+}

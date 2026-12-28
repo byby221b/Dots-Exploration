@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-28">2026-12-28</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-14">🔧 开源新锐</a></li><li><a href="#section-18">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout" rel="noreferrer">Epoch AI 拆解 Nvidia Rubin 算力爬坡、推理性价比边界与全球 EUV 产能瓶颈</a></h3>
+<p class="item-meta">Epoch AI · 2026-12-23</p>
+<p>Epoch AI 针对 Nvidia 最新旗舰 GPU Rubin 建立出货量与有效算力评估体系：先剥离 Vera Rubin 平台 200 亿美元季度系统营收中约 20% 的网络占比，结合 NVL72 机柜定价推算出单卡计算营收约 7.5 万美元，估算首季出货约 21 万张（折合 180 万张 FP8 H100 等效算力）。<br><br>单颗 Rubin 的标称 FP8 峰值算力达 GB300 的 3.5 倍，但受显存容量与带宽增幅限制，综合考量访存瓶颈的推理性能指数（Inference Performance Index）显示其单位成本收益仅较 Blackwell 提升约 20%。同时，Nvidia 芯片与高带宽显存（HBM）已消耗全球 6%–9% 的 ASML 极紫外光刻（EUV）曝光产能，后续集群扩容直接受限于显存带宽与全球 EUV 扩产速率。<br>相关延伸：<a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" rel="noreferrer">Nvidia’s AI chips are taking up a growing share of the world’s EUV chip-printing capacity</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://orlp.net/blog/spooky-false-sharing/" rel="noreferrer">Apple M5 Pro 跨 32 KiB 远距离伪共享定位与微架构缓存争用实测</a></h3>
+<p class="item-meta">Lobsters AI/ML/Perf · 2026-12-28</p>
+<p>并发编程中通常采用单缓存行填充（如 C++ <code>std::hardware_destructive_interference_size</code>）规避多线程修改同一缓存行引发的伪共享（False Sharing）。本文在 Apple M5 Pro 上构造基准测试：多个线程高频随机读取 256 KiB 只读共享内存区，同时在各自独立对齐的 256 字节私有块内执行原子读-改-写（RMW）操作。<br><br>实测表明，仅执行私有块原子 RMW 时 18 线程无任何争用；一旦叠加跨区只读加载，吞吐量骤降 3–4 倍，且共享区与私有区间距需扩大至 32 KiB 才能彻底消除干扰。这揭示了现代微架构缓存组相联索引或硬件预取器在特定地址同余步长下的隐式耦合边界，对低延迟多线程在线推理引擎的内存池对齐具有直接指导意义。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" rel="noreferrer">NVIDIA Dory2.0-4B：基于弹性潜空间循环（Elastic Latent Recurrence）的混合架构语言模型</a></h3>
+<p class="item-meta">Hugging Face Trending · Score 317</p>
+<p>NVIDIA 开源 40 亿参数模型 Dory2.0-4B，融合门控 DeltaProduct（GDP）与注意力机制，通过重复执行共享层块在潜空间动态扩展单 Token 计算量。推理阶段支持按请求在 1 至 4 次循环间弹性调节：4 次循环下 AIME25 准确率从 74.8% 跃升至 94.6% 且大幅压缩输出 Token 长度，适用于受限显存下的低成本在线弹性推理。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/TelegramMessenger/TinyASR" rel="noreferrer">Telegram TinyASR：面向全端侧的 ~35 MiB INT4 量化多语种流式语音识别库</a></h3>
+<p class="item-meta">Hugging Face Trending · Score 457</p>
+<p>Telegram 开源轻量级语音识别引擎 TinyASR 及 75 语种量化权重。模型采用量化感知训练（QAT）导出并在运行期全程驻留 INT4 权重（内存占用约 46 MB），底层基于零依赖多线程 Rust 编写并针对 ARM i8mm、x86 AVX-512 VNNI 与 WebAssembly SIMD128 定制算子，在移动端与浏览器内实现流式加二次重打分的高吞吐端侧推理。</p>
+</article>
+<h2 id="section-14">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/yushui2022/Moltskin-Browser" rel="noreferrer">Moltskin-Browser：面向 AI 智能体的隔离指纹 Chromium 本地运行时</a></h3>
+<p class="item-meta">⭐+227 · GitHub 总日榜 · Python</p>
+<p>Moltskin-Browser 基于深度定制的 Chromium 内核构建开源反检测浏览器运行时，原生对接 MCP 协议与主流代码/通用智能体。系统提供底层硬件指纹隔离、独立会话配置文件与代理路由管理，解决自动化科研与网页交互智能体在复杂反爬站点执行长周期任务时的环境封禁与状态串扰问题。</p>
+</article>
+<h2 id="section-18">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://chunkofcoal.com/posts/gpu-json/" rel="noreferrer">JSON Huang：基于幺半群与并行前缀扫描的 GPU 原生 JSON 解析算法</a></h3>
+<p class="item-meta">Hacker News · 448 points</p>
+<p>针对传统 JSON 解析因上下文引号嵌套依赖而难以并行化的瓶颈，作者提出 JSON Huang 算法并使用自研 Rust GPU 迭代器库 <code>pleasant</code> 实现。该方案将字节流有限状态机（FSM）的状态转移建模为结合律幺半群映射，利用 GPU 高并发前缀扫描（Prefix Scan）一次性消除全局状态依赖，为高吞吐日志与训练语料预处理提供新路径。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/" rel="noreferrer">dav1d 1.6.0 Concorde：基于无锁任务栈重构的多核高扩展 AV1 解码调度器</a></h3>
+<p class="item-meta">Hacker News · 257 points</p>
+<p>VideoLAN 发布高性能 AV1 解码器 dav1d 1.6.0，核心重构了多线程帧/瓦片任务调度器。新内核移除帧级互斥锁并引入显式内存序控制的无锁任务栈（Lock-free Stack）与按需精准唤醒机制，在 64 线程高并发下将上下文切换降低 20 倍、1080p 解码吞吐提升约 40%，彻底消除超多核服务器上的锁竞争性能倒挂。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://eprint.iacr.org/2026/3595" rel="noreferrer">清华大学提出 37/38 步 SHA-512 首个实用级标准 IV 碰撞攻击</a></h3>
+<p class="item-meta">Hacker News · 544 points</p>
+<p>清华大学研究团队在 IACR ePrint 发表针对步数约减 SHA-512 哈希函数的密码分析进展。通过构造提前一步收敛的消息差分结构，结合基于布尔可满足性（SAT）的特征搜索与缓存分组窗口位图匹配算法，将 37 步与 38 步标准初始向量（IV）碰撞复杂度分别降至 2^(52.39) 与 2^(53.58) 次压缩并给出实证碰撞对，刷新 SHA-2 家族安全裕度评估边界。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout" rel="noreferrer">Epoch AI 拆解 Nvidia Rubin 算力爬坡、推理性价比边界与全球 EUV 产能瓶颈</a></li><li><a href="https://orlp.net/blog/spooky-false-sharing/" rel="noreferrer">Apple M5 Pro 跨 32 KiB 远距离伪共享定位与微架构缓存争用实测</a></li><li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF" rel="noreferrer">NVIDIA Dory2.0-4B：基于弹性潜空间循环（Elastic Latent Recurrence）的混合架构语言模型</a></li><li><a href="https://huggingface.co/TelegramMessenger/TinyASR" rel="noreferrer">Telegram TinyASR：面向全端侧的 ~35 MiB INT4 量化多语种流式语音识别库</a></li><li><a href="https://github.com/yushui2022/Moltskin-Browser" rel="noreferrer">Moltskin-Browser：面向 AI 智能体的隔离指纹 Chromium 本地运行时</a></li><li><a href="https://chunkofcoal.com/posts/gpu-json/" rel="noreferrer">JSON Huang：基于幺半群与并行前缀扫描的 GPU 原生 JSON 解析算法</a></li><li><a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/" rel="noreferrer">dav1d 1.6.0 Concorde：基于无锁任务栈重构的多核高扩展 AV1 解码调度器</a></li><li><a href="https://eprint.iacr.org/2026/3595" rel="noreferrer">清华大学提出 37/38 步 SHA-512 首个实用级标准 IV 碰撞攻击</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-28 · 150 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
