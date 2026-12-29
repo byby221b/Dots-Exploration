@@ -1,0 +1,184 @@
+{
+  "id": "dots-trending-2026-12-29",
+  "revision": 1,
+  "date": "2026-12-29",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[端到端训练 Scaling Laws 拟合：预训练、SFT 与可验证 RL 的联合算力分配](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUkiLhSaDHGfB6glEsgBkBMBf6lNqj-ni8m_7P8mSEFNPYarUXanaIXfEvCZbvAzZmHshdPHf8Tz0Ewt912KGcdYAlCQYJ95Ms_8hJEZFvdnD4u-aeEIqXpzmh-Fnv2xVUV2_9GaBTV5vdBZKn2qKc-9cbxCaUgP-0NQ==)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Malladi Lab · 2026-12-29"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对预训练与后训练分阶段独立定参导致总算力次优的问题，Malladi Lab 拟合了涵盖预训练、监督微调（SFT）与可验证奖励强化学习（RLVR）的端到端 Scaling Laws。为克服单样本成功率 E[p] 饱和与逐题对数损失发散，研究以验证集负对数期望单次通过率 -log E[p] 为核心指标。实验证实全链路依然遵循 Chinchilla 幂律指数 N^(*)(C) ∝ C^{b}，且端到端最优基座规模比纯预训练预测值小 2--3 倍（分配更多训练 Token 与 15%--23% 的 RL 算力），在 10^{21} FLOPs 下 pass@1 提升 6--8 个百分点。该规律要求任务具备确定性验证器，且弱小模型在早期 RL 阶段高达 90% 算力消耗于 Rollout 采样搜索。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[NVFP4 低比特量化实操与跨代 GPU 算子回退边界](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXS7wBV3iyitlfDEd9Fvs2nVWXMeeGyBu_s2_y6PrWUuWxLq45jM7v-cBZEFwFReCqvFii-IvegOgFn19o80_50OIercG6l0OUPWcFO5Bggji3c1JQiej2lIWY1_aK2w==)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Slancha Blog · 2026-12-29"
+    },
+    {
+      "type": "paragraph",
+      "text": "NVFP4 是 NVIDIA 推出的 4-bit 浮点量化格式，将权重与激活存储为 E2M1 4-bit 浮点数，配合每 16 元素块级 FP8（E4M3）缩放因子与张量级 FP32 缩放因子，显存占用较 FP16 降低约 3.5 倍。为保障任务精度，工程上需优先对容错率高的 MLP 与 MoE 专家层量化，保持注意力 QKV 投影与 MoE 路由器为高精度，并使用真实流量分布校准激活缩放因子。该格式的 W4A4 硬件加速仅在 Blackwell 架构（SM100/SM120）原生支持；在 Hopper 或 Ampere 上，vLLM 会回退至仅权重量化的 Marlin W4A16 算子且无激活加速，部分引擎在 SM120 上的 MoE FP4 算子仍存在兼容性边界。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM-Omni 首日支持 482B 多头潜在 MoE 音视频扩散模型 MAGI-2](https://vllm.ai/blog/2026-12-29-magi2-day0)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-29"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM-Omni 实现对 482B 参数音视频联合扩散 Transformer（MAGI-2）的首日推理支持。模型中间 36 层采用多头潜在混合专家（MHL MoE），每层 16 个路由头各自从 256 个专家中选 Top-8；系统结合 8 路 Ulysses 序列并行按路由头分片专家，在专家选择前后执行 All-to-All 通信以将单向负载压缩至每头 512 维向量。配合 FlashInfer 将路由专家从 BF16 量化至 NVFP4，8 卡 B300 峰值显存降低 84.01 GiB，适用于高分辨率多模态同步生成，依赖 Blackwell 原生 FP4 算子支撑。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM Ascend 硬件插件架构演进：零分支侵入实现 NPU 原生推理](https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-28"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Ascend 通过 Python `entry_points` 与树外插件机制将昇腾 NPU 运行时与上游调度核心解耦。架构利用算子、层与 KV-Cache 钩子原位注入 CANN 融合算子、FRACTAL_NZ 分形权重布局（支持 W8A8/W4A4）与 ACLGraph 静态图回放，并通过 `ModelRegistry` 在树外注册前沿稀疏注意力与异构 KV 拓扑实现首日模型支持。该方案消除了厂商维护滞后分支的工程债务，但严格依赖特定版本的 CANN、TorchNPU 与上游接口兼容性矩阵。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Netflix 生成式推荐系统中的 Semantic IDs 生产级实体绑定架构](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmm1QgYz_kgap4EUZ_s4v0XL0VtP7UBZbBQNTsZEMQBU7DJf25F85u98JREA0YXsk7oPHJuZOBVOY0s7JhaLwbBzFxAOhENlFftOfYLW53BivRTcq_6CNEpYx-2U1SJbNe8UjVzGwoWcWogJ2WujJtqESaLq4BpAySaExrZ27jcWTF3NFs)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Netflix ML Radar · 2026-12-29"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对大语言模型在生成式推荐中仅能输出软语义意图、难以稳定映射至受业务约束目录实体的痛点，Netflix 构建了 Semantic IDs（SIDs）离散绑定层。该机制将内容语义表征编码为结构化离散标识符，桥接序列词元预测与底层物料检索，兼顾冷启动新物料覆盖与并发延迟预算。该架构适用于百万级动态目录、多区域版权窗口与合规过滤并存的大规模工业排序与召回场景。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[面向 GPU 算子自动生成的七款 AI Agent 工具横评与验证准则](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFH4_MNiZeFL_eVTJwJW0z3PSot4VD8M0JBGkfPnjD78M7e_mUVnF7ttAfSmlj-SrLIw_cta07IqXudyM6yQJjsG1ikFLK_c_PguPU-0-gVQ9Juq4ZAEznoL5vMqsyI86p6h9AOJ-O9O_zj35Vhehig4dhlWvBfU2SQskuNcng=)"
+    },
+    {
+      "type": "paragraph",
+      "text": "RightNow AI · 2026-12-29"
+    },
+    {
+      "type": "paragraph",
+      "text": "本文对比了 AutoKernel、Kernel Forge、KernelAgent 及强化学习驱动的 CUDA Agent 等 GPU 算子生成智能体，剖析从单算子或完整 PyTorch 模型自动生成并计时验证 CUDA/Triton 内核的工作流。受限于算子耗时占比，单点提速往往难以转化为端到端收益，工程落地须先做真实请求性能剖析以锁定融合瓶颈，并从强基线对比、分布外数值精度、动态 Batch/序列长度泛化及回退开关四个维度建立验收防线。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[lusor-ai/lusor：大规模云端真机移动端 AI Agent 部署基础设施](https://github.com/lusor-ai/lusor)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+920 · GitHub 总日榜 · TypeScript"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lusor 提供面向移动端智能体的云端设备编排框架，支持在云端规模化部署与纳管真实 iPhone 与 Android 物理设备，供 AI Agent 执行跨应用交互与自动化任务。该方案解决了桌面浏览器沙箱无法覆盖原生移动生态的局限，其并发吞吐与操作延迟受限于真实移动硬件池规模与远端画面流传输带宽。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[ReFlex：基于语义效应幽灵日志的 Rust 分布式系统精化形式化验证](https://arxiv.org/abs/2612.17672)"
+    },
+    {
+      "type": "paragraph",
+      "text": "arXiv:2612.17672 · Lobsters"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对批处理、流水线与异步 I/O 破坏代码结构与抽象规约一一对应关系、导致传统状态机精化验证失效的问题，ReFlex 基于 Verus 构建了面向真实 Rust 分布式系统的验证框架。它引入规约级幽灵日志记录交错不完整的状态更新语义效应，并将全局证明义务分解为单步代码契约以支持 AI 辅助定理证明。在 6 个生产级系统验证中发现了 34 个未知缺陷，人工审计证明量仅占 0.5%--2.2%。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[OpenSSH 10.7 发布：应对 AI 自动化漏洞挖掘的高频发布策略与协议压缩弃用预警](https://www.openssh.org/releasenotes.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenSSH Release Notes · Hacker News"
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenSSH 发布 10.7 版本并披露安全维护策略转向：近期团队收到大量由 AI 模型辅助挖掘的安全报告，且多次出现同一漏洞被不同研究者借助 AI 独立重现的现象。鉴于攻击者同样具备自动化漏洞发现能力，OpenSSH 决定放弃按周期攒批发布，改为高频快速发布以缩短修复窗口；同时宣布因 SSH 协议层集成压缩存在难以根治的密码学侧信道隐患，后续版本将逐步默认禁用并移除内置压缩支持。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "端到端训练 Scaling Laws 拟合：预训练、SFT 与可验证 RL 的联合算力分配",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUkiLhSaDHGfB6glEsgBkBMBf6lNqj-ni8m_7P8mSEFNPYarUXanaIXfEvCZbvAzZmHshdPHf8Tz0Ewt912KGcdYAlCQYJ95Ms_8hJEZFvdnD4u-aeEIqXpzmh-Fnv2xVUV2_9GaBTV5vdBZKn2qKc-9cbxCaUgP-0NQ=="
+    },
+    {
+      "title": "NVFP4 低比特量化实操与跨代 GPU 算子回退边界",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXS7wBV3iyitlfDEd9Fvs2nVWXMeeGyBu_s2_y6PrWUuWxLq45jM7v-cBZEFwFReCqvFii-IvegOgFn19o80_50OIercG6l0OUPWcFO5Bggji3c1JQiej2lIWY1_aK2w=="
+    },
+    {
+      "title": "vLLM-Omni 首日支持 482B 多头潜在 MoE 音视频扩散模型 MAGI-2",
+      "url": "https://vllm.ai/blog/2026-12-29-magi2-day0"
+    },
+    {
+      "title": "vLLM Ascend 硬件插件架构演进：零分支侵入实现 NPU 原生推理",
+      "url": "https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin"
+    },
+    {
+      "title": "Netflix 生成式推荐系统中的 Semantic IDs 生产级实体绑定架构",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmm1QgYz_kgap4EUZ_s4v0XL0VtP7UBZbBQNTsZEMQBU7DJf25F85u98JREA0YXsk7oPHJuZOBVOY0s7JhaLwbBzFxAOhENlFftOfYLW53BivRTcq_6CNEpYx-2U1SJbNe8UjVzGwoWcWogJ2WujJtqESaLq4BpAySaExrZ27jcWTF3NFs"
+    },
+    {
+      "title": "面向 GPU 算子自动生成的七款 AI Agent 工具横评与验证准则",
+      "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFH4_MNiZeFL_eVTJwJW0z3PSot4VD8M0JBGkfPnjD78M7e_mUVnF7ttAfSmlj-SrLIw_cta07IqXudyM6yQJjsG1ikFLK_c_PguPU-0-gVQ9Juq4ZAEznoL5vMqsyI86p6h9AOJ-O9O_zj35Vhehig4dhlWvBfU2SQskuNcng="
+    },
+    {
+      "title": "lusor-ai/lusor：大规模云端真机移动端 AI Agent 部署基础设施",
+      "url": "https://github.com/lusor-ai/lusor"
+    },
+    {
+      "title": "ReFlex：基于语义效应幽灵日志的 Rust 分布式系统精化形式化验证",
+      "url": "https://arxiv.org/abs/2612.17672"
+    },
+    {
+      "title": "OpenSSH 10.7 发布：应对 AI 自动化漏洞挖掘的高频发布策略与协议压缩弃用预警",
+      "url": "https://www.openssh.org/releasenotes.html"
+    }
+  ],
+  "public_reviewed": true
+}

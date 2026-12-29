@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-29">2026-12-29</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-20">🔧 开源新锐</a></li><li><a href="#section-24">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUkiLhSaDHGfB6glEsgBkBMBf6lNqj-ni8m_7P8mSEFNPYarUXanaIXfEvCZbvAzZmHshdPHf8Tz0Ewt912KGcdYAlCQYJ95Ms_8hJEZFvdnD4u-aeEIqXpzmh-Fnv2xVUV2_9GaBTV5vdBZKn2qKc-9cbxCaUgP-0NQ==" rel="noreferrer">端到端训练 Scaling Laws 拟合：预训练、SFT 与可验证 RL 的联合算力分配</a></h3>
+<p class="item-meta">Malladi Lab · 2026-12-29</p>
+<p>针对预训练与后训练分阶段独立定参导致总算力次优的问题，Malladi Lab 拟合了涵盖预训练、监督微调（SFT）与可验证奖励强化学习（RLVR）的端到端 Scaling Laws。为克服单样本成功率 E[p] 饱和与逐题对数损失发散，研究以验证集负对数期望单次通过率 -log E[p] 为核心指标。实验证实全链路依然遵循 Chinchilla 幂律指数 N^(*)(C) ∝ C<sup>b</sup>，且端到端最优基座规模比纯预训练预测值小 2--3 倍（分配更多训练 Token 与 15%--23% 的 RL 算力），在 10<sup>21</sup> FLOPs 下 pass@1 提升 6--8 个百分点。该规律要求任务具备确定性验证器，且弱小模型在早期 RL 阶段高达 90% 算力消耗于 Rollout 采样搜索。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXS7wBV3iyitlfDEd9Fvs2nVWXMeeGyBu_s2_y6PrWUuWxLq45jM7v-cBZEFwFReCqvFii-IvegOgFn19o80_50OIercG6l0OUPWcFO5Bggji3c1JQiej2lIWY1_aK2w==" rel="noreferrer">NVFP4 低比特量化实操与跨代 GPU 算子回退边界</a></h3>
+<p class="item-meta">Slancha Blog · 2026-12-29</p>
+<p>NVFP4 是 NVIDIA 推出的 4-bit 浮点量化格式，将权重与激活存储为 E2M1 4-bit 浮点数，配合每 16 元素块级 FP8（E4M3）缩放因子与张量级 FP32 缩放因子，显存占用较 FP16 降低约 3.5 倍。为保障任务精度，工程上需优先对容错率高的 MLP 与 MoE 专家层量化，保持注意力 QKV 投影与 MoE 路由器为高精度，并使用真实流量分布校准激活缩放因子。该格式的 W4A4 硬件加速仅在 Blackwell 架构（SM100/SM120）原生支持；在 Hopper 或 Ampere 上，vLLM 会回退至仅权重量化的 Marlin W4A16 算子且无激活加速，部分引擎在 SM120 上的 MoE FP4 算子仍存在兼容性边界。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-29-magi2-day0" rel="noreferrer">vLLM-Omni 首日支持 482B 多头潜在 MoE 音视频扩散模型 MAGI-2</a></h3>
+<p class="item-meta">vLLM Blog · 2026-12-29</p>
+<p>vLLM-Omni 实现对 482B 参数音视频联合扩散 Transformer（MAGI-2）的首日推理支持。模型中间 36 层采用多头潜在混合专家（MHL MoE），每层 16 个路由头各自从 256 个专家中选 Top-8；系统结合 8 路 Ulysses 序列并行按路由头分片专家，在专家选择前后执行 All-to-All 通信以将单向负载压缩至每头 512 维向量。配合 FlashInfer 将路由专家从 BF16 量化至 NVFP4，8 卡 B300 峰值显存降低 84.01 GiB，适用于高分辨率多模态同步生成，依赖 Blackwell 原生 FP4 算子支撑。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin" rel="noreferrer">vLLM Ascend 硬件插件架构演进：零分支侵入实现 NPU 原生推理</a></h3>
+<p class="item-meta">vLLM Blog · 2026-12-28</p>
+<p>vLLM Ascend 通过 Python <code>entry_points</code> 与树外插件机制将昇腾 NPU 运行时与上游调度核心解耦。架构利用算子、层与 KV-Cache 钩子原位注入 CANN 融合算子、FRACTAL_NZ 分形权重布局（支持 W8A8/W4A4）与 ACLGraph 静态图回放，并通过 <code>ModelRegistry</code> 在树外注册前沿稀疏注意力与异构 KV 拓扑实现首日模型支持。该方案消除了厂商维护滞后分支的工程债务，但严格依赖特定版本的 CANN、TorchNPU 与上游接口兼容性矩阵。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmm1QgYz_kgap4EUZ_s4v0XL0VtP7UBZbBQNTsZEMQBU7DJf25F85u98JREA0YXsk7oPHJuZOBVOY0s7JhaLwbBzFxAOhENlFftOfYLW53BivRTcq_6CNEpYx-2U1SJbNe8UjVzGwoWcWogJ2WujJtqESaLq4BpAySaExrZ27jcWTF3NFs" rel="noreferrer">Netflix 生成式推荐系统中的 Semantic IDs 生产级实体绑定架构</a></h3>
+<p class="item-meta">Netflix ML Radar · 2026-12-29</p>
+<p>针对大语言模型在生成式推荐中仅能输出软语义意图、难以稳定映射至受业务约束目录实体的痛点，Netflix 构建了 Semantic IDs（SIDs）离散绑定层。该机制将内容语义表征编码为结构化离散标识符，桥接序列词元预测与底层物料检索，兼顾冷启动新物料覆盖与并发延迟预算。该架构适用于百万级动态目录、多区域版权窗口与合规过滤并存的大规模工业排序与召回场景。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFH4_MNiZeFL_eVTJwJW0z3PSot4VD8M0JBGkfPnjD78M7e_mUVnF7ttAfSmlj-SrLIw_cta07IqXudyM6yQJjsG1ikFLK_c_PguPU-0-gVQ9Juq4ZAEznoL5vMqsyI86p6h9AOJ-O9O_zj35Vhehig4dhlWvBfU2SQskuNcng=" rel="noreferrer">面向 GPU 算子自动生成的七款 AI Agent 工具横评与验证准则</a></h3>
+<p class="item-meta">RightNow AI · 2026-12-29</p>
+<p>本文对比了 AutoKernel、Kernel Forge、KernelAgent 及强化学习驱动的 CUDA Agent 等 GPU 算子生成智能体，剖析从单算子或完整 PyTorch 模型自动生成并计时验证 CUDA/Triton 内核的工作流。受限于算子耗时占比，单点提速往往难以转化为端到端收益，工程落地须先做真实请求性能剖析以锁定融合瓶颈，并从强基线对比、分布外数值精度、动态 Batch/序列长度泛化及回退开关四个维度建立验收防线。</p>
+</article>
+<h2 id="section-20">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/lusor-ai/lusor" rel="noreferrer">lusor-ai/lusor：大规模云端真机移动端 AI Agent 部署基础设施</a></h3>
+<p class="item-meta">⭐+920 · GitHub 总日榜 · TypeScript</p>
+<p>Lusor 提供面向移动端智能体的云端设备编排框架，支持在云端规模化部署与纳管真实 iPhone 与 Android 物理设备，供 AI Agent 执行跨应用交互与自动化任务。该方案解决了桌面浏览器沙箱无法覆盖原生移动生态的局限，其并发吞吐与操作延迟受限于真实移动硬件池规模与远端画面流传输带宽。</p>
+</article>
+<h2 id="section-24">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://arxiv.org/abs/2612.17672" rel="noreferrer">ReFlex：基于语义效应幽灵日志的 Rust 分布式系统精化形式化验证</a></h3>
+<p class="item-meta">arXiv:2612.17672 · Lobsters</p>
+<p>针对批处理、流水线与异步 I/O 破坏代码结构与抽象规约一一对应关系、导致传统状态机精化验证失效的问题，ReFlex 基于 Verus 构建了面向真实 Rust 分布式系统的验证框架。它引入规约级幽灵日志记录交错不完整的状态更新语义效应，并将全局证明义务分解为单步代码契约以支持 AI 辅助定理证明。在 6 个生产级系统验证中发现了 34 个未知缺陷，人工审计证明量仅占 0.5%--2.2%。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.openssh.org/releasenotes.html" rel="noreferrer">OpenSSH 10.7 发布：应对 AI 自动化漏洞挖掘的高频发布策略与协议压缩弃用预警</a></h3>
+<p class="item-meta">OpenSSH Release Notes · Hacker News</p>
+<p>OpenSSH 发布 10.7 版本并披露安全维护策略转向：近期团队收到大量由 AI 模型辅助挖掘的安全报告，且多次出现同一漏洞被不同研究者借助 AI 独立重现的现象。鉴于攻击者同样具备自动化漏洞发现能力，OpenSSH 决定放弃按周期攒批发布，改为高频快速发布以缩短修复窗口；同时宣布因 SSH 协议层集成压缩存在难以根治的密码学侧信道隐患，后续版本将逐步默认禁用并移除内置压缩支持。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFUkiLhSaDHGfB6glEsgBkBMBf6lNqj-ni8m_7P8mSEFNPYarUXanaIXfEvCZbvAzZmHshdPHf8Tz0Ewt912KGcdYAlCQYJ95Ms_8hJEZFvdnD4u-aeEIqXpzmh-Fnv2xVUV2_9GaBTV5vdBZKn2qKc-9cbxCaUgP-0NQ==" rel="noreferrer">端到端训练 Scaling Laws 拟合：预训练、SFT 与可验证 RL 的联合算力分配</a></li><li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXS7wBV3iyitlfDEd9Fvs2nVWXMeeGyBu_s2_y6PrWUuWxLq45jM7v-cBZEFwFReCqvFii-IvegOgFn19o80_50OIercG6l0OUPWcFO5Bggji3c1JQiej2lIWY1_aK2w==" rel="noreferrer">NVFP4 低比特量化实操与跨代 GPU 算子回退边界</a></li><li><a href="https://vllm.ai/blog/2026-12-29-magi2-day0" rel="noreferrer">vLLM-Omni 首日支持 482B 多头潜在 MoE 音视频扩散模型 MAGI-2</a></li><li><a href="https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin" rel="noreferrer">vLLM Ascend 硬件插件架构演进：零分支侵入实现 NPU 原生推理</a></li><li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmm1QgYz_kgap4EUZ_s4v0XL0VtP7UBZbBQNTsZEMQBU7DJf25F85u98JREA0YXsk7oPHJuZOBVOY0s7JhaLwbBzFxAOhENlFftOfYLW53BivRTcq_6CNEpYx-2U1SJbNe8UjVzGwoWcWogJ2WujJtqESaLq4BpAySaExrZ27jcWTF3NFs" rel="noreferrer">Netflix 生成式推荐系统中的 Semantic IDs 生产级实体绑定架构</a></li><li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFH4_MNiZeFL_eVTJwJW0z3PSot4VD8M0JBGkfPnjD78M7e_mUVnF7ttAfSmlj-SrLIw_cta07IqXudyM6yQJjsG1ikFLK_c_PguPU-0-gVQ9Juq4ZAEznoL5vMqsyI86p6h9AOJ-O9O_zj35Vhehig4dhlWvBfU2SQskuNcng=" rel="noreferrer">面向 GPU 算子自动生成的七款 AI Agent 工具横评与验证准则</a></li><li><a href="https://github.com/lusor-ai/lusor" rel="noreferrer">lusor-ai/lusor：大规模云端真机移动端 AI Agent 部署基础设施</a></li><li><a href="https://arxiv.org/abs/2612.17672" rel="noreferrer">ReFlex：基于语义效应幽灵日志的 Rust 分布式系统精化形式化验证</a></li><li><a href="https://www.openssh.org/releasenotes.html" rel="noreferrer">OpenSSH 10.7 发布：应对 AI 自动化漏洞挖掘的高频发布策略与协议压缩弃用预警</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-29 · 151 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
