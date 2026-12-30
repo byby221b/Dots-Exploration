@@ -1,6 +1,19 @@
 {
   "articles": [
     {
+      "channel": "exploration",
+      "date": "2026-12-30",
+      "disclosures": 2,
+      "id": "interdisciplinary-transfer-2026-12-30",
+      "images": [
+        "assets/interdisciplinary-transfer-2026-12-30/wyner_ziv_rate_distortion_curves.png",
+        "assets/interdisciplinary-transfer-2026-12-30/nested_lattice_coset_quantization.png"
+      ],
+      "revision": 1,
+      "series": "跨学科偷师",
+      "trending_items": 0
+    },
+    {
       "channel": "trending",
       "date": "2026-12-30",
       "disclosures": 0,
@@ -1659,13 +1672,13 @@
       "trending_items": 15
     }
   ],
-  "articles_count": 152,
+  "articles_count": 153,
   "channels": {
-    "exploration": 64,
+    "exploration": 65,
     "trending": 88
   },
   "end": "2026-12-30",
-  "images_count": 111,
+  "images_count": 113,
   "start": "2026-10-01",
   "trending_items": 885
 }

@@ -1,0 +1,254 @@
+{
+  "id": "interdisciplinary-transfer-2026-12-30",
+  "revision": 1,
+  "date": "2026-12-30",
+  "channel": "exploration",
+  "series": "跨学科偷师",
+  "title": "Wyner-Ziv 解码端边信息编码：超长行为序列的训推解耦陪集压缩",
+  "summary": "本文从分布式有损信源编码的 Wyner-Ziv 率失真定理出发，完整推导联合高斯信源在单侧解码端边信息条件下的零码率损耗界与陪集划分机制。通过建立信息论变量与点击率（CTR）精排超长行为序列建模的结构同构映射，进一步给出基于嵌套晶格陪集量化的离线压缩与在线候选感知解码架构，并统一界定工程落地的三条物理失效边界。",
+  "topics": [
+    "分布式有损信源编码",
+    "Wyner-Ziv率失真定理",
+    "训推解耦与在线低延迟推理",
+    "超长序列检索压缩",
+    "嵌套晶格陪集量化",
+    "CTR精排目标注意力"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "源学科问题与核心定理",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "经典有损信源编码假设编码端与解码端处于信息对称状态，而分布式信源编码研究空间隔离节点的独立压缩极限。Wyner 与 Ziv（1976，IEEE Transactions on Information Theory）首次界定了单侧解码端边信息（Side Information at the Decoder）问题：给定独立同分布联合概率分布 P~{XY}，编码端仅观测主信源随机向量 X ∈ ℝ^{d} 并输出有限比特索引，解码端同时接收该索引与相关边信息向量 Y ∈ ℝ^{d}，在失真函数 d(X, X̂) 约束下输出重构估计值 X̂。"
+    },
+    {
+      "type": "paragraph",
+      "text": "由于物理链路或时序异步隔离，编码端无法观测 Y，仅能基于 X 构造量化辅助随机变量 U，从而形成马尔可夫链 Y - X - U。为了逼近双端全知条件率失真下界 R_(X|Y)(D)，编码端先利用高密度码本覆盖信源空间，再调用 Slepian-Wolf 随机分桶（Binning）机制将几何距离足够远的码字折叠进同一陪集（Coset），交由解码端利用边信息 Y 的条件分布消除桶内歧义。"
+    },
+    {
+      "type": "paragraph",
+      "text": "在平稳无记忆信源与有界单符号失真条件下，满足期望失真 𝔼[d(X, X̂)] ≤ D 所需的最小渐近比特率由 Wyner-Ziv 率失真函数唯一给出："
+    },
+    {
+      "type": "paragraph",
+      "text": "R~{WZ}(D) = inf_(p(u|x), g(u,y)) [I(X; U) - I(Y; U)] = inf_(p(u|x), g(u,y)) I(X; U ∣ Y)"
+    },
+    {
+      "type": "paragraph",
+      "text": "上式中下确界遍历所有满足马尔可夫链 Y - X - U 的条件分布 p(u|x) 以及满足 𝔼[d(X, g(U, Y))] ≤ D 的解码映射 g(u, y)。第一项 I(X; U) 度量细粒度矢量量化码本的对数规模，第二项 -I(Y; U) 度量陪集分桶直接抵消的冗余传输码率。"
+    },
+    {
+      "type": "paragraph",
+      "text": "当信源退化为联合高斯分布且采用欧氏均方误差（Mean Squared Error, MSE）d(X, X̂) = 𝔼[‖X - X̂‖^{2}] 时，Wyner 与 Ziv 证明了零码率损耗（Zero Rate Loss）推论。设零均值高斯主信源 X ∼ N(0, σ~{X}^{2})，解码端边信息满足加性高斯信道关系 Y = X + N，其中独立高斯噪声 N ∼ N(0, σ~{N}^{2}) 且 X ⊥ N，则在有效失真区间 0 < D ≤ σ_(X|Y)^{2} 内，单侧边信息码率严格收敛至双端联合条件界："
+    },
+    {
+      "type": "paragraph",
+      "text": "R~{WZ}(D) = R_(X|Y)(D) = 1 / 2 log~{2} ( σ_(X|Y)^{2} / D ), σ_(X|Y)^{2} = (σ~{X}^{2} · σ~{N}^{2}) / (σ~{X}^{2} + σ~{N}^{2})"
+    },
+    {
+      "type": "paragraph",
+      "text": "以下通过五步闭式手算算例，定量核验无边信息盲压缩码率 R~{X}(D) 与 Wyner-Ziv 编码码率 R~{WZ}(D) 之间的信息论闭合关系："
+    },
+    {
+      "type": "list",
+      "items": [
+        "步骤 1（计算后验最小均方误差方差）：设定主信源方差 σ~{X}^{2} = 4.0，加性信道噪声方差 σ~{N}^{2} = 4/3 ≈ 1.333333。解码端观测到边信息 Y 后，主信源 X 的最小均方误差（Minimum Mean Squared Error, MMSE）条件方差为 σ_(X|Y)^{2} = (4.0 · 1.333333) / (4.0 + 1.333333) = 5.333333 / 5.333333 = 1.000000。",
+        "步骤 2（设定目标重构失真阈值）：给定系统允许的最大均方误差失真上限 D = 0.25，该工作点严格满足高斯有损压缩非退化边界条件 0 < D ≤ σ_(X|Y)^{2}（即 0.25 ≤ 1.000000）。",
+        "步骤 3（计算无边信息盲压缩码率）：编码端与解码端均忽略边信息 Y 并直接对信源 X 执行静态矢量量化时，经典 Shannon 率失真理论给出的最小码率为 R~{X}(D) = 0.5 log~{2}(σ~{X}^{2} / D) = 0.5 log~{2}(4.0 / 0.25) = 0.5 log~{2}(16) = 2.0000 bits/sample。",
+        "步骤 4（计算 Wyner-Ziv 陪集编码码率）：依据高斯均方误差下的零码率损耗定理，仅解码端接入边信息 Y 时的理论极限码率为 R~{WZ}(D) = R_(X|Y)(D) = 0.5 log~{2}(σ_(X|Y)^{2} / D) = 0.5 log~{2}(1.0 / 0.25) = 0.5 log~{2}(4) = 1.0000 bit/sample。",
+        "步骤 5（边信息增益与互信息闭环验证）：解码端实时引入 Y 带来的存储与传输节省量为 Δ R = R~{X}(D) - R~{WZ}(D) = 2.0000 - 1.0000 = 1.0000 bit/sample，该差值恒等于双端互信息 I(X; Y) = 0.5 log~{2}(σ~{X}^{2} / σ_(X|Y)^{2}) = 0.5 log~{2}(4.0 / 1.0) = 1.0000 bit。"
+      ],
+      "ordered": true
+    },
+    {
+      "type": "image",
+      "src": "assets/interdisciplinary-transfer-2026-12-30/wyner_ziv_rate_distortion_curves.png",
+      "alt": "展示均方误差失真 D 从 0.0625 变化到 1.0 时，盲压缩码率曲线 R_X(D) 与解码端边信息码率曲线 R_WZ(D) 保持恒定 1.0 bit 垂直互信息间距的对比图",
+      "caption": "参数设定：主信源方差 σ_X² = 4.0，条件方差 σ_{X|Y}² = 1.0。在目标失真工作点 D = 0.25 处，盲压缩需 2.0000 bits/sample，而引入在线候选物料边信息后的 Wyner-Ziv 陪集编码仅需 1.0000 bit/sample，码率削减量恒等于互信息 I(X; Y) = 1.0000 bit。"
+    },
+    {
+      "type": "details",
+      "summary": "推导展开：高斯测试信道参数构造与最优线性解码权重核验",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "构造正向加性高斯测试信道 U = X + Z，其中量化噪声 Z ∼ N(0, σ~{Z}^{2}) 独立于 (X, Y)，显然满足马尔可夫链 Y - X - U。给定边信息 Y 后，X 的后验精度为 σ_(X|Y)^{-2} = 1.0，叠加独立观测 U 后的联合后验方差为 σ_(X|U,Y)^{2} = (σ_(X|Y)^{-2} + σ~{Z}^{-2})^{-1}。"
+        },
+        {
+          "type": "paragraph",
+          "text": "令联合后验方差等于目标失真 D = 0.25，可解得测试信道噪声方差 σ~{Z}^{2} = D σ_(X|Y)^{2} / (σ_(X|Y)^{2} - D) = (0.25 · 1.0) / (1.0 - 0.25) = 1/3。将其代入条件互信息公式可得 I(X; U ∣ Y) = 0.5 log~{2}((σ_(X|Y)^{2} + σ~{Z}^{2}) / σ~{Z}^{2}) = 0.5 log~{2}((4/3) / (1/3)) = 1.0000 bit，解码端最优线性重构算子为 X̂(U, Y) = 0.75 U + 0.1875 Y。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "结构同构映射表",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "在工业级展示广告与推荐系统的点击率（Click-Through Rate, CTR）精排链路中，用户终身历史行为序列（长度达 10^{4} ∼ 10^{5}）在离线流式特征管线中异步落盘，而候选广告物料（Target Item）仅在在线请求到达后的毫秒级窗口内可见。这一“离线盲编码落盘、在线结合候选物料定向激活”的训推解耦拓扑，与 Wyner-Ziv 分布式有损编码系统具有严格的数学同构性。"
+    },
+    {
+      "type": "paragraph",
+      "text": "下表将源学科的随机变量、嵌套晶格算子、信道带宽约束与信息守恒定律，同超长序列精排系统一一对齐。表中涉及的残差量化变分自编码器（Residual-Quantized Variational AutoEncoder, RQ-VAE，通过多级残差码本将稠密向量映射为离散语义 ID 序列）与乘积量化（Product Quantization, PQ，将高维特征正交切分为低维子空间分别聚类索引）均为工业序列离散化的基础组件："
+    },
+    {
+      "type": "table",
+      "headers": [
+        "结构维度",
+        "源学科（Wyner-Ziv 分布式有损编码）",
+        "目标系统（超长行为序列训推解耦精排）",
+        "数学符号与守恒关系"
+      ],
+      "rows": [
+        [
+          "待压缩主信源",
+          "编码端独立观测的连续高维随机信源向量",
+          "用户离线异步落盘的万级历史行为 Embedding 序列（离线 Token 流）",
+          "X \\in \\mathbb{R}^d,\\; X \\sim \\mathcal{N}(0, \\sigma_X^2 I)"
+        ],
+        [
+          "解码端单侧边信息",
+          "仅在解码端可观测的统计相关伴随随机信号",
+          "在线精排实时到达的候选广告物料（Target Item）及上下文表征",
+          "Y \\in \\mathbb{R}^d,\\; I(X; Y) > 0"
+        ],
+        [
+          "异步物理隔离约束",
+          "编码端受空间隔离限制无法提前获取边信息",
+          "离线行为特征预计算早于在线召回，编码算子对候选物料不可见",
+          "马尔可夫链 Y - X - U"
+        ],
+        [
+          "紧凑中间表征",
+          "细晶格量化点对粗子晶格取模生成的伴随式陪集索引",
+          "离线基于嵌套晶格、RQ-VAE 或 PQ 分桶产出的紧凑陪集 Token",
+          "U = Q_{\\Lambda_1}(X) \\bmod \\Lambda_2"
+        ],
+        [
+          "传输信道与带宽预算",
+          "受限通信链路允许的单符号平均比特传输上限",
+          "在线精排 30ms 服务等级协议（SLA）下的远程过程调用（RPC）与显存带宽",
+          "码率预算 R \\ge R_{WZ}(D)"
+        ],
+        [
+          "解码端重构算子",
+          "融合陪集编号与边信息的条件最小均方误差估计器",
+          "在线精确检索单元以候选物料为锚点的陪集重定域与目标注意力聚合",
+          "\\hat{X}(U, Y) = \\mathbb{E}[X \\mid U, Y]"
+        ],
+        [
+          "重构失真度量",
+          "原始信源向量与解码重构向量之间的欧氏均方误差",
+          "压缩重构注意力表征与全量 Softmax 目标注意力输出之间的逼近误差",
+          "d(X, \\hat{X}) = \\mathbb{E}[\\|X - \\hat{X}\\|^2] \\le D"
+        ],
+        [
+          "无边信息盲压缩界",
+          "忽略边信息直接压缩主信源的 Shannon 率失真极限",
+          "候选无关（Target-agnostic）静态池化或朴素矢量量化所需的最小位宽",
+          "R_X(D) = 0.5 \\log_2(\\sigma_X^2 / D)"
+        ],
+        [
+          "零损耗信息守恒律",
+          "联合高斯均方误差下边信息带来的恒定码率削减量",
+          "候选物料相关性先验直接抵消的离线特征存储与在线 I/O 比特开销",
+          "\\Delta R = R_X(D) - R_{WZ}(D) = I(X; Y)"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "模型嫁接落点与失效前提",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "审视现有工业级超长序列建模架构，阿里 SIM（Search-based User Interest Modeling，Pi et al.，CIKM 2020）以用户终身行为序列与候选物料为输入，将推理拆分为两阶段级联管线：第一阶段通用检索单元（General Search Unit, GSU）利用类目倒排或内积索引粗筛出百级相关行为子序列，第二阶段精确检索单元（Exact Search Unit, ESU）在子序列上执行目标注意力（Target Attention）输出精排兴趣向量。"
+    },
+    {
+      "type": "paragraph",
+      "text": "为消除两阶段离线索引与在线参数更新不同步的偏差，美团 SDIM（Sampling-based Deep Interest Modeling，Cao et al.，CIKM 2022）对历史序列与候选物料同步计算多轮局部敏感哈希（Locality-Sensitive Hashing, LSH）签名，直接通过哈希碰撞采样近似目标注意力权重。阿里 ETA（End-to-end Target Attention，Chen et al.，DLP-KDD 2022）进一步利用 SimHash 将稠密 Embedding 映射为二进制比特串，在线通过汉明距离位运算筛选 Top-K 历史 Token 送入注意力层完成端到端训练。"
+    },
+    {
+      "type": "paragraph",
+      "text": "从 Wyner-Ziv 率失真视角剖析上述方案可以发现明显的信息论次优性：若离线端采用候选无关的静态聚类或朴素 PQ 压缩全量历史序列，码率被迫退化至盲压缩上界 R~{X}(D)；反之，若将宽比特 SimHash 签名或原始 FP16 序列全量拉取至精排节点做在线扫描，万级序列跨节点 RPC 传输与高带宽显存（HBM）访存仍会迅速击穿在线延迟红线。"
+    },
+    {
+      "type": "paragraph",
+      "text": "为此，我们将嵌套晶格陪集量化（Nested Lattice Quantization with Target-aware Coset Decoding）直接嫁接至训推解耦长序列精排架构。在 d 维表征空间构造满足嵌套包含关系的细晶格 Λ~{1} 与粗子晶格 Λ~{2} ⊂ Λ~{1}，其中细晶格基本沃罗诺伊胞腔（Voronoi Cell）二阶矩严格对齐目标注意力允许的重构失真阈值 D，商群阶数 |Λ~{1} / Λ~{2}| = 2^(d R~{WZ}) 决定单个行为 Token 的离线落盘位宽。"
+    },
+    {
+      "type": "paragraph",
+      "text": "在离线流式特征工程阶段，编码器对用户第 t 条历史行为表征 X~{t} 先执行细晶格最近邻量化 Q_(Λ~{1})(X~{t})，随后对粗子晶格 Λ~{2} 执行模运算提取伴随式陪集索引（Syndrome Coset Index）："
+    },
+    {
+      "type": "paragraph",
+      "text": "U~{t} = Q_(Λ~{1})(X~{t}) bmod Λ~{2}"
+    },
+    {
+      "type": "paragraph",
+      "text": "离线特征存储与在线请求仅需传输紧凑陪集编号 U~{t}（单维位宽可压降至 1 ∼ 2 bits，总体积缩减至原始 FP16 表征的 3% ∼ 5%）。在线精排接收到候选广告表征 Y 后，ESU 算子先计算候选物料条件线性预测锚点 X̂~{lin}(Y) = Σ~{XY} Σ~{YY}^{-1} Y，再于陪集平移格 Λ~{2} + U~{t} 内执行单步最近邻重定域解码并送入目标注意力交互："
+    },
+    {
+      "type": "paragraph",
+      "text": "X̂~{t}(U~{t}, Y) = argmin_(c ∈ Λ~{2} + U~{t}) ‖ c - X̂~{lin}(Y) ‖^{2} = U~{t} + Q_(Λ~{2})( X̂~{lin}(Y) - U~{t} )"
+    },
+    {
+      "type": "paragraph",
+      "text": "该嫁接架构成立依赖于信源统计结构与信道平稳性假设，在工业排序全链路落地时必须严格监控并防范以下三条物理失效前提："
+    },
+    {
+      "type": "list",
+      "items": [
+        "Embedding 秩坍缩与各向异性破坏联合高斯先验：当隐式反馈稀疏性或对比损失引发表示空间锥角坍缩（Representation Collapse）时，历史行为与候选物料表征严重偏离各向同性联合高斯分布，导致 Wyner-Ziv 零码率损耗恒等式失效并产生码率惩罚 R~{WZ}(D) > R_(X|Y)(D)；离线进入嵌套晶格量化器前，必须串联正交随机 Hadamard 旋转与协方差白化层（Whitening）以恢复各维度方差均衡与近似高斯边缘分布。",
+        "冷启动长尾候选物料引发边信息互信息坍塌：对于刚入库缺乏历史交互样本的冷启动广告或跨生态探索物料，其在线表征 Y 与用户历史序列 X 的经验互信息急剧衰减至 I(X; Y) ≈ 0，条件不确定性膨胀至 σ_(X|Y)^{2} → σ~{X}^{2}；此时若继续使用紧凑粗晶格间距 Λ~{2}，解码端将发生严重的陪集混叠跳变（Coset Aliasing），线上必须配置基于候选物料累计曝光频次的门控开关，对低置信物料自动切换至粗粒度类目统计特征通道。",
+        "分钟级短突发实时行为违背平稳无记忆分布假设：大促秒杀或即时搜索意图切换产生的最近数十条实时点击具有强局部自相关性与分布漂移，若强行套用基于天级静态协方差矩阵 Σ~{XY} 标定的离线陪集参数，将引发显著的相位滞后失真；生产系统需部署双通道混合架构，仅对远期万级归档序列执行 Wyner-Ziv 陪集压缩，同时保留容量为 50 ∼ 100 的未压缩 FP16 实时先进先出（FIFO）直通队列直接参与目标注意力计算。"
+      ],
+      "ordered": true
+    },
+    {
+      "type": "image",
+      "src": "assets/interdisciplinary-transfer-2026-12-30/nested_lattice_coset_quantization.png",
+      "alt": "汇总离线嵌套晶格构造、伴随式陪集取模落盘与在线候选物料条件重定域解码三阶段数学公式的图卡",
+      "caption": "通过细晶格 Λ_1 控制注意力表征重构精度 D，利用粗子晶格 Λ_2 划分等价陪集折叠离线存储体积，并在在线精排阶段借助候选物料条件预测锚点消除同桶混叠。"
+    },
+    {
+      "type": "details",
+      "summary": "最小消融实验（MVP Ablation）设计：陪集混叠率与精排 AUC 闭环验证协议",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在公开长序列基准或工业离线日志上固定历史序列长度 L = 10000、特征维度 d = 64，对比三组同等通信预算（每维 1.0 bit，即单 Token 仅传 8 Bytes）的方案：（A）候选无关离线 OPQ（Optimized Product Quantization）盲量化基准；（B）ETA 64-bit SimHash 汉明过滤基准；（C）带正交白化预处理的二维 A~{2} / 八维 E~{8} 嵌套晶格陪集量化与候选感知解码方案。"
+        },
+        {
+          "type": "paragraph",
+          "text": "核心观测指标包含三项：（1）陪集解码混叠率 P~{alias} = Pr(Q_(Λ~{2})(X̂~{lin}(Y) - Q_(Λ~{1})(X)) ≠ 0)，要求在高热物料子集上低于 1.5%；（2）相对全量 FP16 Softmax Target Attention 输出的归一化均方重构误差（NMSE）；（3）精排测试集 AUC 与单次百候选批次 P99 推理延迟，以此可证伪地剥离出解码端边信息增益 Δ R = I(X; Y) 贡献的真实排序收益。"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wyner, A. D., & Ziv, J. (1976). The rate-distortion function for source coding with side information at the decoder. IEEE Transactions on Information Theory, 22(1), 1-10.",
+      "url": "https://doi.org/10.1109/TIT.1976.1055508"
+    },
+    {
+      "title": "Pi, Q., Zhou, G., Zhang, Y., Wang, Z., Ren, L., Fan, Y., Zhu, X., & Gai, K. (2020). Search-based User Interest Modeling with Lifelong Sequential Behavior Data for Click-Through Rate Prediction (SIM). CIKM 2020, 2685-2692.",
+      "url": "https://doi.org/10.1145/3340531.3412744"
+    },
+    {
+      "title": "Cao, Y., Zhou, X., Feng, J., Huang, P., Xiao, Y., Chen, D., & Chen, S. (2022). Sampling Is All You Need on Modeling Long-Term User Behaviors for CTR Prediction (SDIM). CIKM 2022, 2974-2983.",
+      "url": "https://doi.org/10.1145/3511808.3557342"
+    },
+    {
+      "title": "Chen, Q., Xu, Y., Pei, C., Lv, S., Zhuang, T., & Ge, J. (2022). Efficient Long Sequential User Data Modeling for Click-Through Rate Prediction (ETA). DLP-KDD 2022.",
+      "url": "https://doi.org/10.48550/arXiv.2209.12212"
+    }
+  ],
+  "public_reviewed": true
+}
