@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Dots Trending 与每周探索的完整阅读归档"><title>📡 每日 Trending 速览 · Dots Exploration</title><link rel="stylesheet" href="../../style.css"></head><body><a class="skip" href="#main">跳到内容</a><header class="site-header"><a class="brand" href="../../index.html"><span class="mark">D<span>•</span></span> Dots <small>Exploration</small></a><nav aria-label="主导航"><a href="../../trending/index.html">每日 Trending</a><a href="../../exploration/index.html">每周探索</a></nav></header><main id="main" class="reading trending"><a class="back" href="../../trending/index.html">← 每日 Trending</a><article><header class="article-header"><p class="eyebrow">每日 Trending / <time datetime="2026-12-31">2026-12-31</time> / 修订 1</p><h1>📡 每日 Trending 速览</h1><p class="lead">本期精选 9 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。</p></header><div class="reading-layout"><nav class="contents" aria-label="本文目录"><span>本文目录</span><ol><li><a href="#section-0">📖 深度推导与系统精读</a></li><li><a href="#section-7">🤖 模型与前沿动态</a></li><li><a href="#section-20">🔧 开源新锐</a></li><li><a href="#section-24">💬 硬核工程与科学视野</a></li></ol></nav><div class="prose"><div class="article-content"><h2 id="section-0">📖 深度推导与系统精读</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/" rel="noreferrer">基于 TLX 原生内核加速 AMD MI350X 上的 Muse Spark Open MoE 解码</a></h3>
+<p class="item-meta">PyTorch Blog · 2026-12-30</p>
+<p>针对 Meta 816B 参数（激活 42B）的混合专家模型 Muse Spark Open（MXFP4 量化）在 8×AMD MI350X（TP8/EP8）上的在线解码延迟瓶颈，团队使用 Triton 硬件原生扩展 TLX 替换 SGLang 1.0.0 默认算子。在批大小 1–8 时将第 1–60 层编译为单次启动的解码单内核（monokernel），批大小 9–64 时融合 Q/K 归一化、RoPE、FP8 Paged Attention 与张量并行 MoE 归约，使单 Token 输出延迟（TPOT）降低 19%–61%，单卡吞吐最高提升 2.6 倍且精度无损。工程边界上，张量并行专家副本与参考集成使单卡权重显存从 87.4 GB 升至 186.5 GB，KV-Cache 容量上限由 19.2M 缩减至 3.1M Tokens。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling" rel="noreferrer">从单请求到多轮程序：vLLM-Router 面向智能体的全局感知调度</a></h3>
+<p class="item-meta">vLLM Blog · 2026-12-28</p>
+<p>多轮代码智能体工作流中相邻轮次前缀重合度高达 98.6%，传统路由将请求绑定至单一副本以复用 KV-Cache，在并发工具调用返回时易引发单节点排队拥塞与 CPU 重复分词瓶颈。vLLM-Router 将调度粒度从孤立请求扩展至多轮程序，结合会话执行进度、轮间工具调用时间间隔分布与副本算力余量动态执行准入控制、暂停与恢复。在 16×H20 集群回放 128 并发会话时，保持 95% 前缀命中率的同时将首 Token 延迟（TTFT）缩短 5.58 秒。该机制适用于工具调用导致算力需求间歇波动的多轮长上下文集群推理，单轮无状态短请求场景收益有限。</p>
+</article>
+<h2 id="section-7">🤖 模型与前沿动态</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/openbmb/MiniCPM-o-5_5" rel="noreferrer">MiniCPM-o 5.5：原生全双工全模态工具调用模型与 vLLM-Omni 实时推理</a></h3>
+<p class="item-meta">Hugging Face / vLLM Blog · 35B-A3B MoE</p>
+<p>基于 35B-A3B MoE 架构，通过 OmniAgent-Flow 时分复用协议将每秒音视频流（76 个视觉与音频嵌入）划分为语音合成槽与非语音推理/工具槽，支持边监听边跨时间片流式生成工具调用与语音打断。适用于实时多模态交互智能体，客户端需在 WebSocket 会话中维持固定工具 Schema 并处理跨时间单元的分片调用流。<br>相关延伸：<a href="https://vllm.ai/blog/2026-12-29-minicpm-o-5-5" rel="noreferrer">Full-Duplex Tool Calling with MiniCPM-o 5.5 on vLLM-Omni</a></p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://huggingface.co/sand-ai/MAGI-2" rel="noreferrer">MAGI-2：482B MoE 单次前向音视频同步生成扩散 Transformer</a></h3>
+<p class="item-meta">Hugging Face · Sand AI</p>
+<p>采用 40 层扩散 Transformer 架构（总参数 482B，单 Token 激活 27B），将视频、44.1kHz 立体声音频与文本置于统一时间轴序列，无需无分类器引导（CFG）即可通过 16 步去噪在单次前向中直出 720p 音画同步视频。BF16 权重体积达 965 GB，单节点推理峰值显存约 195 GB/GPU，硬性依赖 8 张 240GB 显存级别加速器部署。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/" rel="noreferrer">PyTorch 2.16 支持面向托管软件栈定制 Linux Wheel 运行时依赖</a></h3>
+<p class="item-meta">PyTorch Blog · Alibaba Cloud</p>
+<p>PyTorch 2.16 在 Linux Wheel 修复工具链中引入 PYTORCH_RUNTIME_DEPENDENCY_POLICY=custom 钩子机制，允许下游发行版复用上游构建流程按需打包特定共享库（如 MPI），同时复用云镜像托管的加速器 SDK 并重设本地运行时查找路径。适用于异构算力集群的独立驱动栈分发，宿主环境需自行保障未打包动态库的加载可见性。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4" rel="noreferrer">Netflix 媒资机器学习流水线重构：消除非计算等待实现 9 倍加速</a></h3>
+<p class="item-meta">Netflix TechBlog · 2026-12-29</p>
+<p>针对媒资上线前封面帧筛选、片段提取与标签生成任务中位数耗时 9 小时（有效计算仅占 39%）的瓶颈，Netflix 构建 CPD Suite 平台，剔除跨任务串行排队、冗余特征重算与无效 GPU 占坑，并为每次代码提交提供隔离沙箱测试。在保持原模型不变的前提下将端到端周转压缩至 1 小时内，适用于长耗时异步多模型依赖的工业多媒体批处理系统。</p>
+</article>
+<h2 id="section-20">🔧 开源新锐</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://github.com/physicsdolphin/nv-uefi-unlocker" rel="noreferrer">nv-uefi-unlocker：基于 Rust 的 UEFI 预驱动层 NVIDIA GPU 硬件特性解锁工具</a></h3>
+<p class="item-meta">GitHub Trending · Rust · ⭐+1170</p>
+<p>运行于操作系统驱动加载前的 UEFI 阶段底层硬件工具，通过 SEC2 Scrubber、FWSEC/WPR2 与签名 Booter 链路注入自定义 Falcon 载荷以修改特权级别掩码（PLM），解锁 Resizable BAR 及 GPC/TPC 配置。已在 GTX 16 至 RTX 40 系列验证，仅限底层固件安全研究与硬件调试，存在破坏硬件保修与系统启动稳定性的风险。</p>
+</article>
+<h2 id="section-24">💬 硬核工程与科学视野</h2>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" rel="noreferrer">Epoch AI 算力供应链量化：NVIDIA AI 芯片消耗全球 6%–9% EUV 光刻产能</a></h3>
+<p class="item-meta">Epoch AI · 2026-12-22</p>
+<p>基于芯片出货量与单晶圆极紫外（EUV）曝光次数建模，NVIDIA AI 芯片占全球 ASML EUV 产能比例已从 2023 年的 1% 飙升至 2026 年的 6%–9%（全年约 1300 万次曝光），其中约 60% 增量源于高带宽显存（HBM）容量扩张与制程向 EUV 迁移。揭示了大模型基础设施扩张正直接受限于全球光刻设备与 HBM 晶圆产能增速上限。</p>
+</article>
+<article class="trend-item">
+<h3 class="item-title"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" rel="noreferrer">NSA 发布后量子密码学迁移联合声明：明确受影响传统椭圆曲线与 DH 算法范围</a></h3>
+<p class="item-meta">Lobsters / NSA · 2026-12-31</p>
+<p>美国国家安全局发布后量子密码（PQC）跟进声明，敦促基础设施加速向抗量子算法迁移，明确列出受威胁的密码原语：DSA、已弃用 Diffie-Hellman 组、双线性配对密码，以及除 P-384 与 P-521 之外的素数域椭圆曲线（涵盖广泛部署的 ECDH/ECDSA P-256 与 Ed25519），为分布式系统与底层通信协议升级提供安全基线。</p>
+</article></div><section class="sources"><h2>来源与延伸阅读</h2><ol><li><a href="https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/" rel="noreferrer">基于 TLX 原生内核加速 AMD MI350X 上的 Muse Spark Open MoE 解码</a></li><li><a href="https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling" rel="noreferrer">从单请求到多轮程序：vLLM-Router 面向智能体的全局感知调度</a></li><li><a href="https://huggingface.co/openbmb/MiniCPM-o-5_5" rel="noreferrer">MiniCPM-o 5.5：原生全双工全模态工具调用模型与 vLLM-Omni 实时推理</a></li><li><a href="https://huggingface.co/sand-ai/MAGI-2" rel="noreferrer">MAGI-2：482B MoE 单次前向音视频同步生成扩散 Transformer</a></li><li><a href="https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/" rel="noreferrer">PyTorch 2.16 支持面向托管软件栈定制 Linux Wheel 运行时依赖</a></li><li><a href="https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4" rel="noreferrer">Netflix 媒资机器学习流水线重构：消除非计算等待实现 9 倍加速</a></li><li><a href="https://github.com/physicsdolphin/nv-uefi-unlocker" rel="noreferrer">nv-uefi-unlocker：基于 Rust 的 UEFI 预驱动层 NVIDIA GPU 硬件特性解锁工具</a></li><li><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" rel="noreferrer">Epoch AI 算力供应链量化：NVIDIA AI 芯片消耗全球 6%–9% EUV 光刻产能</a></li><li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" rel="noreferrer">NSA 发布后量子密码学迁移联合声明：明确受影响传统椭圆曲线与 DH 算法范围</a></li></ol></section></div></div></article><a class="back" href="#main">回到文章顶部 ↑</a></main><footer>Dots Exploration <span>持续发现，慢慢读懂。</span><p>2026-10-01 — 2026-12-31 · 154 篇归档 · 北京时间（UTC+8）<br>内容为归档当日快照；不代表今天重新核实。仅收录已有公开文章。</p></footer></body></html>
