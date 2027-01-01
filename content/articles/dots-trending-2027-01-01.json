@@ -1,0 +1,168 @@
+{
+  "id": "dots-trending-2027-01-01",
+  "revision": 1,
+  "date": "2027-01-01",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 8 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[vLLM-Omni 全双工实时推理：MiniCPM-o 5.5 双槽位协议与跨单元工具调用](https://vllm.ai/blog/2026-12-29-minicpm-o-5-5)"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM Blog · 2026-12-29"
+    },
+    {
+      "type": "paragraph",
+      "text": "vLLM-Omni实时引擎支持全模态模型MiniCPM-o 5.5在监听视听流时并发调用工具。系统每秒将音视频经合并与池化压缩为76个嵌入并占84个预填充位置；主干网络采用双槽位协议解耦语音合成与非语音工具推理，跨时间单元缓存并拼接调用分片。该机制要求会话固定工具定义，且受单步25至45个非语音词元预算约束。\n相关延伸：[OpenBMB/MiniCPM-o](https://github.com/OpenBMB/MiniCPM-o)"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[River-1-Base：57.3% MFU 高效预训练的 2.66T 稀疏开源基座模型](https://river.ai/river-1-base)"
+    },
+    {
+      "type": "paragraph",
+      "text": "River AI · 2026-12-31"
+    },
+    {
+      "type": "paragraph",
+      "text": "River开源混合专家基座模型，总参数2.66万亿、单步激活528亿并原生支持百万上下文。团队基于GB300集群以57.3%持续算力利用率完成预训练；全量权重达5.32TB，业务落地需额外开展指令后训练。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Grok 5：基于 1.8T 循环 Transformer 架构的工程与代码前沿模型](https://spacexsi.com/news/grok-5)"
+    },
+    {
+      "type": "paragraph",
+      "text": "SpaceX Super Intelligence · 2027-01-01"
+    },
+    {
+      "type": "paragraph",
+      "text": "SpaceX发布1.8万亿参数模型Grok 5，采用循环Transformer调节单步前向计算的权重存储与访存比。模型用C++栈在二十二万卡集群训练百万亿词元，机柜中位功耗达额定86%；目前仅开放受邀内测。\n相关延伸：[Grok 5 and River-1-Base](https://simonwillison.net/2026/Dec/31/grok-5-river-1/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[ARD 1.0 与 Banyan：智能体运行时工具与开放数据联邦发现协议](https://huggingface.co/blog/agentic-resource-discovery)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Blog · 2026-12-30"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face发布资源发现协议ARD 1.0与Banyan服务，供智能体运行时按需检索工具及开放变量，缓解上下文膨胀。系统经统一目录与联邦接口直连源站拉取实时数值；接入需按开放知识格式声明元数据。"
+    },
+    {
+      "type": "heading",
+      "text": "🔧 开源新锐",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[bytedance/deer-flow：支持沙箱隔离与子智能体编排的长程科研编码框架](https://github.com/bytedance/deer-flow)"
+    },
+    {
+      "type": "paragraph",
+      "text": "⭐+376 · GitHub 总日榜 · Python"
+    },
+    {
+      "type": "paragraph",
+      "text": "字节跳动开源长程智能体框架deer-flow，面向持续数分钟至数小时的自动化调研与编码任务。系统集成隔离沙箱、记忆管理、技能库、子智能体调度及消息网关以分解多级流程；生产部署需配置底层沙箱隔离与长程调用配额。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[2026 大语言模型年度技术盘点：开源权重架构演进与部署格局](https://magazine.sebastianraschka.com/p/the-state-of-llms-2026)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sebastian Raschka · 2026-12-31"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sebastian Raschka盘点2026年98次重要开源大模型发布，解析架构演进、纯后训练增益与文本分类决策模型回归。文章探讨本地运行编码代理以固定模型版本的稳定性优势；跨年统计受早期收录覆盖度限制。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Brendan Gregg 论性能工程第三阶段：面向连续剖析器的优化提示词范式](https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Brendan Gregg · 2026-12-29"
+    },
+    {
+      "type": "paragraph",
+      "text": "性能专家Brendan Gregg指出性能工程已继数学建模与观测工具后迈入智能体阶段。其范式引导模型分析连续CPU剖析数据，在编码前输出按预期加速比排序的优化清单与权衡项；落地依赖完备的持续剖析与内部检索设施。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[unkernel：直接编译为原生 WebAssembly 的轻量级 Linux 微虚拟机沙箱](https://simonwillison.net/2026/Dec/31/unkernel/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Simon Willison · 2027-01-01"
+    },
+    {
+      "type": "paragraph",
+      "text": "开源项目unkernel将Linux内核编译为WebAssembly，省去整机模拟并直接处理系统调用。它基于Wasmtime运行微虚拟机，可作为浏览器与服务端轻量代码沙箱；目前尚处早期演进且依赖宿主引擎支持。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "vLLM-Omni 全双工实时推理：MiniCPM-o 5.5 双槽位协议与跨单元工具调用",
+      "url": "https://vllm.ai/blog/2026-12-29-minicpm-o-5-5"
+    },
+    {
+      "title": "River-1-Base：57.3% MFU 高效预训练的 2.66T 稀疏开源基座模型",
+      "url": "https://river.ai/river-1-base"
+    },
+    {
+      "title": "Grok 5：基于 1.8T 循环 Transformer 架构的工程与代码前沿模型",
+      "url": "https://spacexsi.com/news/grok-5"
+    },
+    {
+      "title": "ARD 1.0 与 Banyan：智能体运行时工具与开放数据联邦发现协议",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery"
+    },
+    {
+      "title": "bytedance/deer-flow：支持沙箱隔离与子智能体编排的长程科研编码框架",
+      "url": "https://github.com/bytedance/deer-flow"
+    },
+    {
+      "title": "2026 大语言模型年度技术盘点：开源权重架构演进与部署格局",
+      "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026"
+    },
+    {
+      "title": "Brendan Gregg 论性能工程第三阶段：面向连续剖析器的优化提示词范式",
+      "url": "https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html"
+    },
+    {
+      "title": "unkernel：直接编译为原生 WebAssembly 的轻量级 Linux 微虚拟机沙箱",
+      "url": "https://simonwillison.net/2026/Dec/31/unkernel/"
+    }
+  ],
+  "public_reviewed": true
+}
