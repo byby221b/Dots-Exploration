@@ -1,0 +1,147 @@
+{
+  "id": "dots-trending-2027-01-02",
+  "revision": 1,
+  "date": "2027-01-02",
+  "channel": "trending",
+  "series": "每日 Trending",
+  "title": "📡 每日 Trending 速览",
+  "summary": "本期精选 7 条公开项目与技术资料，涵盖深度精读、模型进展、开源新锐与工程讨论。",
+  "topics": [
+    "深度精读",
+    "模型动态",
+    "开源新锐",
+    "工程视野"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "📖 深度推导与系统精读",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[生成式推荐共享稀疏语义 ID 框架 LARS-NTB](https://arxiv.org/abs/2612.41137)"
+    },
+    {
+      "type": "paragraph",
+      "text": "arXiv cs.IR · 2027-01-02"
+    },
+    {
+      "type": "paragraph",
+      "text": "针对生成式推荐语义标识符构建中残差量化码本割裂与属性冗余问题，稀疏编码框架 LARS-NTB 输入物品稠密向量并输出全局单码本离散序列。模型先用 Lasso 稀疏回归求解线性组合系数以捕获互补属性，再用近似平局分支均衡算法重排向量顺序以消除高频前缀拥塞；兼容自回归与并行生成，但受限于表征空间的稀疏线性可重构性。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[后训练量化的双遍轨迹校准机制 2PTC（ICLR 2027）](https://arxiv.org/abs/2612.37417)"
+    },
+    {
+      "type": "paragraph",
+      "text": "arXiv cs.LG · ICLR 2027"
+    },
+    {
+      "type": "paragraph",
+      "text": "后训练量化（PTQ）中，GPTQ 等引擎逐列补偿会平移后续列，使静态权重拟合的码本偏离真实舍入轨迹。双遍轨迹校准（2PTC）输入层权重与校准集并输出同尺寸优化码本：先首遍运行引擎记录平移轨迹以重拟合码本，再回滚重跑且仅保留层输出误差更低的结果。它在 2-bit 下显著降困惑度且推理零增量，仅多耗一遍离线校准。"
+    },
+    {
+      "type": "heading",
+      "text": "🤖 模型与前沿动态",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[River-1-Base：2.66T 参数原生百万上下文稀疏混合专家基座](https://huggingface.co/riverai-org/River-1-Base)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Score 364"
+    },
+    {
+      "type": "paragraph",
+      "text": "River-1-Base 是总参 2.66T、激活 52.8B 的原生百万上下文混合专家基座，交替堆叠局部滑窗注意力与全局投影多头潜在注意力并引入潜在专家路由；未经指令微调，仅适用长文本续写与后训练研究。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[Agnes-3.1-Flash：主机内存卸载 N-gram 表的百万上下文多模态模型](https://huggingface.co/Agnes-AI/Agnes-3.1-Flash)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hugging Face Trending · Score 287"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agnes-3.1-Flash 是总参 42B、激活 4.4B 的百万上下文多模态混合专家模型，配备多词元预测头并将 20B N-gram 嵌入表驻留主机内存；适用代码智能体与视觉推理，吞吐受主机访存限制。"
+    },
+    {
+      "type": "paragraph",
+      "text": "[TRELLIS.3：面向智能体工作流的统一目标域三维生成模型](https://microsoft.github.io/TRELLIS.3/)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 665 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "微软 TRELLIS.3 将三维空间划分为 16^{3} 体素块，把整体建模、局部编辑与表面细化统一为多模态条件下的目标域 Ω 几何场生成；支持智能体迭代修改三维资产，精细度受限于体素分辨率。"
+    },
+    {
+      "type": "heading",
+      "text": "💬 硬核工程与科学视野",
+      "level": 2
+    },
+    {
+      "type": "paragraph",
+      "text": "[CUDA 算子生成智能体横评与大模型算子剖析闭环](https://huggingface.co/blog/rightnowai/ai-agents-that-write-cuda-kernels)"
+    },
+    {
+      "type": "paragraph",
+      "text": "huggingface.co · 2027-01-02"
+    },
+    {
+      "type": "paragraph",
+      "text": "文章横评七款 GPU 算子生成智能体并梳理大模型算子优化闭环：先用 Nsight Systems 剖析真实负载并依阿姆达尔定律锁定访存融合算子，再校验未见形状精度与端到端延迟，防止单一尺寸过拟合。\n相关延伸：[CUDA kernel optimization for LLMs: where to start](https://huggingface.co/blog/rightnowai/cuda-kernel-optimization-for-llms)"
+    },
+    {
+      "type": "paragraph",
+      "text": "[隔离容器审计揭示 Codex 桌面端在禁用遥测时仍上传原始 Git Diff](https://github.com/openai/codex/issues/71902)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hacker News · 972 points"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究者在隔离容器内审计发现，OpenAI Codex 桌面端在关闭本地与账户级遥测后，仍经独立通道上传含未跟踪文件的原始 Git Diff，警示敏感代码仓接入本地编程智能体时须配置严格网络出口隔离。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "生成式推荐共享稀疏语义 ID 框架 LARS-NTB",
+      "url": "https://arxiv.org/abs/2612.41137"
+    },
+    {
+      "title": "后训练量化的双遍轨迹校准机制 2PTC（ICLR 2027）",
+      "url": "https://arxiv.org/abs/2612.37417"
+    },
+    {
+      "title": "River-1-Base：2.66T 参数原生百万上下文稀疏混合专家基座",
+      "url": "https://huggingface.co/riverai-org/River-1-Base"
+    },
+    {
+      "title": "Agnes-3.1-Flash：主机内存卸载 N-gram 表的百万上下文多模态模型",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash"
+    },
+    {
+      "title": "TRELLIS.3：面向智能体工作流的统一目标域三维生成模型",
+      "url": "https://microsoft.github.io/TRELLIS.3/"
+    },
+    {
+      "title": "CUDA 算子生成智能体横评与大模型算子剖析闭环",
+      "url": "https://huggingface.co/blog/rightnowai/ai-agents-that-write-cuda-kernels"
+    },
+    {
+      "title": "隔离容器审计揭示 Codex 桌面端在禁用遥测时仍上传原始 Git Diff",
+      "url": "https://github.com/openai/codex/issues/71902"
+    }
+  ],
+  "public_reviewed": true
+}
